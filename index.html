@@ -71,7 +71,7 @@ function sceneAction62(k,r){if(k==='food'){if(r==='feed'||r==='treat'){feed6(r==
 function color62(i){if(db.pet6.type===null){go62('nest');return}db.pet6.colors??={};if(!db.pet6.colors[i]&&i!==db.pet6.type){if(!spend6('color-'+i,25))return;db.pet6.colors[i]=true}db.pet6.type=i;update();go62('nest')}
 function go62(r){room62=r;tab=r==='parents'?5:0;render();window.scrollTo(0,0)}
 save=function(){if(!admin62)oldSave62()};balance=function(){return admin62?999999:oldBalance62()};
-function adminEnter62(){if(!parent)return;real62=db;db=JSON.parse(JSON.stringify(db));admin62=true;db.pet6.owned=Object.fromEntries(items6.map(x=>[x[0],true]));db.highXP=999999;go62('home')}
+function adminEnter62(){if(!parent||admin62)return;real62=db;db=JSON.parse(JSON.stringify(db));admin62=true;db.pet6.owned=Object.fromEntries(items6.map(x=>[x[0],true]));db.highXP=999999;go62('home')}
 function adminExit62(){if(!admin62)return;db=real62;real62=null;admin62=false;parent=false;go62('home')}
 function catalog62(mode){let p=db.pet6;return `<section><h2>${mode==='wardrobe'?'Примерочная':'Лавка'}</h2><div class="collection">${items6.map(([id,n,c],i)=>mode==='wardrobe'&&!p.owned[id]?'':`<div class="creature"><img src="assets/v6/${id}.webp" alt="${n}"><b>${n}</b><button onclick="${mode==='wardrobe'?`equip6(${i})`:`buy6(${i})`}" ${mode==='shop'&&(p.owned[id]||balance()<c)?'disabled':''}>${mode==='wardrobe'?(p.equipped[id]?'Снять':'Примерить'):(p.owned[id]?'Куплено':c+' монет')}</button></div>`).join('')}</div></section>`}
 function game62(){let a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);db.game62={q:`Продолжи ряд: ${a}, ${a+b}, ${a+2*b}, …`,a:a+3*b,done:false};save();render()}
