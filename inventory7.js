@@ -1,0 +1,6 @@
+window.Inventory7=(()=>{
+const slots={scarf:'cape',crown:'hat',horns:'horn',wings:'wing'};
+function draw(items,pet,coins,mode,category,groups){let ids=groups[category]||items.map(x=>x[0]);return '<section class="market7"><h2>'+(mode==='shop'?'Лавка артефактов':'Мои сокровища')+'</h2><p>Монеты: '+coins+'</p><div class="shelf7">'+items.map(([id,n,c],i)=>!ids.includes(id)||mode!=='shop'&&!pet.owned[id]?'':'<article><button class="artifact7" onclick="inspectItem7('+i+')"><img src="assets/sprites/'+id+'.webp" alt=""><span>'+n+'</span><small>'+(pet.owned[id]?(pet.equipped[id]?'Установлено':'В коллекции'):c+' монет')+'</small></button></article>').join('')+'</div><button onclick="category62=\'\';render()">Все предметы</button></section>'}
+function detail(item,i,pet,coins){let [id,n,c]=item;return '<section class="itemDetail7"><button onclick="inspectItem7(null)">‹ К полкам</button><h2>'+n+'</h2><img src="assets/sprites/'+id+'.webp" alt=""><p>'+(pet.owned[id]?'Предмет уже твой':c+' монет')+'</p><button '+(!pet.owned[id]&&coins<c?'disabled':'')+' onclick="'+(pet.owned[id]?'equipItem7('+i+')':'purchaseItem7('+i+')')+'">'+(pet.owned[id]?(pet.equipped[id]?'Убрать':'Использовать'):'Купить')+'</button></section>'}
+return {draw,detail,slots};
+})();
