@@ -1,0 +1,1 @@
+6.3 prototype. Upload contents to GitHub Pages root. Quarter dates provisional and editable. Existing sprite scaled by age; independent anatomical stages not yet available. Accessories are prototype variants of existing sprites, not fitted final artwork. Browser/device QA pending.
