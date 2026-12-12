@@ -1,1 +1,1 @@
-{"name": "Академия драконов", "short_name": "Драконы", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#eae7f7", "theme_color": "#28274e", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Академия драконов", "short_name": "Драконы", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#211b35", "theme_color": "#211b35", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
