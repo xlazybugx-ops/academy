@@ -1,0 +1,2 @@
+# 6.2 Design RC
+Static GitHub Pages build. Exact supplied concept cropped into six interactive rooms and growth reference. Live XP/coins overlay; other baked-in labels and dragon are static. Existing pet editor uses separate prior assets. Wardrobe/shop category hotspots scroll to catalog, not separate filtered screens. Existing quarter and economy logic not replaced. Browser/device testing pending. Upload contents of ZIP to repository root.
