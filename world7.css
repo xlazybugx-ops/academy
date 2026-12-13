@@ -10,3 +10,7 @@ body:has(.world7) nav[hidden]{display:none!important}body:has(.world7) main{max-
 
 /* Scene-specific framing: retain visible environment around functional props. */
 .world7 .artPanel7{background:linear-gradient(145deg,#39283fe8,#241d30f5)!important;border:3px double #d4ae69!important;box-shadow:0 6px 24px #170f22aa,inset 0 0 18px #b9925822}.world7[data-room="main"] .artPanel7{inset:56px 10% 12px}.world7[data-room="main"] .book7{border-radius:8px 8px 18px 18px;background:linear-gradient(90deg,#785031,#b58a54 49%,#67472d 50%,#b58a54 51%,#785031)!important}.world7[data-room="games"] .artPanel7{inset:56px 12% 12px}.world7[data-room="nest"] .artPanel7{inset:56px 9% 12px}.world7[data-room="console"] .artPanel7{inset:56px 16% 12px}.world7[data-room="console"] .artPanel7 section{border:4px double #a77b48;border-radius:20px}.world7 .object7 span{opacity:1;background:#35283fbd;font-size:clamp(10px,1.3vw,13px);padding:2px 5px}.world7 .objectGlyph7{width:clamp(26px,4vw,48px)}@media(max-height:400px){.world7[data-room] .artPanel7{inset:54px 5% 6px}.world7 .artPanel7{padding:3px 6px!important}}
+
+.world7 .panel7[hidden],.world7 .target7[hidden]{display:none!important}
+.world7 .target7{position:absolute;z-index:10;transform:translate(-50%,-50%);min-height:44px;background:#39233aed;color:#fff4cf;border:2px solid #ffdc88;border-radius:22px;padding:8px 14px;box-shadow:0 0 18px #ffbf52;font-weight:bold}
+.world7 .hud7 .panorama7{background:#402740ed}

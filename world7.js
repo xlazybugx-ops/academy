@@ -11,6 +11,29 @@ window.AcademyWorld=(()=>{
   const hud=document.createElement('div');hud.className='hud7';
   hud.append(button('‹',back,'door7'),button('⌂',home,'door7'));
   const name=document.createElement('strong');name.textContent=rooms[room].name;hud.append(name);
+  if(room==='study')hud.append(button('Башня времени',()=>go('console'),'door7'));
+  const targets={main:[56,53,'Открыть книгу'],games:[50,61,'Начать испытания'],nest:[24,55,'К гнезду'],console:[80,30,'К часам']};
+  const panel=view.querySelector('.panel7');
+  if(targets[room] && panel){
+    const [x,y,label]=targets[room];
+    const toggle=button('',()=>show(!panel.hidden),'door7 panorama7');
+    const target=button(label,()=>show(false),'target7');
+    target.style.left=x+'%';
+    target.style.top=y+'%';
+    function show(open){
+      panel.hidden=open;
+      target.hidden=!open;
+      toggle.textContent=open?'Вернуться':'Осмотреть';
+      toggle.setAttribute('aria-expanded',String(open));
+      if(open)target.focus();else toggle.focus();
+    }
+    toggle.textContent='Осмотреть';
+    toggle.setAttribute('aria-expanded','false');
+    target.hidden=true;
+    hud.append(toggle);
+    toggle.title=rooms[room].name;
+    view.append(target);
+  }
   if(room==='home')hud.append(button('⚙',()=>go('parents'),'door7'));
   if(room==='nest')hud.append(button('Угощение',()=>go('food'),'door7'));
   if(room==='parents'||admin){const exit=nav.querySelector('button[onclick="adminExit62()"]');if(exit)hud.append(exit.cloneNode(true))}
