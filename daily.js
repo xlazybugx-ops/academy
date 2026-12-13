@@ -15,7 +15,7 @@ function worn8(k){
 function dragon8(type,wear=true,preview={}){
  if(type==null)return '<img class="egg8" alt="Яйцо" src="assets/sprites/egg.webp">';
  const [cx,cy,l,r,y,,wing]=shapes8[type],src='assets/sprites/'+types6[type]+'.webp';
- const m=room9(),outfit=preview.outfit??(wear?m.outfit:null),season=themes9[outfit];
+ const m=room9(),outfit=preview.wing!=null?null:preview.outfit??(wear?m.outfit:null),season=themes9[outfit];
  const get=k=>preview[k]??(wear?worn8(k):null),h=get('hat'),s=get('cape'),w=get('wing'),a=get('horn');
  const img=(name,x,y,width,height)=>'<image href="assets/sprites/'+name+'.webp" x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'"/>';
  const fill=type===1||type===4?`<image href="assets/v6/${types6[type]}.webp" width="200" height="200" style="clip-path:path('M30 74 L40 66 L44 46 L72 32 L88 54 L88 74 L75 84 L70 104 L100 121 L106 148 L82 165 L63 154 L42 131 L51 102 L56 85 L32 82 Z')"/>`:'';
@@ -95,8 +95,8 @@ render=function(){
  const v=document.getElementById('view');
  let daily=!admin62&&(room62==='home'||room62==='wardrobe');
  document.body.classList.toggle('simple8',daily);
- if(daily){if(room62==='wardrobe')page8='wear';daily8();return}
- v.classList.remove('daily8');renderOld8();
+ if(daily){if(room62==='wardrobe')page8='wear';daily8();dressPage10(v);return}
+ v.classList.remove('daily8');renderOld8();dressPage10(v);
  const rotation=document.querySelector('#rotate63');
  if(rotation&&!rotation.querySelector('button'))rotation.insertAdjacentHTML('beforeend',btn8('Вернуться к дракону','home64()'));
 };

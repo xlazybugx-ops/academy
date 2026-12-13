@@ -7,7 +7,7 @@ const rooms=['home','study','main','games','nest','food','wardrobe','shop','cons
 (async()=>{fs.mkdirSync('qa-output',{recursive:true});await new Promise(r=>setTimeout(r,1200));let failures=[];
 for(const [name,engine] of Object.entries({chromium,webkit})){
  const browser=await engine.launch();
- try{for(const [width,height] of [[667,375],[932,430],[1180,820]]){
+ try{for(const [width,height] of [[667,375],[932,430],[1180,820],[390,844]]){
  const page=await browser.newPage({viewport:{width,height},hasTouch:true});let errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().includes('127.0.0.1'))errors.push(r.status()+' '+r.url())});
  try{await page.goto('http://127.0.0.1:8765/');await page.waitForSelector('.hud7');

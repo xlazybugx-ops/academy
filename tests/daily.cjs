@@ -17,7 +17,7 @@ for(const [width,height] of [[667,375],[390,844],[932,430]]){
  for(let i=0;i<4;i++){await p.locator('.tabs8 button').nth(i).tap();await tap('.row8')}
  await p.reload();
  assert.deepEqual(await p.evaluate(()=>[db.pet6.style63,balance(),db.pet6.fed,age63()]),[{cape:0,hat:0,horn:0,wing:0},3,1,1]);
- await tap('button:text("Ещё")');await tap('button:text("Мини-игры")');await tap(width<height?'#rotate63 button':'.hud7 button');await tap('button:text("Сегодня")');await tap('button:text("Утро")');await tap('.task8');await tap('.task8');assert.equal(await p.evaluate(()=>balance()),4);
+ await tap('button:text("Ещё")');await tap('button:text("Мини-игры")');await tap('.hud7 button');await tap('button:text("Сегодня")');await tap('button:text("Утро")');await tap('.task8');await tap('.task8');assert.equal(await p.evaluate(()=>balance()),4);
 }
 assert.deepEqual(errors,[]);
 }finally{await browser.close()}})()

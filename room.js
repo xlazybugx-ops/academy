@@ -45,7 +45,7 @@ function sleep9(){
 function market9(){
  let m=room9();
  return '<h2>Моя комната</h2>'+btn8('Мини-игры · +5 кристаллов',"go62('games')",'row8 on8')+
- Object.entries(furniture9).map(([id,[label,cost]])=>btn8('<span>'+label+'</span><strong>'+(m.placed[id]?'Убрать':m.bought[id]?'Поставить':'Купить · '+cost+' ♦')+'</strong>',"furnish9('"+id+"')",'row8 buy9')).join('')
+ Object.entries(furniture9).map(([id,[label,cost]])=>btn8('<img alt="" src="'+(id==='picture'?'assets/rooms/world7-main.webp':'assets/sprites/'+({lamp:'lantern',plant:'tree'}[id]||id)+'.webp')+'"><span>'+label+'</span><strong>'+(m.placed[id]?'Убрать':m.bought[id]?'Поставить':'Купить · '+cost+' ♦')+'</strong>',"furnish9('"+id+"')",'row8 buy9')).join('')
 }
 function scene9(alive){
  const m=room9(),p=m.placed,asleep=alive&&m.sleep;
@@ -56,6 +56,7 @@ function scene9(alive){
  ${p.plant?'<img class="tree9" src="assets/sprites/tree.webp" alt="Деревце">':''}
  ${p.rug?'<div class="rug9"><i>✦　✧　✦</i></div>':''}
  ${p.bed?`<div class="bed9"><div></div><i></i></div>`:''}
+ ${['shelf','crystals','fountain','ball'].map(id=>db.pet6.equipped[id]?'<img class="extra10 '+id+'10" src="assets/sprites/'+id+'.webp" alt="">':'').join('')}
  <div class="model8">${dragon8(alive?db.pet6.type:null)}</div>
  ${asleep?'<div class="quilt9">✦　☾　✦</div><b class="zzz9">z Z</b>':''}</div>
  <div class="actions9">${alive&&!asleep?btn8(db.pet6.meal8===today?'Сыт ✓':'Покормить','care8()','meal8'):''}
@@ -95,18 +96,20 @@ function looks9(){
  '<h2>Сезонные наряды</h2><p>После подтверждения четверти родителем откроется комплект по сезону её окончания. Внутри курточка, носочки и крылья.</p>'+
  themes9.map(([title],i)=>btn8('<span class="sample8">'+dragon8(db.pet6.type,true,{outfit:i})+'</span>'+title+' · '+(!m.sets[i]?'Закрыто':m.outfit===i?'Снять':'Надеть'),m.sets[i]?'set9('+i+')':"show8('quarter')",'row8')).join('')+btn8('Итоги четверти',"show8('quarter')",'row8')
 }
+let fabric10=0;
 function outfit9(type,i,chain){
  const [,,l,r,y]=shapes8[type],theme=themes9[i];
  let layer='';
  if(theme){
  const [,dark,light,trim,mark]=theme;
+ const gid="silk"+(++fabric10);
  const feet=[[[34,174],[64,179],[96,174]],[[36,174],[64,179],[95,174]],[[34,174],[62,178],[95,175]],[[35,174],[61,180],[92,175]],[[34,174],[61,179],[95,175]],[[35,174],[63,179],[94,175]]][type];
- layer=`<g stroke-linejoin="round" stroke="${dark}" stroke-width="1.5">
+ layer=`<defs><linearGradient id="${gid}" x2="95%" y2="35%"><stop stop-color="${dark}"/><stop offset=".34" stop-color="${light}"/><stop offset=".64" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><g stroke-linejoin="round" stroke="${dark}" stroke-width="1.5">
  <path fill="${dark}" d="M${l} ${y} L${r} ${y-3} Q85 108 105 115 L97 134 L82 131 L78 149 Q58 152 39 127 L44 111Z"/>
- <path fill="${light}" d="M${l} ${y} Q60 111 60 139 L77 146 L83 120 L92 110 L${r} ${y-3}Z"/>
+ <path fill="url(#${gid})" d="M${l} ${y} Q60 111 60 139 L77 146 L83 120 L92 110 L${r} ${y-3}Z"/>
  <path fill="none" stroke="${trim}" stroke-width="4" d="M40 126 Q56 148 78 147 M48 96 Q63 104 82 92"/>
  <text x="68" y="126" font-size="16" stroke="none" text-anchor="middle" fill="${trim}">${mark}</text>
- ${feet.map(([x,y])=>`<g transform="translate(${x} ${y})"><path fill="${light}" d="M-5 -14 L11 -13 L9 6 Q-21 11 -15 1 L-6 -5Z"/><path stroke="${trim}" stroke-width="5" d="M-6 -12L12 -11 M-12 0L-10 6"/></g>`).join('')}
+ ${feet.map(([x,y])=>`<g transform="translate(${x} ${y})"><path fill="url(#${gid})" d="M-5 -14 L11 -13 L9 6 Q-21 11 -15 1 L-6 -5Z"/><path stroke="${trim}" stroke-width="5" d="M-6 -12L12 -11 M-12 0L-10 6"/></g>`).join('')}
  </g>`
  }
  if(chain)layer+=`<path d="M${l} ${y+4} Q56 121 66 117 Q80 110 ${r} ${y+2}" stroke="#82441c" stroke-width="4" fill="none"/><path d="M${l} ${y+4} Q56 121 66 117 Q80 110 ${r} ${y+2}" stroke="#ffdf73" stroke-width="3" stroke-dasharray="3 1" fill="none"/><path d="M66 114l6 6-6 10-6-10Z" fill="#26bec7" stroke="#ffe998" stroke-width="2"/>`;

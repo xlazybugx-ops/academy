@@ -1,0 +1,23 @@
+"""Run from the repository root with Pillow installed."""
+import hashlib
+import json
+from pathlib import Path
+from xml.etree import ElementTree
+from PIL import Image
+
+files = sorted(p for p in Path("assets").rglob("*") if p.is_file())
+files.extend([Path("icon.png"), Path("world.svg")])
+cache = json.loads(Path("sw.js").read_text().split("c.addAll(")[1].split(")")[0])
+missing = [s for s in cache if not Path(s).exists()]
+assert not missing, missing
+print("path,width,height,bytes,offline,sha256")
+for path in files:
+    if path.suffix == ".svg":
+        ElementTree.parse(path)
+        width = height = "vector"
+    else:
+        with Image.open(path) as im:
+            im.load()
+            width, height = im.size
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    print(path, width, height, path.stat().st_size, "./"+str(path) in cache, digest, sep=",")
