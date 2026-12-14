@@ -18,7 +18,7 @@ const {spawn}=require('node:child_process');
    document.getElementById('proof12')?.remove();const proof=document.createElement('div');proof.id='proof12';proof.style='position:fixed;inset:0;z-index:1000;background:#f3e5ce;display:grid;grid-template-columns:repeat(6,200px);grid-auto-rows:245px;overflow:auto';
    let html='';
    for(let i=0;i<count;i++)for(let t=0;t<6;t++){
-    db.pet6.style63={cape:key==='cape'?i:0,vest:key==='vest'?i:null,mantle:key==='mantle'?i:key==='outfit'?0:null,hat:key==='hat'?i:null,horn:key==='horn'?i:null,wing:key==='wing'?i:null};room9().outfit=key==='outfit'?i:null;
+    db.pet6.style63={cape:key==='cape'?i:0,vest:key==='vest'?i:['hat','horn'].includes(key)?2:null,mantle:key==='mantle'?i:key==='outfit'||['hat','horn'].includes(key)?0:null,hat:key==='hat'?i:null,horn:key==='horn'?i:null,wing:key==='wing'?i:['hat','horn'].includes(key)?1:null};room9().outfit=key==='outfit'?i:null;
     html+='<article style="text-align:center;min-height:0;padding:8px;font:14px system-ui;background:url(assets/rooms/attic.webp) center/cover"><div style="height:213px">'+dragon8(t,true,key==='skin'?{skin:i}:{})+'</div><b style="background:#fff5d9;color:#432a3b">'+typeNames6[t]+' · '+(i+1)+'</b></article>'
    }
    proof.innerHTML=html;proof.querySelectorAll('svg').forEach(e=>e.style='width:100%;height:100%');document.body.append(proof)

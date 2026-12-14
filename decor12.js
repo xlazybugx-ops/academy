@@ -76,6 +76,14 @@ function vest12(type,i,id){
  ${f.buttons.map(([x,y])=>`<circle cx="${x+2.5}" cy="${y}" r="1.3" fill="${p[4]}" stroke="${p[3]}" stroke-width=".45"/>`).join('')}
  </g></g>`
 }
+// Head anchors follow the forehead rather than the transparent asset canvas.
+const headFit17=[ [62,44,-18,1], [61,45,-17,.94], [59,46,-16,.92], [57,48,-20,.94], [59,43,-17,.96], [57,45,-15,.94] ];
+function headwear17(type,kind,i,id){
+ const [x,y,a,z]=headFit17[type],gold=['#e8b94f','#a8dcec','#d9a1d9'][i],dark=['#805127','#426b93','#704577'][i],gem=['#d84d65','#459ecb','#8862bd'][i];
+ const placement=`translate(${x} ${y}) rotate(${a}) scale(${z})`;
+ if(kind==='hat')return `<g data-layer="hat" transform="${placement}" stroke="${dark}" stroke-linejoin="round"><defs><linearGradient id="${id}"><stop stop-color="${dark}"/><stop offset=".45" stop-color="${gold}"/><stop offset=".65" stop-color="#fff0c2"/><stop offset="1" stop-color="${gold}"/></linearGradient></defs><path d="M-21 0 L-24 -17 L-13 -10 L-8 -24 L0 -13 L10 -25 L15 -10 L25 -18 L21 0 Q0 8 -21 0Z" fill="url(#${id})" stroke-width="1.2"/><path d="M-21 -3 Q0 4 21 -3 L21 2 Q0 9 -21 2Z" fill="${gold}" stroke-width="1"/><path d="M0 -10 L5 -4 L0 2 L-5 -4Z" fill="${gem}" stroke="#fff0c2"/><path d="M-17 -2L-15 0M15 -2L17 -1" stroke="#fff0c2" stroke-width="2"/></g>`;
+ return `<g data-layer="horn" transform="${placement}" stroke="${dark}" stroke-width="1.1" stroke-linejoin="round"><path d="M8 -1 Q10 -15 24 -28 Q20 -12 23 -4 Q18 3 8 -1Z" fill="${gold}"/><path d="M-21 3 Q-30 -9 -27 -26 Q-21 -13 -10 -4 Q-12 5 -21 3Z" fill="${gold}"/><path d="M-22 -1Q-17 -4 -13 -2 M11 -4Q17 -7 21 -5" fill="none" stroke="#fff0c2" stroke-width="1.7"/><ellipse cx="-16" cy="1" rx="7" ry="2.5" fill="${dark}"/><ellipse cx="16" cy="-1" rx="7" ry="2.5" fill="${dark}"/></g>`
+}
 function mantle12(type,i,id){
  const p=cloth12[[1,2,3,0][i]],shift=[0,0,-1,-3,-1,-1][type];
  return fabric12(id,p)+`<g data-layer="mantle" transform="translate(${shift} 0)"><path d="M86 89 Q103 91 113 113 Q128 145 164 160 Q144 177 116 167 Q99 158 89 136 L77 105Z" fill="url(#${id})" stroke="${p[3]}" stroke-width="1.2"/><path d="M105 107Q112 148 144 162M115 122Q125 152 156 161" fill="none" stroke="${p[2]}" stroke-opacity=".65" stroke-width="2"/><path d="M111 163 Q140 174 158 160" fill="none" stroke="${p[4]}" stroke-width="2"/></g>`
@@ -110,8 +118,8 @@ dragon8=function(type,wear=true,preview={}){
  else if(v!=null)html+=vest12(type,v,uid+'-vest');
  if(wear&&p.chain)html+=chain12(type);
  if(s!=null)html+=scarf12(type,s,uid+'-scarf');
- if(h!=null)html+='<image data-layer="hat" href="assets/sprites/hat'+h+'.webp" x="'+(cx-29)+'" y="'+(cy-38)+'" width="58" height="42"/>';
- else if(horn!=null)html+='<image data-layer="horn" href="assets/sprites/horn'+horn+'.webp" x="'+(cx-38)+'" y="'+(cy-35)+'" width="87" height="51"/>';
+ if(h!=null)html+=headwear17(type,'hat',h,uid+'-crown');
+ else if(horn!=null)html+=headwear17(type,'horn',horn,uid+'-horn');
  if(p.sleep&&wear&&room62==='home'&&focus11==='home')html+='<g data-layer="sleep-mask">'+mask9(type)+'</g>';
  return html+'</svg>'
 };
