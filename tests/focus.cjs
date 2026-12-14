@@ -33,14 +33,15 @@ const fs=require('node:fs');
  }
  assert.equal(await p.locator('.card11 h1').innerText(),'Уроки на сегодня готовы!');
  const expected=await p.evaluate(()=>balance());await p.evaluate(()=>lessonFinish11(2));assert.equal(await p.evaluate(()=>balance()),expected);
+ const gemsBeforeQuest=await p.evaluate(()=>room9().gems);
  await p.evaluate(()=>{home64();show8('goals')});await tap('Забрать награду');await tap('Продолжить');
- assert.equal(await p.evaluate(()=>room9().gems),5);await p.evaluate(()=>questDone11(0));assert.equal(await p.evaluate(()=>room9().gems),5);
+ assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);await p.evaluate(()=>questDone11(0));assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);
  await p.evaluate(()=>open11('furniture'));await tap('Купить и поставить · 5 крист.');
  assert.equal(await p.evaluate(()=>room9().placed.rug),true);
  await p.screenshot({path:'qa-focus/'+width+'-item.png'});
  await p.evaluate(()=>{open11('wardrobe-menu');category11('cape')});await tap('Надеть');assert.equal(await p.evaluate(()=>worn8('cape')),0);
  await p.evaluate(()=>{open11('home');go62('games');Trials7.start(4);for(let n=0;n<4;n++)Trials7.choose(n)});
- assert.equal(await p.evaluate(()=>room9().gems),5);
+ assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);
  assert.equal(await p.locator('#view').evaluate(e=>e.classList.contains('focus11')),false);
  await p.evaluate(()=>home64());await p.reload();assert.equal(await p.evaluate(()=>worn8('cape')),0);
  for(const page of ['home','morning','evening','lesson','subjects','furniture','closet','quests','care','wardrobe-menu','menu','quarter']){
