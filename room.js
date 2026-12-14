@@ -72,7 +72,7 @@ function goals9(){
 function prize9(i){
  const m=room9(),key=today+'-'+i;
  if(!goals9()[i]?.[2]||m.prizes[key])return;
- m.prizes[key]=true;m.gems+=5;save();show8('goals','+5 кристаллов!')
+ if(date!==today)return;const n=grant26('quest:'+i,5);m.prizes[key]=true;save();show8('goals',n?'+'+n+' кристаллов!':'Квест выполнен. Лимит наград уже достигнут.')
 }
 function quests9(){
  const m=room9();

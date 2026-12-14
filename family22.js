@@ -39,7 +39,7 @@ function saveFamily22(){
  family22().config=next;save();render();
 }
 const finishBefore22=finish6;
-finish6=function(i){const before=!!day(date).checks[i];finishBefore22(i);if(date!==today||before||!day(date).checks[i])return;const f=family22(),key=date+':'+i;if(f.skills[key])return;f.skills[key]=true;room9().gems+=2;save()};
+finish6=function(i){const before=!!day(date).checks[i];finishBefore22(i);if(date!==today||before||!day(date).checks[i])return;const f=family22(),key=date+':'+i;if(f.skills[key])return;f.skills[key]=true;grant26('skill:'+key,2);save()};
 const familyStatus22={pending:'Ждёт договорённости с родителем',approved:'Договорились · осталось выбрать время',done:'Бонус получен',cancelled:'Отменён · кристаллы возвращены'};
 const contentBefore22=content11;
 content11=function(){

@@ -128,5 +128,5 @@ daily8=function(){
 // Keep the game itself in the existing tested module, with a clear reward caption.
 const oldRender11=render;
 render=function(){if(room62!=='home'&&room62!=='wardrobe')document.getElementById('view').classList.remove('focus11','task11','home11');oldRender11();const v=document.getElementById('view');v.querySelectorAll('.panorama7,.target7').forEach(e=>e.remove());if(room62==='games'){
- const w=v.querySelector('.panel7');if(w){w.hidden=false;if(!w.querySelector('.bonus-game11'))w.insertAdjacentHTML('afterbegin','<p class="bonus-game11">Победа в этой игре · +5 кристаллов</p>')}
+ const w=v.querySelector('.panel7');if(w){w.hidden=false;if(!w.querySelector('.bonus-game11'))w.insertAdjacentHTML('afterbegin','<p class="bonus-game11">Награда за игру — до 5 кристаллов один раз в день, после полезного дела</p>')}
 }};
