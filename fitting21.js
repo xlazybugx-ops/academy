@@ -2,14 +2,16 @@
 const dailyBefore21=daily8;
 daily8=function(){
  dailyBefore21();
- if(!['premium','closet','furniture','necklace','wardrobe-menu','jewels12'].includes(focus11)||db.pet6.type==null)return;
+ if(!['room24','premium','closet','furniture','necklace','wardrobe-menu','jewels12'].includes(focus11)||db.pet6.type==null)return;
  const view=document.getElementById('view'),m=room9(),placed=m.placed,sleep=m.sleep;
  let scene;
  try{
   m.sleep=false;
   if(focus11==='furniture'){
    const id=Object.keys(furniture9)[cursor11%Object.keys(furniture9).length];
-   m.placed={...placed,[id]:true};
+   m.placed={...placed};
+   if(typeof zones24!=='undefined')for(const key of Object.keys(m.placed))if(zones24[slot24(key)]===zones24[slot24(id)])m.placed[key]=false;
+   m.placed[id]=true;
   }
   scene=scene9(age63()>0);
  }finally{m.placed=placed;m.sleep=sleep}
