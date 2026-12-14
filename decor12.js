@@ -87,7 +87,21 @@ function headwear17(type,kind,i,id){
  const crest=i<3?'M-21 0 L-24 -17 L-13 -10 L-8 -24 L0 -13 L10 -25 L15 -10 L25 -18 L21 0 Q0 8 -21 0Z':['M-21 0L-23 -13Q-13 -25 -7 -12L0 -23L7 -12Q17 -25 24 -13L21 0Q0 8 -21 0Z','M-21 0L-23 -12Q-15 -4 -10 -18Q0 -6 10 -18Q16 -4 24 -12L21 0Q0 8 -21 0Z','M-21 0L-23 -17L-12 -12L0 -27L12 -12L24 -17L21 0Q0 8 -21 0Z','M-21 0L-23 -10L-12 -17L-5 -10L0 -24L5 -10L13 -17L24 -10L21 0Q0 8 -21 0Z'][i-3];
  const placement=`translate(${x} ${y}) rotate(${a}) scale(${z})`;
  if(kind==='hat')return `<g data-layer="hat" transform="${placement}" stroke="${dark}" stroke-linejoin="round"><defs><linearGradient id="${id}"><stop stop-color="${dark}"/><stop offset=".45" stop-color="${gold}"/><stop offset=".65" stop-color="#fff0c2"/><stop offset="1" stop-color="${gold}"/></linearGradient></defs><path d="${crest}" fill="url(#${id})" stroke-width="1.2"/><path d="M-21 -3 Q0 4 21 -3 L21 2 Q0 9 -21 2Z" fill="${gold}" stroke-width="1"/><path d="M0 -10 L5 -4 L0 2 L-5 -4Z" fill="${gem}" stroke="#fff0c2"/><path d="M-17 -2L-15 0M15 -2L17 -1" stroke="#fff0c2" stroke-width="2"/></g>`;
- return `<g data-layer="horn" transform="${placement}" stroke="${dark}" stroke-width="1.1" stroke-linejoin="round"><path d="M8 -1 Q10 -15 ${i<3?24:[18,28,21,15][i-3]} ${i<3?-28:[-23,-20,-30,-29][i-3]} Q20 -12 23 -4 Q18 3 8 -1Z" fill="${gold}"/><path d="M-21 3 Q-30 -9 ${i<3?-27:[-22,-32,-25,-19][i-3]} ${i<3?-26:[-23,-20,-30,-29][i-3]} Q-21 -13 -10 -4 Q-12 5 -21 3Z" fill="${gold}"/><path d="M-22 -1Q-17 -4 -13 -2 M11 -4Q17 -7 21 -5" fill="none" stroke="#fff0c2" stroke-width="1.7"/><ellipse cx="-16" cy="1" rx="7" ry="2.5" fill="${dark}"/><ellipse cx="16" cy="-1" rx="7" ry="2.5" fill="${dark}"/></g>`
+ return nativeHorns20(type,i,id)
+}
+// Decorate the horns already painted into each species, preserving their
+// perspective, attachment, texture and occlusion by the head scales.
+const hornContours20=[
+ 'M88 43Q104 44 117 32Q132 25 141 10Q141 32 126 43Q112 53 96 53Z M54 33L60 17L64 25L62 36Z',
+ 'M92 37L119 9L111 30L101 41Z M49 38L59 19L63 21L57 39Z',
+ 'M88 43Q111 31 130 34L140 15L141 32L157 27L158 33L143 39L130 40L108 50Z M56 35L65 23L73 15L77 17L73 28L64 40Z',
+ 'M103 35Q115 24 116 6Q126 25 120 39L112 47Z M60 26Q68 17 89 15L94 7L92 20L72 30Z',
+ 'M104 37L129 9L124 28L112 43Z M73 25L98 5L94 17L83 31Z',
+ 'M92 41Q119 33 130 14Q131 35 112 46L102 49Z M54 33Q66 20 76 9L74 23L63 38Z'
+];
+function nativeHorns20(type,i,id){
+ const shift=[0,170,255,90,160,20,245][i],saturation=[.8,.4,.65,.65,.65,1,.45][i];
+ return toneFilter15(id+'-tone',shift,saturation,1.04)+`<defs><clipPath id="${id}-shape"><path d="${hornContours20[type]}"/></clipPath></defs><g data-layer="horn" clip-path="url(#${id}-shape)"><image href="assets/sprites/${types6[type]}.webp" width="200" height="200" filter="url(#${id}-tone)"/></g>`
 }
 function mantle12(type,i,id){
  const p=cloth12[[1,2,3,0,6,7,8,9][i]],shift=[0,0,-1,-3,-1,-1][type];
