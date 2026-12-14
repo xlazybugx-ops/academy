@@ -1,0 +1,105 @@
+/* An action changes cells, never the game shell or its layout. */
+.world7[data-room=games] .bonus-game11{display:none!important}
+#view.world7[data-room=games]:has(#trial13) .panel7{overflow:hidden!important;padding:8px!important}
+.world7 .panel7 .game13{height:100%;min-height:0;margin:0!important;padding:0!important;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;color:#422d40}
+.world7 .panel7 .gamehead13{display:flex!important;position:static!important;align-items:center;justify-content:space-between;gap:8px;background:none;padding:0;min-height:30px}
+.world7 .panel7 .gamehead13 h2{margin:0;font:700 clamp(19px,2.1vw,27px)/1.13 Georgia,serif;color:#422b3e}
+.game13 .prize13{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:#225c60;font:650 13px/1.2 system-ui;background:#e4eedb;border:1px solid #becb9e;padding:4px 8px;border-radius:20px}
+.prize13 img{height:24px;width:24px;object-fit:contain}
+.world7 .panel7 .game13 .hint13{font:500 15px/1.35 system-ui;color:#594b5b;margin:0;max-width:65ch}
+.game13 .play13{display:flex;flex-direction:column;min-height:0;gap:5px}
+.game13 .challenge13{text-align:center;flex:none}
+.world7 .panel7 .game13 .question13{font:700 clamp(19px,2.5vw,28px)/1.2 Georgia,serif;color:#463447;margin:2px 0}
+.game13 .question13:empty{display:none}
+.game13 .progress13{min-height:20px;font:650 13px/1.4 system-ui;color:#35625d}
+.game13 .slots13{display:flex;justify-content:center;gap:5px;margin:4px 0}
+.game13 .slots13 span{width:34px;height:34px;display:grid;place-items:center;border:1px solid #c09b68;background:#fff9e9;border-radius:8px;font:700 21px Georgia;color:#93866b}
+.game13 .slots13 .filled13{color:#175b54;background:#e1eedc;border-color:#76a992}
+.world7 .panel7 #trial13 .board13{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:clamp(12px,2.3vw,24px);gap:clamp(6px,1vw,10px);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);background:#114b47 url(assets/games/board.webp) center/100% 100% no-repeat;border-radius:18px;box-shadow:0 3px 6px #3720323d}
+.world7 .panel7 #trial13 .board13 .cell13{position:relative;min-width:0;min-height:44px;width:100%;height:100%;padding:5px;margin:0;display:grid;place-items:center;border:1px solid #e8c27e!important;border-radius:12px;background:linear-gradient(145deg,#2c7c75,#164745)!important;box-shadow:inset 0 0 0 2px #fff3,0 3px 3px #162b3177!important;color:#fff4da!important;transition:box-shadow .12s,border-color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden}
+#trial13 .face13{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;width:100%;height:100%;gap:0;pointer-events:none}
+#trial13 .face13 img{max-width:88%;max-height:85%;height:clamp(38px,9vh,100px);width:auto;object-fit:contain;pointer-events:none;user-select:none}
+#trial13 .face13 .back13{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #152b3077)}
+.world7 .panel7 #trial13 .board13 .backcell13{border-color:transparent!important;background:transparent!important;box-shadow:none!important;padding:0}
+#trial13 .number13{font:700 clamp(24px,4vw,48px)/1 Georgia,serif;font-variant-numeric:tabular-nums}
+#trial13 .path13{font-size:30px;color:#96c5a6;line-height:1}
+#trial13 .face13 small{color:#fff3d4;font:650 12px/1 system-ui}
+#trial13 .check13{position:absolute;display:none;right:4px;top:3px;background:#d9efd5;color:#165747;border-radius:50%;width:21px;height:21px;place-items:center;font:700 15px/1 system-ui}
+#trial13 .matched13 .check13{display:grid}
+.world7 .panel7 #trial13 .board13 .matched13{background:#17665a!important;box-shadow:inset 0 0 0 2px #ade3b580!important}
+.world7 .panel7 #trial13 .board13 .selected13{box-shadow:inset 0 0 0 3px #fff1b7,0 0 8px #f4d18c77!important}
+.world7 .panel7 #trial13 .board13 .wall13{background:linear-gradient(#524b5b,#322d40)!important;border-color:#8b7b76!important;box-shadow:none!important}
+.world7 .panel7 #trial13 .board13 .step13{background:linear-gradient(#3d8b72,#285e55)!important;border:2px solid #ffdc92!important}
+.world7 .panel7 #trial13 .board13 .lit13{background:radial-gradient(#ffe49d,#927633)!important;box-shadow:inset 0 0 0 3px #fff7cd,0 0 15px #fff1a8!important}
+.world7 .panel7 #trial13 .board13 .used13{opacity:.55}
+.world7 .panel7 #trial13 .board13 button:active{transform:none!important}
+.world7 .panel7 #trial13 .board13 button:focus-visible{outline:3px solid #fff4bb!important;outline-offset:1px}
+.game13 .foot13{display:flex;flex-direction:column;gap:3px;min-height:0}
+.world7 .panel7 .game13 .message13{margin:0;min-height:38px;display:flex;align-items:center;font:650 14px/1.3 system-ui;color:#296251}
+.game13 .buttons13{display:flex;gap:7px;min-height:44px}
+.world7 .panel7 .game13 .buttons13 button{min-height:44px;margin:0;padding:7px 10px;flex:1;font:650 14px/1.2 system-ui;border-radius:11px}
+.game13 .buttons13 [hidden]{display:none!important}
+.world7 .panel7 .game13 .buttons13 .again13,.world7 .panel7 .game13 .buttons13 .watch13{background:linear-gradient(#26796f,#14524f)!important;color:#fff3d4!important}
+.game13.won13 .message13{color:#22634f;font-size:16px}
+.world7 .panel7 .hall13 .trialGrid7{gap:8px;margin:12px auto;max-width:850px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.world7 .panel7 .hall13 .trialGrid7 button{min-width:0;min-height:105px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px;line-height:1.15;font-size:15px}
+.hall13 .trialGrid7 img{width:58px;height:58px;object-fit:contain}
+@media(orientation:portrait){
+ #view.world7[data-room=games]:has(#trial13) .panel7.artPanel7{flex:1 1 0;max-height:none!important;min-height:0!important;margin:8px auto;width:calc(100% - 16px)!important}
+ .world7 .panel7 .game13 .gamehead13{flex-wrap:wrap;gap:4px}
+ .world7 .panel7 .gamehead13 h2{font-size:21px}
+ .world7 .panel7 .game13 .hint13{font-size:15px}
+ .world7 .panel7 .hall13 .trialGrid7{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .world7 .panel7 #trial13 .board13{padding:14px;gap:6px}
+ #trial13 .face13 img{height:clamp(38px,9vh,80px)}
+ #trial13.game-0 .face13 small{display:none}
+ .game13 .prize13{padding:3px 7px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #view.world7[data-room=games]:has(#trial13) .panel7{inset:58px 3% 6px!important;padding:9px!important}
+ .world7 .panel7 .game13{grid-template-columns:minmax(170px,35%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px 12px}
+ .game13 .gamehead13{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important}
+ .game13 .hint13{grid-column:1;grid-row:2}
+ .game13 .play13{display:contents}
+ .game13 .challenge13{grid-column:1;grid-row:3;align-self:start;text-align:left}
+ .world7 .panel7 #trial13 .board13{grid-column:2;grid-row:1/5;min-height:0;height:100%;max-height:100%;padding:14px;gap:6px}
+ .game13 .foot13{grid-column:1;grid-row:4}
+ .world7 .panel7 .game13 .gamehead13 h2{font-size:20px}
+ .world7 .panel7 .game13 .hint13{font-size:14px;line-height:1.3}
+ .game13 .slots13{justify-content:flex-start;gap:3px;flex-wrap:nowrap}
+ .game13 .slots13 span{width:25px;height:29px;font-size:20px}
+ .world7 .panel7 .game13 .message13{font-size:13px;min-height:34px}
+ .world7 .panel7 .game13 .buttons13 button{font-size:12px;padding:5px}
+ #trial13 .face13 img{height:clamp(36px,14vh,70px)}
+ #trial13.game-2 .face13 img,#trial13.game-3 .face13 img{max-height:100%;height:100%}
+ #trial13 .face13 small{font-size:10px}
+ .world7 .panel7 .hall13 .trialGrid7 button{min-height:90px;font-size:13px;padding:5px;gap:2px}
+ .hall13 .trialGrid7 img{width:42px;height:42px}
+}
+@media(min-height:900px){.world7 .panel7 #trial13 .board13{max-height:650px;align-self:center}}
+@media(prefers-reduced-motion:reduce){#trial13 *{transition:none!important;animation:none!important}}
+/* Reserve feedback space so success and mistakes cannot move the playing field. */
+.game13 .progress13{height:36px;min-height:36px;display:flex;align-items:center;justify-content:center}
+.world7 .panel7 .game13 .message13{height:42px;min-height:42px}
+@media(orientation:landscape) and (max-height:600px){.game13 .progress13{justify-content:flex-start}.world7 .panel7 .game13 .message13{font-size:13px}}
+.world7 .panel7 .hall13 .trialGrid7 button span{font:650 15px/1.2 system-ui!important;overflow-wrap:normal;word-break:normal;text-align:center}
+#trial13 .number13{font-size:clamp(30px,5vw,46px)}
+.game13{position:relative}
+.world7[data-room=games] .wallet10 [aria-label=Монеты]{display:none}
+.world7[data-room=games] .wallet10 [aria-label=Кристаллы]{min-width:55px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+@media(orientation:portrait){
+ .game13 .play13{justify-content:center}
+ .world7 .panel7 #trial13 .board13{flex:0 1 auto;aspect-ratio:var(--ratio13,1);height:auto;max-height:100%;width:min(100%,520px)}
+ .game-0,.game-1,.game-3,.game-4,.game-5,.game-6,.game-7{--ratio13:1.35}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .world7 .panel7 .game13 .gamehead13{display:block!important;min-height:23px}
+ .game13 .gamehead13 .prize13{position:absolute;right:21px;top:6px;z-index:3;font-size:12px;padding:2px 6px;background:#e4eedbef}
+ .world7 .panel7 #trial13 .board13{padding-top:38px}
+ .world7 .panel7 .game13 .question13{font-size:20px;line-height:1.1}
+ .game13 .progress13{height:28px;min-height:28px;font-size:12px;line-height:1.15}
+ .game13 .slots13{margin:2px 0}
+ .game13 .slots13 span{height:25px}
+ .world7 .panel7 .game13 .message13{height:36px;min-height:36px;font-size:12px}
+ .world7 .panel7 .hall13 .trialGrid7 button span{font-size:13px!important}
+}

@@ -1,15 +1,121 @@
 window.Trials7=(()=>{
-const names=['Память дракона','Цепочка кристаллов','Лабиринт','Найди лишнее','Башня чисел','Рунное слово','Магические пары','Светлячки'],icons=['🃏','💎','🧭','🔍','🔢','🔤','✨','🌟'];
-let g=null, timer=0, serial=0;
-const shuffle=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),rand=n=>Math.floor(Math.random()*n);
-function start(i){if(!Number.isInteger(i)||i<0||i>=names.length)return;clearTimeout(timer);g={i,serial:++serial,done:false,msg:'',picked:[],level:0};let a=2+rand(7),b=2+rand(7);if(i===0)g.cards=shuffle(['🐉','💎','🍎','🌙','🐉','💎','🍎','🌙']);if(i===1){g.q=[a,a+b,a+2*b].join(' · ');g.answer=a+3*b;g.options=shuffle([g.answer,g.answer+1,g.answer-1,g.answer+b])}if(i===2){g.pos=0;g.walls=[1,5,9,10];}if(i===3){g.answer=rand(12);g.options=Array.from({length:12},(_,j)=>j===g.answer?'🌙':'⭐')}if(i===4){g.q=a+' × '+b;g.answer=a*b;g.options=shuffle([a*b,a*b+a,a*b-a,a*b+1])}if(i===5){g.word=['ДРАКОН','ШКОЛА','КНИГА','ЗВЕЗДА'][rand(4)];g.cards=shuffle([...g.word]);g.q='Собери слово: '+({'ДРАКОН':'крылатый сказочный герой','ШКОЛА':'место, где учатся','КНИГА':'её читают','ЗВЕЗДА':'сияет ночью'}[g.word])}if(i===6){g.cards=shuffle(['🐝','🍯','🐄','🥛','🌳','🍎']);g.pairs=[['🐝','🍯'],['🐄','🥛'],['🌳','🍎']]}if(i===7){g.seq=Array.from({length:4},()=>rand(4));g.show=true;let id=g.serial;timer=setTimeout(()=>{if(g?.serial===id){g.show=false;render()}},2200)}render()}
-function win(){if(!g||g.done)return;g.done=true;g.msg=awardTrial7();render()}
-function choose(j){if(!Number.isInteger(j)||j<0||!g||g.done||g.lock)return;let count=g.i===2?16:g.i===7?4:(g.cards||g.options||[]).length;if(j>=count)return;let i=g.i;if([1,3,4].includes(i)){if((i===3?j:g.options[j])===g.answer)win();else{g.msg='Попробуй ещё!';render()}return}
-if(i===0||i===6){if(g.picked.includes(j)||g.matched?.includes(j))return;g.picked.push(j);if(g.picked.length===2){let [a,b]=g.picked,ok=i===0?g.cards[a]===g.cards[b]:g.pairs.some(p=>p.includes(g.cards[a])&&p.includes(g.cards[b]));if(ok){g.matched=(g.matched||[]).concat(g.picked);g.picked=[];if(g.matched.length===g.cards.length){win();return}}else{g.lock=true;let id=g.serial;timer=setTimeout(()=>{if(g?.serial===id){g.picked=[];g.lock=false;render()}},650)}}render();return}
-if(i===2){let p=g.pos;if(j<0||j>15||g.walls.includes(j)||Math.abs(j%4-p%4)+Math.abs(Math.floor(j/4)-Math.floor(p/4))!==1)return;g.pos=j;if(j===15)win();else render();return}
-if(i===5){if(g.picked.includes(j))return;g.picked.push(j);if(g.picked.map(k=>g.cards[k]).join('')===g.word){win();return}if(g.picked.length===g.word.length){g.picked=[];g.msg='Попробуй другой порядок'}render();return}
-if(i===7&&!g.show){if(j===g.seq[g.picked.length]){g.picked.push(j);if(g.picked.length===g.seq.length){win();return}}else{g.picked=[];g.msg='Начни последовательность сначала'}render()}}
-const artPaths={"maze10":"M5 24V5H43V43H5V32H24V16H15V23M33 5V33","find10":"M32 32L43 43M34 20A14 14 0 1 1 6 20A14 14 0 1 1 34 20M20 13L23 18L28 20L20 27L13 20L17 18Z","numbers10":"M6 40V31H42V40ZM12 31V21H36V31M18 21V10H30V21","rune10":"M14 42V6L36 24L14 33M14 6L35 13L14 25","pairs10":"M4 13H24V42H4Z M16 12V6H42V35H30 M14 20L19 27L14 34L9 27Z","glow10":"M24 7V2M24 46V41M7 24H2M46 24H41M24 12A12 12 0 1 1 23.99 12M9 9L12 12M36 36L39 39M9 39L12 36M36 12L39 9","🐉":"M8 36Q5 16 22 17L19 6L31 15L40 12L37 24Q44 36 29 40L15 40Z M27 23H29","💎":"M24 4L42 20L24 44L6 20Z M6 20H42M24 4V44","🍎":"M24 16C5 4 3 35 17 42Q24 38 31 42C45 35 43 4 24 16Z M24 16Q22 5 34 5","🌙":"M35 5A20 20 0 1 0 43 34A18 18 0 0 1 35 5Z","⭐":"M24 4L30 18L45 19L34 29L38 44L24 36L10 44L14 29L3 19L18 18Z","◆":"M24 5L43 24L24 43L5 24Z M24 13L35 24L24 35L13 24Z","✓":"M8 24L19 35L40 12","🪨":"M5 33L10 15L27 7L42 19L44 36L23 43Z M10 15L25 25L42 19","🏁":"M12 43V5H40L33 15L40 25H12","·":"M20 24H28","🐝":"M14 24A10 13 0 1 0 34 24A10 13 0 1 0 14 24 M15 20H33M15 28H33M17 15Q1 3 5 20M31 15Q47 3 43 20","🍯":"M13 14H35L40 24L35 42H13L8 24Z M12 7H36V14H12Z","🐄":"M9 15L4 5L17 11H31L44 5L39 15V33Q24 45 9 33Z M17 22H19M29 22H31M15 31H33","🥛":"M10 6H38L33 43H15Z M13 19H35","🌳":"M24 43V28M12 30Q0 22 12 14Q10 1 24 5Q38 1 36 14Q48 22 36 30Z","🃏":"M8 5H34V39H8Z M14 10L28 22L14 34Z M38 12H43V44H17","🧭":"M24 4A20 20 0 1 0 24 44A20 20 0 1 0 24 4 M31 13L27 27L13 35L20 20Z","🔍":"M19 5A14 14 0 1 0 19 33A14 14 0 1 0 19 5 M29 29L43 43","🔢":"M8 9H40V39H8Z M24 9V39M8 24H40","🔤":"M8 39L20 8L32 39M13 27H27M35 12H43M39 12V39","✨":"M24 3L29 19L45 24L29 29L24 45L19 29L3 24L19 19Z","🌟":"M24 4L30 18L45 19L34 29L38 44L24 36L10 44L14 29L3 19L18 18Z"},artColors={"🔴":"#ce6665","🔵":"#638dc7","🟢":"#71a77b","🟡":"#d8b456"};function art(v){if(artColors[v])return '<svg class="trialArt7" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L43 24L24 45L5 24Z" fill="'+artColors[v]+'" stroke="#ffe2a0" stroke-width="2"/><path d="M24 3V45M5 24H43" stroke="#fff" opacity=".35"/></svg>';if(!artPaths[v])return String(v);return '<svg class="trialArt7" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+artPaths[v]+'"/></svg>'}
-function draw(){if(!g)return '<section class="trialHall7"><h2>Зал магических испытаний</h2><p>За каждую победу +5 кристаллов</p><div class="trialGrid7">'+names.map((n,i)=>'<button onclick="Trials7.start('+i+')"><span>'+art(['🐉','💎','maze10','find10','numbers10','rune10','pairs10','glow10'][i])+'</span>'+n+'</button>').join('')+'</div></section>';let i=g.i, cells=[],hint=['Открой одинаковые руны','Продолжи числовой ряд','Дойди до флага по соседним клеткам','Найди отличающийся символ','Реши пример','Собери слово','Соедини связанные предметы','Запомни порядок цветов'][i];if(i===0||i===6)cells=g.cards.map((v,j)=>g.matched?.includes(j)?'✓':i===6||g.picked.includes(j)?v:'◆');if([1,3,4].includes(i))cells=g.options;if(i===2)cells=Array.from({length:16},(_,j)=>j===g.pos?'🐉':g.walls.includes(j)?'🪨':j===15?'🏁':'·');if(i===5)cells=g.cards.map((v,j)=>g.picked.includes(j)?'✓':v);if(i===7)cells=['🔴','🔵','🟢','🟡'];return '<section class="trialHall7"><button onclick="Trials7.exit()">‹ Зал</button><h2>'+names[i]+'</h2><p>'+hint+'</p><p>'+ (g.q||'')+'</p>'+(i===5?'<p>'+g.picked.map(j=>g.cards[j]).join(' ')+'</p>':'')+(i===7?'<p>'+(g.show?g.seq.map(j=>art(cells[j])).join(' '):'Запомнено: '+g.picked.length+'/4')+'</p>':'')+'<div class="trialCells7" style="--cols:'+([0,2,3].includes(i)?4: i===6?3:4)+'">'+cells.map((v,j)=>'<button '+(g.done||g.show?'disabled':'')+' aria-label="'+(typeof v==='number'?v:({'◆':'Закрытая карта','·':'Свободная клетка','✓':'Готово','🔴':'Красный','🔵':'Синий','🟢':'Зелёный','🟡':'Жёлтый','🐉':'Дракон','💎':'Кристалл','🍎':'Яблоко','🌙':'Луна','⭐':'Звезда','🪨':'Камень','🏁':'Финиш','🐝':'Пчела','🍯':'Мёд','🐄':'Корова','🥛':'Молоко','🌳':'Дерево'}[v]||v))+'" onclick="Trials7.choose('+j+')">'+art(v)+'</button>').join('')+'</div><p role="status">'+g.msg+'</p>'+(g.done?'<button onclick="Trials7.start('+i+')">Ещё испытание</button>':'')+'</section>'}
-function exit(){clearTimeout(timer);g=null;render()}return {start,choose,draw,exit,active:()=>g!==null};
+ const names=['Память дракона','Цепочка кристаллов','Лабиринт','Найди лишнее','Башня чисел','Рунное слово','Магические пары','Светлячки'];
+ const covers=['memory','gem','maze','find','numbers','rune','pairs','glow'];
+ const hints=['Открой две одинаковые картинки. Найди все четыре пары.','Выбери число, которое продолжает ряд.','Веди дракона к флажку. Нажимай соседние клетки без камней.','Найди картинку, которая отличается от остальных.','Реши пример и выбери ответ.','Собери слово по подсказке. Нажимай буквы по порядку.','Соедини два связанных предмета. Найди три пары.','Запомни огоньки и повтори их порядок.'];
+ const labels={dragon:'Дракон',gem:'Кристалл',apple:'Яблоко',moon:'Луна',star:'Звезда',rock:'Камень',flag:'Финиш',bee:'Пчела',honey:'Мёд',cow:'Корова',milk:'Молоко',tree:'Дерево',back:'Закрытая карта',empty:'Свободная клетка',red:'Красная звезда',blue:'Синий кристалл',green:'Зелёное дерево',yellow:'Жёлтая луна'};
+ const colors=['red','blue','green','yellow'];
+ let g=null,timer=0,serial=0;
+ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),rand=n=>Math.floor(Math.random()*n);
+ const img=(name,cls='')=>'<img class="'+cls+'" alt="" draggable="false" src="assets/games/'+name+'.svg">';
+ function cancel(){clearTimeout(timer);timer=0}
+ function start(i){
+  if(!Number.isInteger(i)||i<0||i>=names.length)return;
+  cancel();g={i,serial:++serial,done:false,msg:'',picked:[],matched:[],phase:'input',flash:-1};
+  let a=2+rand(7),b=2+rand(7);
+  if(i===0)g.cards=shuffle(['dragon','gem','apple','moon','dragon','gem','apple','moon']);
+  if(i===1){g.q=[a,a+b,a+2*b].join(' · ')+' · ?';g.answer=a+3*b;g.options=shuffle([g.answer,g.answer+1,g.answer-1,g.answer+b])}
+  if(i===2){g.pos=0;g.walls=[1,5,9,10]}
+  if(i===3){g.answer=rand(12);g.options=Array.from({length:12},(_,j)=>j===g.answer?'moon':'star')}
+  if(i===4){g.q=a+' × '+b+' = ?';g.answer=a*b;g.options=shuffle([a*b,a*b+a,a*b-a,a*b+1])}
+  if(i===5){g.word=['ДРАКОН','ШКОЛА','КНИГА','ЗВЕЗДА'][rand(4)];g.cards=shuffle([...g.word]);g.q=({'ДРАКОН':'Крылатый сказочный герой','ШКОЛА':'Место, где учатся','КНИГА':'Её читают','ЗВЕЗДА':'Сияет ночью'}[g.word])}
+  if(i===6){g.cards=shuffle(['bee','honey','cow','milk','tree','apple']);g.pairs=[['bee','honey'],['cow','milk'],['tree','apple']]}
+  if(i===7){g.seq=Array.from({length:4},()=>rand(4));g.phase='ready'}
+  mount()
+ }
+ function root(){const r=document.getElementById('trial13');return r&&g&&Number(r.dataset.serial)===g.serial?r:null}
+ function mount(){
+  if(room62!=='games'){go62('games');return}
+  const panel=document.querySelector('#view .panel7');
+  if(panel){panel.innerHTML=draw();panel.scrollTop=0;paint()}
+  else render()
+ }
+ function count(){return g.i===2?16:g.i===7?4:(g.cards||g.options).length}
+ function face(j){
+  const i=g.i;
+  if(i===0)return g.matched.includes(j)||g.picked.includes(j)?g.cards[j]:'back';
+  if(i===6)return g.cards[j];
+  if(i===2)return j===g.pos?'dragon':g.walls.includes(j)?'rock':j===15?'flag':'empty';
+  if(i===5)return g.cards[j];
+  if(i===7)return colors[j];
+  return g.options[j]
+ }
+ function faceHtml(v){
+  if(v==='dragon')return '<img class="dragon-token13" alt="" draggable="false" src="assets/sprites/'+(types6[db.pet6.type]||'forest')+'.webp">'+(g&&g.i===0?'<small>Дракон</small>':'');
+  if(v==='back')return '<img class="back13" alt="" draggable="false" src="assets/games/card-back.webp">';
+  if(v==='empty')return '<span class="path13" aria-hidden="true">·</span>';
+  if(labels[v])return img(v)+(g&&[0,6].includes(g.i)?'<small>'+labels[v]+'</small>':'');
+  return '<span class="number13">'+v+'</span>'
+ }
+ function cell(j){const v=face(j);return '<button type="button" class="cell13" data-cell="'+j+'" data-face="'+v+'" aria-label="'+(labels[v]||v)+'" onclick="Trials7.choose('+j+')"><span class="face13">'+faceHtml(v)+'</span><span class="check13" aria-hidden="true">✓</span></button>'}
+ function draw(){
+  if(!g)return '<section class="trialHall7 hall13"><h2>Выбери испытание</h2><p>За каждую победу — 5 кристаллов.</p><div class="trialGrid7">'+names.map((n,i)=>'<button type="button" onclick="Trials7.start('+i+')">'+img(covers[i])+'<span>'+n+'</span></button>').join('')+'</div></section>';
+  Promise.resolve().then(paint);
+  const slots=g.i===5?g.word.length:g.i===7?4:0;
+  return '<section id="trial13" class="trialHall7 game13 game-'+g.i+'" data-serial="'+g.serial+'"><header class="gamehead13"><h2>'+names[g.i]+'</h2><span class="prize13" role="img" aria-label="Награда за победу — 5 кристаллов">'+img('gem')+'5 за победу</span></header><p class="hint13">'+hints[g.i]+'</p><div class="play13"><div class="challenge13"><p class="question13">'+(g.q||'')+'</p>'+(slots?'<div class="slots13" aria-label="'+(g.i===5?'Собранное слово':'Прогресс последовательности')+'">'+Array.from({length:slots},(_,j)=>'<span data-slot="'+j+'">·</span>').join('')+'</div>':'')+'<div class="progress13" role="status" aria-live="polite"></div></div><div class="trialCells7 board13" style="--cols:'+([0,2,3].includes(g.i)?4:g.i===6?3:g.i===5?3:2)+'">'+Array.from({length:count()},(_,j)=>cell(j)).join('')+'</div></div><footer class="foot13"><p class="message13" role="status" aria-live="polite"></p><div class="buttons13"><button class="aux13" onclick="Trials7.exit()">К играм</button>'+(g.i===5?'<button class="undo13" onclick="Trials7.undo()">Убрать букву</button>':'')+(g.i===7?'<button class="watch13" onclick="Trials7.watch()">Показать порядок</button>':'')+'<button class="again13" hidden onclick="Trials7.start('+g.i+')">Играть ещё</button></div></footer></section>'
+ }
+ function progress(){
+  if(g.done)return 'Испытание пройдено';
+  if(g.i===0||g.i===6)return 'Пары: '+g.matched.length/2+' из '+g.cards.length/2;
+  if(g.i===7)return g.phase==='ready'?'Нажми «Показать порядок»':g.phase==='watch'?'Смотри на огоньки':'Повтори: '+g.picked.length+' из 4';
+  if(g.i===5)return 'Буквы: '+g.picked.length+' из '+g.word.length;
+  if(g.i===2)return 'К флажку по соседним клеткам.';
+  return 'Выбери один ответ'
+ }
+ function paint(){
+  const r=root();if(!r)return;
+  r.classList.toggle('won13',g.done);
+  const grid=r.querySelector('.board13');grid.setAttribute('aria-busy',String(!!g.lock));
+  r.querySelectorAll('[data-cell]').forEach((el,j)=>{
+   const v=face(j);
+   if(el.dataset.face!==String(v)){el.querySelector('.face13').innerHTML=faceHtml(v);el.dataset.face=v}
+   const picked=g.picked.includes(j),matched=g.matched.includes(j);
+   const canMove=g.i===2&&!g.walls.includes(j)&&Math.abs(j%4-g.pos%4)+Math.abs(Math.floor(j/4)-Math.floor(g.pos/4))===1;
+   el.classList.toggle('selected13',picked);el.classList.toggle('matched13',matched);el.classList.toggle('backcell13',v==='back');el.classList.toggle('wall13',v==='rock');el.classList.toggle('step13',canMove&&!g.done);el.classList.toggle('lit13',g.i===7&&g.flash===j);el.classList.toggle('used13',g.i===5&&picked);
+   const blocked=g.done||!!g.lock||matched||(g.i===5&&picked)||(g.i===7&&g.phase!=='input')||(g.i===2&&!canMove);
+   el.setAttribute('aria-disabled',String(blocked));
+   el.setAttribute('aria-label',(labels[v]||v)+(matched?' · пара найдена':g.i===2&&canMove?' · можно перейти':''));
+  });
+  r.querySelectorAll('[data-slot]').forEach((el,j)=>{
+   const text=g.i===5?(g.picked[j]!=null?g.cards[g.picked[j]]:'·'):(j<g.picked.length?'✓':'·');
+   if(el.textContent!==text)el.textContent=text;el.classList.toggle('filled13',g.picked[j]!=null)
+  });
+  const status=r.querySelector('.progress13'),msg=r.querySelector('.message13');
+  if(status.textContent!==progress())status.textContent=progress();
+  if(msg.textContent!==g.msg)msg.textContent=g.msg;
+  r.querySelector('.again13').hidden=!g.done;
+  const watchButton=r.querySelector('.watch13');if(watchButton){watchButton.hidden=g.done;watchButton.disabled=g.phase==='watch';watchButton.textContent=g.phase==='ready'?'Показать порядок':'Показать ещё раз'}
+  const undoButton=r.querySelector('.undo13');if(undoButton){undoButton.hidden=g.done;undoButton.disabled=!g.picked.length}
+  const wallet=document.querySelector('.wallet10 [aria-label="Кристаллы"]');if(wallet){const last=wallet.lastChild;if(last?.nodeType===3)last.nodeValue=String(room9().gems)}
+ }
+ function win(){if(!g||g.done)return;g.done=true;g.msg=awardTrial7();cancel();paint()}
+ function later(fn,ms){const id=g.serial;cancel();timer=setTimeout(()=>{if(g&&g.serial===id){timer=0;fn()}},ms)}
+ function choose(j){
+  if(!Number.isInteger(j)||!g||j<0||j>=count()||g.done||g.lock)return;
+  const i=g.i;g.msg='';
+  if([1,3,4].includes(i)){if((i===3?j:g.options[j])===g.answer)win();else{g.msg='Попробуй другой вариант.';paint()}return}
+  if(i===0||i===6){
+   if(g.picked.includes(j)||g.matched.includes(j))return;
+   g.picked.push(j);
+   if(g.picked.length===2){const [a,b]=g.picked,ok=i===0?g.cards[a]===g.cards[b]:g.pairs.some(p=>p.includes(g.cards[a])&&p.includes(g.cards[b]));
+    if(ok){g.matched.push(...g.picked);g.picked=[];g.msg='Пара найдена!';if(g.matched.length===g.cards.length){win();return}}
+    else{g.lock=true;g.msg='Картинки не совпали. Попробуй ещё.';later(()=>{g.picked=[];g.lock=false;paint()},900)}
+   }paint();return
+  }
+  if(i===2){const p=g.pos;if(g.walls.includes(j)||Math.abs(j%4-p%4)+Math.abs(Math.floor(j/4)-Math.floor(p/4))!==1)return;g.pos=j;if(j===15)win();else paint();return}
+  if(i===5){if(g.picked.includes(j))return;const prefix=g.picked.map(k=>g.cards[k]).join('')+g.cards[j];if(!g.word.startsWith(prefix)){g.msg='Проверь подсказку. Попробуй другую букву.';paint();return}g.picked.push(j);if(prefix===g.word)win();else paint();return}
+  if(i===7&&g.phase==='input'){if(j===g.seq[g.picked.length]){g.picked.push(j);if(g.picked.length===g.seq.length){win();return}}else{g.picked=[];g.msg='Начни сначала или посмотри порядок ещё раз.'}paint()}
+ }
+ function undo(){if(g?.i!==5||g.done||!g.picked.length)return;g.picked.pop();g.msg='';paint()}
+ function watch(){
+  if(g?.i!==7||g.done||g.phase==='watch')return;
+  cancel();g.picked=[];g.phase='watch';g.msg='';let step=0;
+  const next=()=>{
+   if(document.hidden||room62!=='games'){g.phase='ready';g.flash=-1;paint();return}
+   if(step===g.seq.length){g.phase='input';g.flash=-1;paint();return}
+   g.flash=g.seq[step++];paint();later(()=>{g.flash=-1;paint();later(next,220)},650)
+  };next()
+ }
+ function exit(){cancel();g=null;const panel=room62==='games'?document.querySelector('#view .panel7'):null;if(panel){panel.innerHTML=draw();panel.scrollTop=0}else render()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&g?.i===7&&g.phase==='watch'){cancel();g.phase='ready';g.flash=-1;g.msg='Нажми «Показать порядок», когда вернёшься.';paint()}});
+ return {start,choose,draw,exit,undo,watch,active:()=>g!==null};
 })();
