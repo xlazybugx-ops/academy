@@ -1,12 +1,21 @@
 const familyCatalog22=[
  ['console','Консоль · 15 минут','Дополнительные 15 минут в согласованный с родителем день.',15],
  ['film','Я выбираю фильм','Выбери фильм для семейного вечера. Вместе решите, что смотреть.',10],
- ['minecraft','Minecraft вместе · 30 минут','Постройте что-нибудь вместе с родителем. Договоритесь о времени.',20],
+ ['minecraft','Minecraft вместе · 30 минут','Постройте что-нибудь вместе с родителем. 30 минут входят в общий игровой лимит выходного.',20],
  ['board','Настольная игра вместе','Выбери игру для семейного вечера.',10],
  ['walk','Я выбираю прогулку','Предложи маршрут или семейное приключение.',10],
- ['dinner','Готовим вместе','Выбери блюдо и приготовьте его всей семьёй.',15]
+ ['dinner','Готовим вместе','Выбери блюдо и приготовьте его всей семьёй.',15],
+ ['picnic','Семейный пикник','Выбери место и вместе подготовьте перекус.',20],
+ ['baking','Домашняя пекарня','Испеките печенье, пиццу или пирог вместе.',15],
+ ['craft','Творческая мастерская','Выбери поделку, рисунок или лепку и создайте её вместе.',10],
+ ['lego','Большая стройка','Соберите вместе LEGO или другой конструктор.',15],
+ ['quest','Домашний квест','Родитель подготовит поиск сокровищ с подсказками.',20],
+ ['science','Домашняя лаборатория','Проведите вместе простой опыт под присмотром взрослого.',15],
+ ['story','История перед сном','Придумайте вместе сказку с твоим героем.',10],
+ ['music','Семейная дискотека','Выбери музыку для совместных танцев или караоке.',10],
+ ['adventure','День маленьких открытий','Выбери семейное занятие: парк, музей или новое место. Согласуйте план заранее.',25]
 ];
-function family22(){return db.family22??={config:Object.fromEntries(familyCatalog22.map(([id,,,cost])=>[id,{cost,enabled:true}])),requests:[],skills:{},goal:null}}
+function family22(){const f=db.family22??={config:{},requests:[],skills:{},goal:null};for(const [id,,,cost] of familyCatalog22)f.config[id]??={cost,enabled:true};return f}
 function requestFamily22(id){
  const f=family22(),item=familyCatalog22.find(x=>x[0]===id),cfg=f.config[id],m=room9();
  if(!item||!cfg?.enabled||!Number.isInteger(cfg.cost)||cfg.cost<1||m.gems<cfg.cost||f.requests.some(r=>r.id===id&&['pending','approved'].includes(r.status)))return;
@@ -16,10 +25,10 @@ function goalFamily22(id){if(!familyCatalog22.some(x=>x[0]===id))return;family22
 function resolveFamily22(i,status){
  if(!parent||!Number.isInteger(i))return;const r=family22().requests[i];if(!r)return;
  if(r.status==='pending'&&['approved','cancelled'].includes(status)){
-  if(status==='approved'&&r.id==='console'){const k=document.getElementById('family-date-'+i)?.value;if(!k||k<today||allowed(k)+15>db.settings.limit)return alert('Выберите день с доступными 15 минутами в пределах дневного лимита');playDay(k).extra+=15;r.date=k}
+  if(status==='approved'&&gameMinutes25(r.id)>0){const k=document.getElementById('family-date-'+i)?.value;if(!k||k<today||!isWeekend25(k)||allowed(k)+gameMinutes25(r.id)>consoleCap25(k))return alert('Выберите день с доступным временем для бонуса в пределах общего лимита выходного');playDay(k).extra+=gameMinutes25(r.id);r.date=k}
   if(status==='cancelled')room9().gems+=r.cost;r.status=status;
  }else if(r.status==='approved'&&['done','cancelled'].includes(status)){
-  if(status==='cancelled'&&r.id==='console'&&r.date){if(playDay(r.date).used>allowed(r.date)-15)return alert('Часть времени уже использована. Отметьте бонус полученным');playDay(r.date).extra=Math.max(0,playDay(r.date).extra-15)}
+  if(status==='cancelled'&&gameMinutes25(r.id)>0&&r.date){const old=playDay(r.date).extra;playDay(r.date).extra=Math.max(0,old-gameMinutes25(r.id));if(playDay(r.date).used>allowed(r.date)){playDay(r.date).extra=old;return alert('Часть времени уже использована. Отметьте бонус полученным')}}
   if(status==='cancelled')room9().gems+=r.cost;r.status=status;
  }else return;
  r.updated=new Date().toISOString();save();render();
@@ -54,5 +63,5 @@ content11=function(){
 const parentBefore22=parentView;
 parentView=function(){
  const html=parentBefore22();if(!parent)return html;const f=family22();
- return html+'<section><h2>Семейные бонусы за кристаллы</h2><p>Договоритесь о доступных бонусах и ценах заранее. +2 кристалла за задание дня, +5 за квест и +5 за мини-игру. Награда — дополнительное семейное событие; обычное общение и совместное время не требуют оплаты. Для консоли выберите дату: 15 минут добавляются в существующий учёт времени с проверкой дневного лимита '+db.settings.limit+' мин и выбирайте время вместе. Старая покупка времени за монеты остаётся доступной.</p>'+familyCatalog22.map(([id,title])=>'<label class="setting"><span><input id="family-on-'+id+'" type="checkbox" '+(f.config[id].enabled?'checked':'')+'>'+esc(title)+'</span><input id="family-cost-'+id+'" type="number" min="1" max="500" value="'+f.config[id].cost+'" aria-label="Цена '+esc(title)+'"></label>').join('')+'<button onclick="saveFamily22()">Сохранить семейные бонусы</button></section><section><h2>Договорённости и получение</h2>'+f.requests.map((r,i)=>'<div class="shoprow"><b>'+esc(r.title)+'</b><p>'+esc(familyStatus22[r.status])+' · '+r.cost+' крист.</p>'+(r.status==='pending'&&r.id==='console'?`<label>Дата игры<input id="family-date-${i}" type="date" min="${today}" value="${today}"></label>`:'')+(r.date?'<p>Дата игры: '+esc(r.date)+'</p>':'')+(r.status==='pending'?`<button onclick="resolveFamily22(${i},'approved')">Договорились</button>`:'')+(['pending','approved'].includes(r.status)?`<button onclick="resolveFamily22(${i},'cancelled')">Отменить и вернуть кристаллы</button>`:'')+(r.status==='approved'?`<button onclick="resolveFamily22(${i},'done')">Бонус получен</button>`:'')+'</div>').join('')+'</section>';
+ return html+'<section><h2>Семейные бонусы за кристаллы</h2><p>Договоритесь о доступных бонусах и ценах заранее. +2 кристалла за задание дня, +5 за квест и +5 за мини-игру. Награда — дополнительное семейное событие; обычное общение и совместное время не требуют оплаты. Для игровых бонусов (консоль и Minecraft) выберите выходной: базовое и приобретённое время вместе не более 60 минут в день, при подтверждённой идеальной неделе — 90 минут и выбирайте время вместе. Старая покупка времени за монеты остаётся доступной.</p>'+familyCatalog22.map(([id,title])=>'<label class="setting"><span><input id="family-on-'+id+'" type="checkbox" '+(f.config[id].enabled?'checked':'')+'>'+esc(title)+'</span><input id="family-cost-'+id+'" type="number" min="1" max="500" value="'+f.config[id].cost+'" aria-label="Цена '+esc(title)+'"></label>').join('')+'<button onclick="saveFamily22()">Сохранить семейные бонусы</button></section><section><h2>Договорённости и получение</h2>'+f.requests.map((r,i)=>'<div class="shoprow"><b>'+esc(r.title)+'</b><p>'+esc(familyStatus22[r.status])+' · '+r.cost+' крист.</p>'+(r.status==='pending'&&gameMinutes25(r.id)>0?`<label>Дата игры<input id="family-date-${i}" type="date" min="${today}" value="${today}"></label>`:'')+(r.date?'<p>Дата игры: '+esc(r.date)+'</p>':'')+(r.status==='pending'?`<button onclick="resolveFamily22(${i},'approved')">Договорились</button>`:'')+(['pending','approved'].includes(r.status)?`<button onclick="resolveFamily22(${i},'cancelled')">Отменить и вернуть кристаллы</button>`:'')+(r.status==='approved'?`<button onclick="resolveFamily22(${i},'done')">Бонус получен</button>`:'')+'</div>').join('')+'</section>';
 };
