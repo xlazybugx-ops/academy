@@ -7,8 +7,8 @@ from PIL import Image
 
 files = sorted(p for p in Path("assets").rglob("*") if p.is_file())
 files.extend([Path("icon.png"), Path("world.svg")])
-cache = json.loads(Path("sw.js").read_text().split("c.addAll(")[1].split(")")[0])
-missing = [s for s in cache if not Path(s).exists()]
+cache = json.JSONDecoder().raw_decode(Path("sw.js").read_text().split("c.addAll(")[1])[0]
+missing = [s for s in cache if not Path(s.split("?", 1)[0]).exists()]
 assert not missing, missing
 print("path,width,height,bytes,offline,sha256")
 for path in files:

@@ -1,3 +1,13 @@
+// Native SVG filters fix this model's CSS-filter rendering in WebKit.
+function colorFilter15(type,skin,id){
+ if(!Number.isInteger(Number(skin))||!skins12[skin]?.[1])return '';
+ const shift=skins12[skin][1]-[27,213,81,276,225,47][type],saturation=Number(skin)===4?.28:.65,light=Number(skin)===4?1.12:1.04;
+ return toneFilter15(id,shift,saturation,light)
+}
+function toneFilter15(id,shift,saturation,light=1){
+ return '<defs><filter id="'+id+'" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="'+shift+'"/><feColorMatrix type="saturate" values="'+saturation+'"/><feComponentTransfer><feFuncR type="linear" slope="'+light+'"/><feFuncG type="linear" slope="'+light+'"/><feFuncB type="linear" slope="'+light+'"/></feComponentTransfer></filter></defs>'
+}
+
 // Coordinates are in the same 200-unit model space as the six source sprites.
 // Neck profiles follow the lower jaw. Cloth, jewellery and headwear share these anchors.
 const fit12=[
@@ -71,16 +81,17 @@ dragon8=function(type,wear=true,preview={}){
  const h=get('hat'),horn=get('horn'),s=get('cape'),w=get('wing'),v=get('vest'),c=get('mantle');
  const set=preview.wing!=null||preview.vest!=null?null:Object.hasOwn(preview,'outfit')?preview.outfit:wear?p.outfit:null;
  const skin=Object.hasOwn(preview,'skin')?preview.skin:wear?p.skin12:0;
- const [cx,cy,,,,,wing]=shapes8[type],src='assets/sprites/'+types6[type]+'.webp',filter=palette12(type,skin);
+ const [cx,cy,,,,,wing]=shapes8[type],src='assets/sprites/'+types6[type]+'.webp';
+ const colorID=uid+'-color',nativeColor=colorFilter15(type,skin,colorID);
  const raw='<image href="'+src+'" width="200" height="200"/>';
  const patch=type===1||type===4?`<image href="assets/v6/${types6[type]}.webp" width="200" height="200" style="clip-path:path('M30 74 L40 66 L44 46 L72 32 L88 54 L88 74 L75 84 L70 104 L100 121 L106 148 L82 165 L63 154 L42 131 L51 102 L56 85 L32 82 Z')"/>`:'';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
- html+='<g data-layer="body" style="'+(filter?'filter:'+filter:'')+'">'+patch+raw+'</g>';
+ html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+patch+raw+'</g>';
  if(c!=null)html+=mantle12(type,c,uid+'-mantle');
  if(themes9[set])html+=wing9(type,themes9[set]);
- else if(w!=null)html+='<g data-layer="wing" style="clip-path:path(\''+wing+'\');filter:hue-rotate('+[125,225,305][w]+'deg) saturate(1.7)">'+raw+'</g>';
- if(c!=null&&w==null&&!themes9[set])html+='<g data-layer="wing-front" style="clip-path:path(\''+wing+'\');'+(filter?'filter:'+filter:'')+'">'+raw+'</g>';
+ else if(w!=null){const wingID=uid+'-wing';html+=toneFilter15(wingID,[125,225,305][w],1.7)+'<g data-layer="wing" filter="url(#'+wingID+')" style="clip-path:path(\''+wing+'\')">'+raw+'</g>'}
+ if(c!=null&&w==null&&!themes9[set])html+='<g data-layer="wing-front" '+(nativeColor?'filter="url(#'+colorID+')" ':'')+'style="clip-path:path(\''+wing+'\')">'+raw+'</g>';
  if(themes9[set])html+=outfit9(type,set,false);
  else if(v!=null)html+=vest12(type,v,uid+'-vest');
  if(wear&&p.chain)html+=chain12(type);
