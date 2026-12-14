@@ -25,12 +25,15 @@ const cloth12=[
  ['Хранитель леса','#346447','#8cb66a','#203c34','#ffe7a0'],
  ['Морской странник','#246b85','#70c6cb','#203c59','#fff0bd'],
  ['Солнечный рыцарь','#b45b32','#f2ac55','#643a31','#fff0b0'],
- ['Лунный чародей','#504b86','#a8a0d4','#292d50','#e4e6fa']
+ ['Лунный чародей','#504b86','#a8a0d4','#292d50','#e4e6fa'],
+ ['Рассветный феникс','#9f4155','#f6ad85','#553045','#ffe4ac'],
+ ['Полярный страж','#4a7685','#b4e1df','#29434e','#f2f6d8'],
+ ['Аметистовый мудрец','#715094','#c5a0de','#3c3157','#f9dda5']
 ];
 const cuts12={
- cape:{count:10,cost:[0,15,30,20,20,25,30,30,35,35]},
- hat:{count:7,cost:[0,15,30,30,30,35,35]},horn:{count:7,cost:[0,15,30,30,30,35,35]},wing:{count:7,cost:[0,15,30,30,30,35,35]},
- vest:{count:8,cost:[10,20,25,25,30,30,35,35]},mantle:{count:8,cost:[15,20,30,30,30,30,35,35]}
+ cape:{count:13,cost:[0,15,30,20,20,25,30,30,35,35,35,40,40]},
+ hat:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},horn:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},wing:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},
+ vest:{count:11,cost:[10,20,25,25,30,30,35,35,35,40,40]},mantle:{count:11,cost:[15,20,30,30,30,30,35,35,35,40,40]}
 };
 gear8.vest=['Жилет','vest12'];gear8.mantle=['Плащ','mantle12'];
 const skins12=[
@@ -39,7 +42,7 @@ const skins12=[
 ];
 let serial12=0;
 function fabric12(id,p){
- return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="${p[3]}"/><stop offset=".22" stop-color="${p[1]}"/><stop offset=".48" stop-color="${p[2]}"/><stop offset=".75" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient><pattern id="${id}-knit" width="4" height="4" patternUnits="userSpaceOnUse"><path d="${cloth12.indexOf(p)<6?'M0 0L2 2L4 0M0 4L2 2L4 4':['M2 0Q5 2 2 4Q-1 2 2 0Z','M0 2Q1 0 2 2T4 2','M2 0L2 4M0 2L4 2M.5 .5L3.5 3.5','M3 0Q0 2 3 4Q1 2 3 0Z'][cloth12.indexOf(p)-6]}" fill="none" stroke="${p[4]}" stroke-opacity=".2" stroke-width=".45"/></pattern></defs>`
+ return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="${p[3]}"/><stop offset=".22" stop-color="${p[1]}"/><stop offset=".48" stop-color="${p[2]}"/><stop offset=".75" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient><pattern id="${id}-knit" width="4" height="4" patternUnits="userSpaceOnUse"><path d="${cloth12.indexOf(p)<6?'M0 0L2 2L4 0M0 4L2 2L4 4':['M2 0Q5 2 2 4Q-1 2 2 0Z','M0 2Q1 0 2 2T4 2','M2 0L2 4M0 2L4 2M.5 .5L3.5 3.5','M3 0Q0 2 3 4Q1 2 3 0Z','M0 4L2 0L4 4M1 3H3','M0 0L4 4M4 0L0 4M2 0V4','M2 0L4 2L2 4L0 2Z'][cloth12.indexOf(p)-6]}" fill="none" stroke="${p[4]}" stroke-opacity=".2" stroke-width=".45"/></pattern></defs>`
 }
 function scarf12(type,i,id){
  const {x,y,w,tilt}=fit12[type],p=cloth12[i%cloth12.length];
@@ -67,7 +70,7 @@ const vestFit16=[
  {body:'M47 104 Q54 112 61 118 Q69 112 77 104 L80 114 L87 122 L83 127 Q76 123 72 136 L66 151 L62 156 Q47 147 43 131 Q40 118 47 104Z',neck:'M47 104 Q54 112 61 118 Q69 112 77 104',arm:'M83 127 Q76 123 72 136 L66 151',hem:'M44 133 Q49 147 62 152 L64 149',seam:'M61 118 Q57 136 62 154',buttons:[[60,128],[60,139]]}
 ];
 function vest12(type,i,id){
- const p=cloth12[[2,1,4,3,6,7,8,9][i]],f=vestFit16[type];
+ const p=cloth12[[2,1,4,3,6,7,8,9,10,11,12][i]],f=vestFit16[type];
  return fabric12(id,p)+`<defs><clipPath id="${id}-cut"><path d="${f.body}"/></clipPath></defs>
  <g data-layer="vest" data-cut="${types6[type]}" stroke-linejoin="round">
  <path d="${f.body}" fill="url(#${id})" stroke="${p[3]}" stroke-width="1"/>
@@ -83,8 +86,9 @@ function vest12(type,i,id){
 // Head anchors follow the forehead rather than the transparent asset canvas.
 const headFit17=[ [62,44,-18,1], [61,45,-17,.94], [59,46,-16,.92], [57,48,-20,.94], [59,43,-17,.96], [57,45,-15,.94] ];
 function headwear17(type,kind,i,id){
- const [x,y,a,z]=headFit17[type],gold=['#e8b94f','#a8dcec','#d9a1d9','#8cb66a','#70c6cb','#f2ac55','#a8a0d4'][i],dark=['#805127','#426b93','#704577','#203c34','#203c59','#643a31','#292d50'][i],gem=['#d84d65','#459ecb','#8862bd','#ffe7a0','#fff0bd','#fff0b0','#e4e6fa'][i];
- const crest=i<3?'M-21 0 L-24 -17 L-13 -10 L-8 -24 L0 -13 L10 -25 L15 -10 L25 -18 L21 0 Q0 8 -21 0Z':['M-21 0L-23 -13Q-13 -25 -7 -12L0 -23L7 -12Q17 -25 24 -13L21 0Q0 8 -21 0Z','M-21 0L-23 -12Q-15 -4 -10 -18Q0 -6 10 -18Q16 -4 24 -12L21 0Q0 8 -21 0Z','M-21 0L-23 -17L-12 -12L0 -27L12 -12L24 -17L21 0Q0 8 -21 0Z','M-21 0L-23 -10L-12 -17L-5 -10L0 -24L5 -10L13 -17L24 -10L21 0Q0 8 -21 0Z'][i-3];
+ const [x,y,a,z]=headFit17[type],gold=['#e8b94f','#a8dcec','#d9a1d9','#8cb66a','#70c6cb','#f2ac55','#a8a0d4','#f6ad85','#b4e1df','#c5a0de'][i],dark=['#805127','#426b93','#704577','#203c34','#203c59','#643a31','#292d50','#553045','#29434e','#3c3157'][i],gem=['#d84d65','#459ecb','#8862bd','#ffe7a0','#fff0bd','#fff0b0','#e4e6fa','#ffe4ac','#f2f6d8','#f9dda5'][i];
+ let crest=i<3?'M-21 0 L-24 -17 L-13 -10 L-8 -24 L0 -13 L10 -25 L15 -10 L25 -18 L21 0 Q0 8 -21 0Z':['M-21 0L-23 -13Q-13 -25 -7 -12L0 -23L7 -12Q17 -25 24 -13L21 0Q0 8 -21 0Z','M-21 0L-23 -12Q-15 -4 -10 -18Q0 -6 10 -18Q16 -4 24 -12L21 0Q0 8 -21 0Z','M-21 0L-23 -17L-12 -12L0 -27L12 -12L24 -17L21 0Q0 8 -21 0Z','M-21 0L-23 -10L-12 -17L-5 -10L0 -24L5 -10L13 -17L24 -10L21 0Q0 8 -21 0Z'][((i-3)%4)];
+ if(i>=7)crest=['M-21 0L-23 -14L-15 -9L-9 -21L0 -14L9 -21L15 -9L24 -14L21 0Q0 8 -21 0Z','M-21 0L-21 -12L-14 -12L-14 -21L-5 -21L-5 -12L5 -12L5 -21L14 -21L14 -12L23 -12L21 0Q0 8 -21 0Z','M-21 0L-24 -8L-14 -17L-5 -8L0 -26L5 -8L14 -17L24 -8L21 0Q0 8 -21 0Z'][i-7];
  const placement=`translate(${x} ${y}) rotate(${a}) scale(${z})`;
  if(kind==='hat')return `<g data-layer="hat" transform="${placement}" stroke="${dark}" stroke-linejoin="round"><defs><linearGradient id="${id}"><stop stop-color="${dark}"/><stop offset=".45" stop-color="${gold}"/><stop offset=".65" stop-color="#fff0c2"/><stop offset="1" stop-color="${gold}"/></linearGradient></defs><path d="${crest}" fill="url(#${id})" stroke-width="1.2"/><path d="M-21 -3 Q0 4 21 -3 L21 2 Q0 9 -21 2Z" fill="${gold}" stroke-width="1"/><path d="M0 -10 L5 -4 L0 2 L-5 -4Z" fill="${gem}" stroke="#fff0c2"/><path d="M-17 -2L-15 0M15 -2L17 -1" stroke="#fff0c2" stroke-width="2"/></g>`;
  return nativeHorns20(type,i,id)
@@ -100,11 +104,11 @@ const hornContours20=[
  'M92 41Q119 33 130 14Q131 35 112 46L102 49Z M54 33Q66 20 76 9L74 23L63 38Z'
 ];
 function nativeHorns20(type,i,id){
- const shift=[0,170,255,90,160,20,245][i],saturation=[.8,.4,.65,.65,.65,1,.45][i];
+ const shift=[0,170,255,90,160,20,245,325,160,260][i],saturation=[.8,.4,.65,.65,.65,1,.45,.65,.3,.6][i];
  return toneFilter15(id+'-tone',shift,saturation,1.04)+`<defs><clipPath id="${id}-shape"><path d="${hornContours20[type]}"/></clipPath></defs><g data-layer="horn" clip-path="url(#${id}-shape)"><image href="assets/sprites/${types6[type]}.webp" width="200" height="200" filter="url(#${id}-tone)"/></g>`
 }
 function mantle12(type,i,id){
- const p=cloth12[[1,2,3,0,6,7,8,9][i]],shift=[0,0,-1,-3,-1,-1][type];
+ const p=cloth12[[1,2,3,0,6,7,8,9,10,11,12][i]],shift=[0,0,-1,-3,-1,-1][type];
  return fabric12(id,p)+`<g data-layer="mantle" transform="translate(${shift} 0)"><path d="M86 89 Q103 91 113 113 Q128 145 164 160 Q144 177 116 167 Q99 158 89 136 L77 105Z" fill="url(#${id})" stroke="${p[3]}" stroke-width="1.2"/><path d="M105 107Q112 148 144 162M115 122Q125 152 156 161" fill="none" stroke="${p[2]}" stroke-opacity=".65" stroke-width="2"/><path d="M111 163 Q140 174 158 160" fill="none" stroke="${p[4]}" stroke-width="2"/></g>`
 }
 function chain12(type){
@@ -135,7 +139,7 @@ dragon8=function(type,wear=true,preview={}){
  const wingClip=uid+'-wing-cut';
  html+='<defs><clipPath id="'+wingClip+'"><path d="'+wing+'"/></clipPath></defs>';
  if(themes9[set]||w!=null){
-  const wingID=uid+'-wing',shift=themes9[set]?[40,205,100,280][set]-[27,213,81,276,225,47][type]:(w<3?[125,225,305][w]:[115,185,40,265][w-3]-[27,213,81,276,225,47][type]);
+  const wingID=uid+'-wing',shift=themes9[set]?[40,205,100,280][set]-[27,213,81,276,225,47][type]:(w<3?[125,225,305][w]:[115,185,40,265,330,180,270][w-3]-[27,213,81,276,225,47][type]);
   html+=toneFilter15(wingID,shift,1.25)+'<g data-layer="wing" clip-path="url(#'+wingClip+')"><g filter="url(#'+wingID+')">'+raw+'</g></g>'
  }else if(c!=null)html+='<g data-layer="wing-front" '+(nativeColor?'filter="url(#'+colorID+')" ':'')+'clip-path="url(#'+wingClip+')">'+raw+'</g>';
  if(themes9[set])html+=outfit9(type,set,false);
@@ -171,9 +175,9 @@ closetPage11=function(){
  return card11(skins12[i][0],'Это примерка расцветки. Одежда останется прежней.',owned?'Расцветка уже доступна':'Цена '+skins12[i][2]+' монет','skinChoose12('+i+')',m.skin12===i||!m.skin12&&!i?'Выбрано':owned?'Выбрать':'Купить расцветку',preview11(dragon8(db.pet6.type,true,{skin:i})))+pager11(i,skins12.length,"open11('closet',")+action11('Другой вид одежды',"open11('wardrobe-menu')")
  }
  const spec=cuts12[kind11],i=cursor11%spec.count,active=worn8(kind11)===i,cost=spec.cost[i],owned=!cost||db.pet6.owned63?.[kind11+i];
- let name=kind11==='cape'?cloth12[i][0]+' шарф':kind11==='vest'?cloth12[[2,1,4,3,6,7,8,9][i]][0]+' жилет':kind11==='mantle'?['Звёздный','Лесной','Небесный','Рубиновый','Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей'][i]+' плащ':gear8[kind11][0]+' · '+(i+1);
+ let name=kind11==='cape'?cloth12[i][0]+' шарф':kind11==='vest'?cloth12[[2,1,4,3,6,7,8,9,10,11,12][i]][0]+' жилет':kind11==='mantle'?['Звёздный','Лесной','Небесный','Рубиновый','Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей','Рассветный феникс','Полярный страж','Аметистовый мудрец'][i]+' плащ':gear8[kind11][0]+' · '+(i+1);
  const first={cape:6,vest:4,mantle:4,hat:3,horn:3,wing:3}[kind11];
- if(i>=first)name=['Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей'][i-first]+' · '+gear8[kind11][0];
+ if(i>=first)name=['Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей','Рассветный феникс','Полярный страж','Аметистовый мудрец'][i-first]+' · '+gear8[kind11][0];
  return card11(name,'Это примерка. Вещь появится на питомце после нажатия кнопки.',owned?'Вещь уже доступна':'Цена '+cost+' монет',"dress8('"+kind11+"',"+i+')',active?'Снять':owned?'Надеть':'Купить и надеть',preview11(dragon8(db.pet6.type,true,{[kind11]:i})))+pager11(i,spec.count,"open11('closet',")+action11('Другой вид одежды',"open11('wardrobe-menu')")
 };
 const contentBefore12=content11;

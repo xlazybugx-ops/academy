@@ -12,7 +12,7 @@ const {spawn}=require('node:child_process');
  p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  await p.goto('http://127.0.0.1:8834/');
  await p.evaluate(()=>{pick6(0);tick8(0,0);journal62().openingCoins+=1000;db.pet6.style63={};room9().chain=true;room9().gems=200;save()});
- const matrices=[['scarves',10,'cape'],['vests',8,'vest'],['cloaks',8,'mantle'],['skins',5,'skin'],['sets',4,'outfit'],['hats',7,'hat'],['horns',7,'horn'],['wings',7,'wing'],['collections',4,'collection']];
+ const matrices=[['scarves',13,'cape'],['vests',11,'vest'],['cloaks',11,'mantle'],['skins',5,'skin'],['sets',4,'outfit'],['hats',10,'hat'],['horns',10,'horn'],['wings',10,'wing'],['collections',7,'collection']];
  for(const [name,count,key] of matrices){
   await p.setViewportSize({width:1200,height:count*245});
   await p.evaluate(([count,key])=>{
@@ -49,6 +49,6 @@ const {spawn}=require('node:child_process');
   await p.evaluate(()=>category11('cape'));assert.equal(await p.locator('.preview11 [data-layer="sleep-mask"]').count(),0);assert(await p.evaluate(()=>room9().sleep));await p.evaluate(()=>{sleep9();category11('cape')});await p.screenshot({path:'qa-decor/fitting-'+width+'.png'});
   const cta=await p.locator('.primary11').boundingBox();assert(cta.y+cta.height<=height);
  }
- assert.deepEqual(errors,[]);console.log('PASS 360 model combinations, layering, purchases, persistence, full room and sleep at 3 viewport sizes');
+ assert.deepEqual(errors,[]);console.log('PASS 486 model combinations, layering, purchases, persistence, full room and sleep at 3 viewport sizes');
  }finally{await b.close();s.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});

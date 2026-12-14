@@ -2,7 +2,7 @@
 const dailyBefore21=daily8;
 daily8=function(){
  dailyBefore21();
- if(!['closet','furniture','necklace','wardrobe-menu','jewels12'].includes(focus11)||db.pet6.type==null)return;
+ if(!['premium','closet','furniture','necklace','wardrobe-menu','jewels12'].includes(focus11)||db.pet6.type==null)return;
  const view=document.getElementById('view'),m=room9(),placed=m.placed,sleep=m.sleep;
  let scene;
  try{
