@@ -111,9 +111,14 @@ dragon8=function(type,wear=true,preview={}){
 
  html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+patch+raw+'</g>';
  if(c!=null)html+=mantle12(type,c,uid+'-mantle');
- if(themes9[set])html+=wing9(type,themes9[set]);
- else if(w!=null){const wingID=uid+'-wing';html+=toneFilter15(wingID,[125,225,305][w],1.7)+'<g data-layer="wing" filter="url(#'+wingID+')" style="clip-path:path(\''+wing+'\')">'+raw+'</g>'}
- if(c!=null&&w==null&&!themes9[set])html+='<g data-layer="wing-front" '+(nativeColor?'filter="url(#'+colorID+')" ':'')+'style="clip-path:path(\''+wing+'\')">'+raw+'</g>';
+ // Use the source wing silhouette for ordinary and seasonal wings alike.
+ // Native SVG clipping also keeps the overlay stable in WebKit.
+ const wingClip=uid+'-wing-cut';
+ html+='<defs><clipPath id="'+wingClip+'"><path d="'+wing+'"/></clipPath></defs>';
+ if(themes9[set]||w!=null){
+  const wingID=uid+'-wing',shift=themes9[set]?[40,205,100,280][set]-[27,213,81,276,225,47][type]:[125,225,305][w];
+  html+=toneFilter15(wingID,shift,1.25)+'<g data-layer="wing" clip-path="url(#'+wingClip+')"><g filter="url(#'+wingID+')">'+raw+'</g></g>'
+ }else if(c!=null)html+='<g data-layer="wing-front" '+(nativeColor?'filter="url(#'+colorID+')" ':'')+'clip-path="url(#'+wingClip+')">'+raw+'</g>';
  if(themes9[set])html+=outfit9(type,set,false);
  else if(v!=null)html+=vest12(type,v,uid+'-vest');
  if(wear&&p.chain)html+=chain12(type);
