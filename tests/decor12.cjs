@@ -1,17 +1,18 @@
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {spawn}=require('node:child_process');
 (async()=>{
  const s=spawn('python',['-m','http.server','8834'],{stdio:'ignore'});
- const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME,args:['--no-sandbox']}:{});
+ const engine=process.env.BROWSER==='webkit'?webkit:chromium;
+ const b=await engine.launch(engine===chromium&&process.env.CHROME?{executablePath:process.env.CHROME,args:['--no-sandbox']}:{});
  const errors=[];fs.mkdirSync('qa-decor',{recursive:true});
  try{
  const p=await b.newPage({viewport:{width:1200,height:1480},reducedMotion:'reduce'});
  p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  await p.goto('http://127.0.0.1:8834/');
  await p.evaluate(()=>{pick6(0);tick8(0,0);journal62().openingCoins+=1000;db.pet6.style63={};room9().chain=true;room9().gems=200;save()});
- const matrices=[['scarves',6,'cape'],['vests',4,'vest'],['cloaks',4,'mantle'],['skins',5,'skin'],['sets',4,'outfit'],['hats',3,'hat'],['horns',3,'horn'],['wings',3,'wing']];
+ const matrices=[['scarves',10,'cape'],['vests',8,'vest'],['cloaks',8,'mantle'],['skins',5,'skin'],['sets',4,'outfit'],['hats',7,'hat'],['horns',7,'horn'],['wings',7,'wing'],['collections',4,'collection']];
  for(const [name,count,key] of matrices){
   await p.setViewportSize({width:1200,height:count*245});
   await p.evaluate(([count,key])=>{
@@ -19,6 +20,7 @@ const {spawn}=require('node:child_process');
    let html='';
    for(let i=0;i<count;i++)for(let t=0;t<6;t++){
     db.pet6.style63={cape:key==='cape'?i:0,vest:key==='vest'?i:['hat','horn'].includes(key)?2:null,mantle:key==='mantle'?i:key==='outfit'||['hat','horn'].includes(key)?0:null,hat:key==='hat'?i:null,horn:key==='horn'?i:null,wing:key==='wing'?i:['hat','horn'].includes(key)?1:null};room9().outfit=key==='outfit'?i:null;
+    if(key==='collection')db.pet6.style63={cape:6+i,vest:4+i,mantle:4+i,hat:3+i,wing:3+i};
     html+='<article style="text-align:center;min-height:0;padding:8px;font:14px system-ui;background:url(assets/rooms/attic.webp) center/cover"><div style="height:213px">'+dragon8(t,true,key==='skin'?{skin:i}:{})+'</div><b style="background:#fff5d9;color:#432a3b">'+typeNames6[t]+' · '+(i+1)+'</b></article>'
    }
    proof.innerHTML=html;proof.querySelectorAll('svg').forEach(e=>e.style='width:100%;height:100%');document.body.append(proof)
@@ -29,6 +31,7 @@ const {spawn}=require('node:child_process');
   const missing=await p.evaluate(()=>[...document.querySelectorAll('#proof12 [fill]')].filter(e=>e.getAttribute('fill').startsWith('url(#')).map(e=>{let id=e.getAttribute('fill').slice(5,-1);return e.closest('svg').querySelector('[id="'+id+'"]')?null:id}).filter(Boolean));assert.deepEqual(missing,[],name);
  }
  await p.evaluate(()=>{document.getElementById('proof12').remove();db.pet6.style63={};room9().chain=false;home64()});
+ assert(await p.evaluate(()=>{db.pet6.style63={hat:0};const horn=dragon8(0,true,{horn:6});db.pet6.style63={horn:0};const crown=dragon8(0,true,{hat:6});db.pet6.style63={};return horn.includes('data-layer="horn"')&&!horn.includes('data-layer="hat"')&&crown.includes('data-layer="hat"')&&!crown.includes('data-layer="horn"')}));
  let start=await p.evaluate(()=>balance());
  await p.evaluate(()=>{dress8('cape',5);dress8('cape',5);dress8('cape',5)});assert.equal(start-await p.evaluate(()=>balance()),25);
  await p.evaluate(()=>{dress8('vest',0);dress8('mantle',0);skinChoose12(1);skinChoose12(1)});assert.equal(start-await p.evaluate(()=>balance()),75);
@@ -46,6 +49,6 @@ const {spawn}=require('node:child_process');
   await p.evaluate(()=>category11('cape'));assert.equal(await p.locator('.preview11 [data-layer="sleep-mask"]').count(),0);assert(await p.evaluate(()=>room9().sleep));await p.evaluate(()=>{sleep9();category11('cape')});await p.screenshot({path:'qa-decor/fitting-'+width+'.png'});
   const cta=await p.locator('.primary11').boundingBox();assert(cta.y+cta.height<=height);
  }
- assert.deepEqual(errors,[]);console.log('PASS 192 model combinations, layering, purchases, persistence, full room and sleep at 3 viewport sizes');
+ assert.deepEqual(errors,[]);console.log('PASS 360 model combinations, layering, purchases, persistence, full room and sleep at 3 viewport sizes');
  }finally{await b.close();s.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});
