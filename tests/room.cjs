@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
  assert.deepEqual(await p.evaluate(()=>room9().placed),{});
  await p.evaluate(()=>{pick6(1);tick8(0,0);go62('games')});
  for(let round=1;round<=7;round++){
-  await p.evaluate(()=>{Trials7.start(3);for(let n=0;n<12;n++)Trials7.choose(n)});
+  await p.evaluate(()=>{Trials7.start(4);for(let n=0;n<4;n++)Trials7.choose(n)});
   assert.equal(await p.evaluate(()=>room9().gems),5*round)
  }
  await p.evaluate(()=>{Trials7.exit();home64();furnish9('rug');furnish9('bed');furnish9('rug');furnish9('rug');dress8('cape',0);necklace9();sleep9()});

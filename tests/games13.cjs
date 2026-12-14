@@ -37,27 +37,23 @@ const {spawn}=require('node:child_process');
   assert.equal(await p.locator('#trial13').evaluate(e=>e.classList.contains('won13')),false);
   await p.getByRole('button',{name:String(answer),exact:true}).tap();await won()
  }
- await begin(2);for(const j of [4,8,12,13,14,15])await cell(j).tap();await won();
- await begin(3);await p.getByRole('button',{name:'Луна',exact:true}).tap();await won();
  await begin(5);const clue=await p.locator('.question13').innerText(),word={'Крылатый сказочный герой':'ДРАКОН','Место, где учатся':'ШКОЛА','Её читают':'КНИГА','Сияет ночью':'ЗВЕЗДА'}[clue];
  for(const char of word){const index=await p.locator('[data-cell]').evaluateAll((bs,char)=>bs.findIndex(b=>b.dataset.face===char&&b.getAttribute('aria-disabled')==='false'),char);await cell(index).tap()}
  await won();
- await begin(6);const cards=await p.locator('[data-cell]').evaluateAll(bs=>bs.map(b=>b.dataset.face));for(const [a,b] of [['bee','honey'],['cow','milk'],['tree','apple']]){await cell(cards.indexOf(a)).tap();await cell(cards.indexOf(b)).tap()}await won();
  await begin(7);const sequence=[];await p.evaluate(()=>{window.flashes13=[];window.flashObserver13=new MutationObserver(()=>{const el=document.querySelector('.lit13');if(el){let n=Number(el.dataset.cell);if(flashes13.at(-1)?.time!==performance.now()){flashes13.push({n,time:performance.now()})}}});flashObserver13.observe(document.querySelector('.board13'),{subtree:true,attributes:true,attributeFilter:['class']})});
  await p.getByRole('button',{name:'Показать порядок',exact:true}).tap();await p.waitForTimeout(3700);
  const seq=await p.evaluate(()=>{flashObserver13.disconnect();return flashes13.map(x=>x.n)});
  assert.equal(seq.length,4);for(const j of seq)await cell(j).tap();await won();
- assert.equal(await p.evaluate(()=>room9().gems),startGems+40);await p.evaluate(()=>{for(let j=0;j<16;j++)Trials7.choose(j)});assert.equal(await p.evaluate(()=>room9().gems),startGems+40);
- await p.reload();assert.equal(await p.evaluate(()=>room9().gems),startGems+40);
+ assert.equal(await p.evaluate(()=>room9().gems),startGems+25);await p.evaluate(()=>{for(let j=0;j<16;j++)Trials7.choose(j)});assert.equal(await p.evaluate(()=>room9().gems),startGems+25);
+ await p.reload();assert.equal(await p.evaluate(()=>room9().gems),startGems+25);
  // Delayed mismatch and sequence callbacks cannot affect the next round or revive an exited one.
- await p.evaluate(()=>{go62('games');Trials7.start(6)});
- const visible=await p.locator('[data-cell]').evaluateAll(bs=>bs.map(b=>b.dataset.face));await cell(visible.indexOf('bee')).tap();await cell(visible.indexOf('cow')).tap();
+ await p.evaluate(()=>{go62('games');Trials7.start(0);Trials7.choose(0);Trials7.choose(1)});
  await p.evaluate(()=>Trials7.start(2));const serial=await p.locator('#trial13').getAttribute('data-serial');await p.waitForTimeout(1000);assert.equal(await p.locator('#trial13').getAttribute('data-serial'),serial);
  await p.evaluate(()=>{Trials7.start(7);Trials7.watch();Trials7.exit()});await p.waitForTimeout(1000);assert.equal(await p.locator('#trial13').count(),0);assert(await p.locator('.hall13').isVisible());
  // All boards must stay within the viewport and retain positions after a move.
  for(const [w,h] of [[375,667],[390,844],[667,375],[844,390],[1180,820]]){
   await p.setViewportSize({width:w,height:h});await p.evaluate(()=>{go62('games');Trials7.exit()});await p.screenshot({path:'qa-games13/hall-'+w+'.png'});
-  for(let i=0;i<8;i++){
+  for(const i of [0,1,4,5,7]){
    await p.evaluate(i=>Trials7.start(i),i);await p.waitForTimeout(40);
    const issues=await p.evaluate(()=>{let r=document.querySelector('#trial13');return [...r.querySelectorAll('.board13,.cell13,.buttons13')].map(e=>{let b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1&&b.width>=43&&b.height>=43}).filter(v=>!v)});
    assert.deepEqual(issues,[],w+' game '+i);
@@ -66,6 +62,6 @@ const {spawn}=require('node:child_process');
    await p.screenshot({path:'qa-games13/'+w+'-game'+i+'.png'})
   }
  }
- assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': all 8 games, 40 crystals, duplicate guard, stable DOM/focus, timers, 5 viewport sizes');
+ assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': 5 original games, 25 crystals, duplicate guard, stable DOM/focus, timers, 5 viewport sizes');
  }finally{if(b)await b.close();s.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});

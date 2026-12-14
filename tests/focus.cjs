@@ -39,7 +39,7 @@ const fs=require('node:fs');
  assert.equal(await p.evaluate(()=>room9().placed.rug),true);
  await p.screenshot({path:'qa-focus/'+width+'-item.png'});
  await p.evaluate(()=>{open11('wardrobe-menu');category11('cape')});await tap('Надеть');assert.equal(await p.evaluate(()=>worn8('cape')),0);
- await p.evaluate(()=>{open11('home');go62('games');Trials7.start(3);for(let n=0;n<12;n++)Trials7.choose(n)});
+ await p.evaluate(()=>{open11('home');go62('games');Trials7.start(4);for(let n=0;n<4;n++)Trials7.choose(n)});
  assert.equal(await p.evaluate(()=>room9().gems),5);
  assert.equal(await p.locator('#view').evaluate(e=>e.classList.contains('focus11')),false);
  await p.evaluate(()=>home64());await p.reload();assert.equal(await p.evaluate(()=>worn8('cape')),0);
