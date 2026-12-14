@@ -46,7 +46,7 @@ const assert=require('node:assert/strict');
  for(let t=0;t<6;t++)for(let s=0;s<4;s++){
    await p.evaluate(([t,s])=>{db.pet6.type=t;room9().outfit=s;show8('wear')},[t,s]);
    await check('outfit '+t+s);
-   await p.locator('.model8').screenshot({animations:'disabled',path:'qa-visual/pet'+t+s+'.png'})
+   await p.locator('.preview11').screenshot({animations:'disabled',path:'qa-visual/pet'+t+s+'.png'})
  }
  await p.evaluate(()=>{go62('shop')});
  await p.locator('.artifact7').first().click({timeout:2000});
