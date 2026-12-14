@@ -52,15 +52,29 @@ function scarf12(type,i,id){
  <path d="M23 7L28 10" stroke="${p[2]}" stroke-width="1.1"/>
  </g>`
 }
+// Traced in the 200×200 sprite coordinate system. The concave right edge
+// follows the near foreleg; the upper edge leaves the wing root uncovered.
+const vestFit16=[
+ {body:'M49 103 Q56 110 64 115 Q73 108 80 101 L83 110 L90 117 L86 122 Q78 118 74 132 L68 149 L63 154 Q48 144 44 126 Q42 116 49 103Z',neck:'M49 103 Q56 110 64 115 Q73 108 80 101',arm:'M86 122 Q78 118 74 132 L68 149',hem:'M45 130 Q49 143 63 150 L66 147',seam:'M64 115 Q59 132 63 152',buttons:[[63,125],[62,136]]},
+ {body:'M48 105 Q55 111 62 116 Q70 110 78 103 L81 112 L87 119 L83 124 Q76 121 72 135 L66 151 L62 155 Q49 147 45 131 Q42 118 48 105Z',neck:'M48 105 Q55 111 62 116 Q70 110 78 103',arm:'M83 124 Q76 121 72 135 L66 151',hem:'M46 133 Q50 147 62 151 L64 149',seam:'M62 116 Q58 135 62 153',buttons:[[61,126],[60,138]]},
+ {body:'M49 104 Q55 112 62 117 Q70 111 78 103 L81 113 L88 121 L84 126 Q77 122 73 135 L67 150 L63 155 Q48 145 45 130 Q42 117 49 104Z',neck:'M49 104 Q55 112 62 117 Q70 111 78 103',arm:'M84 126 Q77 122 73 135 L67 150',hem:'M46 132 Q51 146 63 151 L65 148',seam:'M62 117 Q58 135 63 153',buttons:[[61,127],[61,138]]},
+ {body:'M47 108 Q53 116 60 121 Q68 115 76 107 L79 116 L86 124 L82 129 Q75 125 71 138 L65 151 L61 155 Q47 146 43 131 Q40 119 47 108Z',neck:'M47 108 Q53 116 60 121 Q68 115 76 107',arm:'M82 129 Q75 125 71 138 L65 151',hem:'M44 133 Q49 146 61 151 L63 149',seam:'M60 121 Q56 136 61 153',buttons:[[59,130],[59,140]]},
+ {body:'M48 102 Q54 110 61 116 Q69 109 77 101 L80 111 L87 120 L83 125 Q76 122 72 135 L66 150 L62 154 Q48 145 44 129 Q41 115 48 102Z',neck:'M48 102 Q54 110 61 116 Q69 109 77 101',arm:'M83 125 Q76 122 72 135 L66 150',hem:'M45 131 Q50 145 62 150 L64 147',seam:'M61 116 Q57 134 62 152',buttons:[[60,126],[60,137]]},
+ {body:'M47 104 Q54 112 61 118 Q69 112 77 104 L80 114 L87 122 L83 127 Q76 123 72 136 L66 151 L62 156 Q47 147 43 131 Q40 118 47 104Z',neck:'M47 104 Q54 112 61 118 Q69 112 77 104',arm:'M83 127 Q76 123 72 136 L66 151',hem:'M44 133 Q49 147 62 152 L64 149',seam:'M61 118 Q57 136 62 154',buttons:[[60,128],[60,139]]}
+];
 function vest12(type,i,id){
- const p=cloth12[[2,1,4,3][i]],{x,y}=fit12[type],dy=y-95;
- return fabric12(id,p)+`<g data-layer="vest" transform="translate(${x-46} ${dy})" stroke-linejoin="round">
- <path d="M48 99 Q65 111 82 92 L86 109 Q99 119 95 132 L81 143 Q57 146 43 128 L49 113Z" fill="url(#${id})" stroke="${p[3]}" stroke-width="1.2"/>
- <path d="M48 99 Q65 111 82 92 L86 109 Q99 119 95 132 L81 143 Q57 146 43 128 L49 113Z" fill="url(#${id}-knit)"/>
- <path d="M49 101 Q60 111 66 111 L75 103 L81 96 M66 111L66 140 M46 127Q62 142 81 140" fill="none" stroke="${p[4]}" stroke-width="2"/>
- <path d="M51 111Q62 119 55 131" fill="none" stroke="${p[3]}" stroke-width="2"/>
- <circle cx="70" cy="116" r="1.5" fill="${p[4]}"/><circle cx="70" cy="126" r="1.5" fill="${p[4]}"/>
- </g>`
+ const p=cloth12[[2,1,4,3][i]],f=vestFit16[type];
+ return fabric12(id,p)+`<defs><clipPath id="${id}-cut"><path d="${f.body}"/></clipPath></defs>
+ <g data-layer="vest" data-cut="${types6[type]}" stroke-linejoin="round">
+ <path d="${f.body}" fill="url(#${id})" stroke="${p[3]}" stroke-width="1"/>
+ <g clip-path="url(#${id}-cut)">
+ <path d="${f.body}" fill="url(#${id}-knit)"/>
+ <path d="${f.seam}" fill="none" stroke="${p[3]}" stroke-width="2.6"/>
+ <path d="${f.neck} ${f.hem}" fill="none" stroke="${p[4]}" stroke-width="2.2"/>
+ <path d="${f.arm}" fill="none" stroke="${p[4]}" stroke-width="2.6"/>
+ <path d="${f.seam}" fill="none" stroke="${p[2]}" stroke-width="1"/>
+ ${f.buttons.map(([x,y])=>`<circle cx="${x+2.5}" cy="${y}" r="1.3" fill="${p[4]}" stroke="${p[3]}" stroke-width=".45"/>`).join('')}
+ </g></g>`
 }
 function mantle12(type,i,id){
  const p=cloth12[[1,2,3,0][i]],shift=[0,0,-1,-3,-1,-1][type];
