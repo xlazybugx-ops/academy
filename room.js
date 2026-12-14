@@ -98,7 +98,7 @@ function looks9(){
 }
 let fabric10=0;
 function outfit9(type,i,chain){
- const [,,l,r,y]=shapes8[type],theme=themes9[i];
+ const [,,l,r]=shapes8[type],y=typeof fit12==='undefined'?shapes8[type][4]:fit12[type].y,theme=themes9[i];
  let layer='';
  if(theme){
  const [,dark,light,trim,mark]=theme;

@@ -18,6 +18,7 @@ assets/locations/03.webp,245,113,19128,False,8da5d3bcca6e492cada76678f84406e9ad2
 assets/locations/04.webp,245,113,17332,False,006f78e5dc253d760f01d77f05126dfd63bc94e611ae446c2164283391b0a057
 assets/locations/05.webp,245,113,17360,False,fa2bf87ec51f58fb7854716fbfcdc47a54e1a055022a9c45e975ceb147eb4ad9
 assets/locations/06.webp,245,113,17650,False,89b26e8b3413ace6200f2104e167ef0dd915043c2927cf3d258586a4b8e94bd6
+assets/props/wall-lantern.svg,vector,vector,1691,True,a0d8e242db9566a02946baf0f5b4de2cda1c4eedb438f4fc1e1ab1a5b57ec8cd
 assets/rooms/attic.webp,1254,1254,363006,True,2b441949be19404c763400df93a16d7ea276172ca7312a15e013e3bbc892a66d
 assets/rooms/console.svg,vector,vector,1101,False,6d53e413dc57f2f3b6d10dd6c0a36f23c299ae1258cf334c89e5a8820e5a4db4
 assets/rooms/food.webp,382,287,55324,True,5927fcce4d58f7cbff165e849bd9794fcb1b2b48c5c082821def5303a75e3ef5

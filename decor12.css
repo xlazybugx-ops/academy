@@ -1,0 +1,33 @@
+/* One depth order for every room and viewport. */
+.space9{isolation:isolate}
+.space9:before{z-index:0}
+.space9 .picture9{z-index:1;top:17%;left:26%;width:24%;height:20%;transform:rotate(-1deg);border-width:4px;box-shadow:-2px 4px 5px #42221866}
+.space9 .rug9{z-index:1;left:8%;width:84%;height:33%;bottom:7%;filter:drop-shadow(-2px 3px 2px #4c261c55)}
+.space9 .bed9{z-index:2;right:1%;width:43%;bottom:25%;filter:drop-shadow(-3px 5px 3px #4a2a2255)}
+.space9 .tree9{z-index:3;left:0;bottom:15%;width:25%;filter:drop-shadow(-3px 5px 3px #47291966)}
+.space9 .lamp9,.space9:has(.tree9) .lamp9{z-index:1;left:7%;bottom:31%;width:15%;height:23%;filter:drop-shadow(-2px 4px 3px #51322577)}
+.space9:has(.extra10.shelf10) .lamp9{left:34%;bottom:31%;width:13%;height:21%}
+.space9 .extra10.shelf10,.space9:has(.picture9) .shelf10{z-index:1;left:0;bottom:28%;width:24%;filter:drop-shadow(-2px 4px 3px #49302466)}
+.space9 .extra10.fountain10{z-index:2;left:auto;right:0;bottom:18%;width:19%;filter:drop-shadow(-2px 5px 3px #482a2866)}
+.space9:has(.bed9) .extra10.fountain10{right:1%;bottom:35%;width:16%}
+.space9 .extra10.crystals10{z-index:5;left:2%;bottom:6%;width:13%;filter:drop-shadow(-2px 3px 2px #41294177)}
+.space9 .extra10.ball10{z-index:5;left:auto;right:5%;bottom:10%;width:11%;filter:drop-shadow(-2px 4px 2px #48241788)}
+.space9 .model8{z-index:4;filter:drop-shadow(-2px 5px 2px #46271d66)}
+.space9 .quilt9{z-index:6}
+.space9 .zzz9{z-index:7}
+.space9:after{z-index:8}
+.night9 .bed9,.night9 .quilt9{width:90%;right:5%;bottom:18%}
+.night9 :is(.rug9,.bed9,.quilt9,.tree9,.extra10,.picture9){filter:brightness(.7) saturate(.8) drop-shadow(-2px 3px 2px #160f2866)}
+.night9 .model8{filter:brightness(.82) saturate(.8) drop-shadow(-2px 4px 2px #1a112b88)}
+.night9 .lamp9{filter:brightness(.9) drop-shadow(0 0 7px #ffe4a0aa)}
+.night9 .bed9,.night9 .quilt9{filter:brightness(.75) saturate(.8)}
+.focus11 .preview11:has(svg[data-model]){position:relative;background:linear-gradient(#fff4d500,#3e25252a),url(assets/rooms/attic.webp) center 65%/cover;border-radius:14px;border:1px solid #c99357;overflow:hidden}
+.focus11 .preview11:has(svg[data-model])>svg{height:94%;width:100%;margin-top:3%;filter:drop-shadow(-2px 5px 2px #4d312344)}
+@media(orientation:landscape) and (max-height:460px){.focus11 .card11:has(.preview11)>.preview11:has(svg[data-model]){height:155px}}
+@media(prefers-reduced-motion:no-preference){.space9 .lamp9{animation:light12 4s ease-in-out infinite}@keyframes light12{50%{filter:drop-shadow(0 0 4px #ffe9ab77)}}}
+/* The lantern is attached to the ceiling. Floor objects share the floor plane. */
+.space9 .lamp9,.space9:has(.tree9) .lamp9,.space9:has(.extra10.shelf10) .lamp9{z-index:2;background:transparent url(assets/props/wall-lantern.svg) center top/contain no-repeat;top:0;left:11%;bottom:auto;width:15%;height:40%;filter:drop-shadow(-2px 3px 2px #4a2d2855)}
+.space9 .extra10.fountain10,.space9:has(.bed9) .extra10.fountain10{z-index:5;right:0;bottom:12%;width:18%}
+.space9 .extra10.ball10{right:22%;bottom:4%;width:10%}
+.space9:has(.extra10.shelf10) .tree9{left:0;bottom:12%;width:20%}
+.night9 .lamp9{filter:drop-shadow(0 0 9px #ffe4a0aa)}
