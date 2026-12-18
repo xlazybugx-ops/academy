@@ -32,7 +32,7 @@ const cloth12=[
 ];
 const cuts12={
  cape:{count:13,cost:[0,15,30,20,20,25,30,30,35,35,35,40,40]},
- hat:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},horn:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},wing:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},
+ hat:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},horn:{count:10,cost:[0,15,30,30,30,35,35,35,40,40]},wing:{count:12,cost:[0,15,30,30,30,35,35,35,40,40,40,40]},
  vest:{count:11,cost:[10,20,25,25,30,30,35,35,35,40,40]},mantle:{count:11,cost:[15,20,30,30,30,30,35,35,35,40,40]}
 };
 gear8.vest=['Жилет','vest12'];gear8.mantle=['Плащ','mantle12'];
@@ -135,28 +135,37 @@ function palette12(type,skin){
  const base=[27,213,81,276,225,47][type],target=skins12[skin][1];
  return 'hue-rotate('+(target-base)+'deg) saturate('+(skin===4?.28:.65)+') brightness('+(skin===4?1.12:1.04)+')'
 }
+// Wing silhouettes in the same 200-unit coordinate system as the body.
+// Width, height and root inset vary with the shape of the trailing edge.
+const wings33=[
+ ['Янтарное пламя',105,89,10],['Ледяные клинки',104,83,10],
+ ['Бабочка фей',103,86,11],['Лесная ветвь',104,84,8],
+ ['Морская жемчужина',104,88,11],['Перо феникса',103,87,10],
+ ['Грозовые тучи',105,85,9],['Часовой механизм',104,85,8],
+ ['Лебединый пух',104,85,7],['Лунная ночь',104,85,8],
+ ['Цветок сакуры',103,85,10],['Северное сияние',104,83,7]
+];
+function wing33(type,i){
+ if(!Number.isInteger(i)||!wings33[i])return '';
+ const [,width,height,inset]=wings33[i];
+ const [x,y]=[[86,119],[83,120],[84,120],[80,121],[82,120],[80,120]][type];
+ return `<g data-layer="wing" data-wing="${i}"><image href="assets/wings/${i}.webp" x="${x}" y="${y+inset-height}" width="${width}" height="${height}" preserveAspectRatio="none"/></g>`
+}
 dragon8=function(type,wear=true,preview={}){
  if(type==null)return '<img class="egg8" alt="Яйцо" src="assets/sprites/egg.webp">';
  const uid='cloth12-'+(++serial12),p=room9(),get=k=>Object.hasOwn(preview,k)?preview[k]:wear?worn8(k):null;
  const h=Object.hasOwn(preview,'horn')?null:get('hat'),horn=Object.hasOwn(preview,'hat')?null:get('horn'),s=get('cape'),w=get('wing'),v=get('vest'),c=get('mantle');
  const set=preview.wing!=null||preview.vest!=null?null:Object.hasOwn(preview,'outfit')?preview.outfit:wear?p.outfit:null;
  const skin=Object.hasOwn(preview,'skin')?preview.skin:wear?p.skin12:0;
- const [cx,cy,,,,,wing]=shapes8[type],src='assets/sprites/'+types6[type]+'.webp';
+ const src='assets/sprites/'+types6[type]+'.webp';
  const colorID=uid+'-color',nativeColor=colorFilter15(type,skin,colorID);
  const raw='<image href="'+src+'" width="200" height="200"/>';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
  if(h==null&&horn!=null)html+=horn30(type,horn,uid+'-far',true);
+ html+=wing33(type,themes9[set]?[5,1,10,0][set]:w);
  html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+raw+'</g>';
  if(c!=null)html+=mantle12(type,c,uid+'-mantle');
- // Use the source wing silhouette for ordinary and seasonal wings alike.
- // Native SVG clipping also keeps the overlay stable in WebKit.
- const wingClip=uid+'-wing-cut';
- html+='<defs><clipPath id="'+wingClip+'"><path d="'+wing+'"/></clipPath></defs>';
- if(themes9[set]||w!=null){
-  const wingID=uid+'-wing',shift=themes9[set]?[40,205,100,280][set]-[27,213,81,276,225,47][type]:(w<3?[125,225,305][w]:[115,185,40,265,330,180,270][w-3]-[27,213,81,276,225,47][type]);
-  html+=toneFilter15(wingID,shift,1.25)+'<g data-layer="wing" clip-path="url(#'+wingClip+')"><g filter="url(#'+wingID+')">'+raw+'</g></g>'
- }else if(c!=null)html+='<g data-layer="wing-front" '+(nativeColor?'filter="url(#'+colorID+')" ':'')+'clip-path="url(#'+wingClip+')">'+raw+'</g>';
  if(themes9[set])html+=outfit9(type,set,false);
  else if(v!=null)html+=vest12(type,v,uid+'-vest');
  if(wear&&p.chain)html+=chain12(type);

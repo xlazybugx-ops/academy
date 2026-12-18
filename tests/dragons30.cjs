@@ -16,7 +16,8 @@ const server=require('child_process').spawn('python',['-m','http.server','8889']
    if(img.width!==1024||img.height!==1024)throw Error('sprite size');
    const c=document.createElement('canvas');c.width=c.height=200;
    const g=c.getContext('2d');g.drawImage(img,0,0,200,200);
-   for(const [x,y] of [[61,65],[59,100],[61,117],[76,54],[141,90]]){
+   if(g.getImageData(141,90,1,1).data[3])throw Error('baked wing');
+   for(const [x,y] of [[61,65],[59,100],[61,117],[76,54]]){
     if(g.getImageData(x,y,1,1).data[3]<245)throw Error([t,x,y]);
    }
   },t);

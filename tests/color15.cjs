@@ -32,8 +32,8 @@ assert.equal(await p.evaluate(()=>balance()),0);assert.equal(await p.evaluate(()
 await tap('Магазин');assert(await p.locator('.collection32 button:disabled').isVisible());assert.equal(await p.evaluate(()=>room9().skin12),1);
 // Old generic purchase opens a choice and never charges without applying a color.
 await p.evaluate(()=>{db.purchases=[];db.ledger62={openingXP:0,openingCoins:50,entries:{},purchaseOffset:0};home64();buy(0)});assert.equal(await p.evaluate(()=>balance()),50);assert.equal(await p.evaluate(()=>kind11),'skin');assert.equal(await p.evaluate(()=>db.purchases.length),0);
-// Same native filter is used on the front wing layer, including the cloak case.
-await p.evaluate(()=>{room9().skin12=1;db.pet6.style63={mantle:0,cape:0};home64()});assert(await p.locator('[data-layer=wing-front]').getAttribute('filter'));const clothed=await p.locator('.model8').screenshot();await p.evaluate(()=>{room9().skin12=0;render()});assert(!(await p.locator('.model8').screenshot()).equals(clothed));
+// A cloak never restores the old wing.
+await p.evaluate(()=>{room9().skin12=1;db.pet6.style63={mantle:0,cape:0};home64()});assert.equal(await p.locator('[data-layer=wing-front],[data-layer=wing]').count(),0);const clothed=await p.locator('.model8').screenshot();await p.evaluate(()=>{room9().skin12=0;render()});assert(!(await p.locator('.model8').screenshot()).equals(clothed));
 await p.evaluate(()=>{db.pet6.style63={wing:0};home64()});const wing0=await p.locator('.model8').screenshot();await p.evaluate(()=>{db.pet6.style63.wing=1;render()});assert(!(await p.locator('.model8').screenshot()).equals(wing0),'wing color unchanged');
-assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': 24 visible recolors, native reset, reload pixels, UI apply, active picker, classic palette, paid credit, insufficient funds, front wing');
+assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': 24 visible recolors, native reset, reload pixels, UI apply, active picker, classic palette, paid credit, insufficient funds, independent wings');
 }finally{if(browser)await browser.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,4 +1,4 @@
-const premiumKinds23=['Аура','Амулет','Нимб','Искры крыльев'];
+const premiumKinds23=['Аура','Амулет','Нимб','Волшебные искры'];
 const premiumThemes23=[['Солнечный','#ffd276',40],['Лунный','#bce9fa',45],['Аметистовый','#d5a5fa',50]];
 function premium23(){return db.premium23??={owned:{},worn:{}}}
 function premiumEquip23(i){if(!Number.isInteger(i)||i<0||i>=12||!age63())return;const p=premium23(),slot=Math.floor(i/3),cost=premiumThemes23[i%3][2];if(p.worn[slot]===i){delete p.worn[slot]}else{if(!p.owned[i]){if(!spend6('premium23-'+i,cost))return; p.owned[i]=true}if(p.worn[slot]==null&&Object.keys(p.worn).length>=2)delete p.worn[Object.keys(p.worn)[0]];p.worn[slot]=i}save();render()}
@@ -24,7 +24,9 @@ dragon8=function(type,wear=true,preview={}){
   if(slot==='2'){const [x,y]=headFit17[type];art=`<ellipse cx="${x+7}" cy="${Math.max(-5,y-46)}" rx="26" ry="5" fill="none" stroke-width="1.2" stroke-dasharray="${n%3===0?'3 2':n%3===1?'14 3':'1 3'}"/>`}
   if(slot==='2'&&n%3!==0){const [x,y]=headFit17[type],cy=Math.max(-4,y-45);art=n%3===1?`<ellipse cx="${x+7}" cy="${cy}" rx="25" ry="4" fill="none" stroke-width=".7"/><path d="M${x-12} ${cy-4}L${x+28} ${cy+4}M${x+3} ${cy-7}L${x+11} ${cy+7}" fill="none" stroke-width=".8"/>`:`<path d="M${x-17} ${cy}Q${x-6} ${cy-9} ${x+7} ${cy}Q${x+20} ${cy-9} ${x+32} ${cy}Q${x+20} ${cy+8} ${x+7} ${cy}Q${x-6} ${cy+8} ${x-17} ${cy}Z" fill="none" stroke-width="1"/>`}
   if(slot==='3'){
-   const path=shapes8[type][6];art=`<defs><clipPath id="${id}-clip"><path d="${path}"/></clipPath></defs><g clip-path="url(#${id}-clip)">`+[[132,80],[152,92],[170,100],[139,111],[158,70]].map(([x,y],j)=>`<path class="spark23 spark23-${j%3}" d="${n%3===0?`M${x-2} ${y}h4M${x} ${y-2}v4`:n%3===1?`M${x-2} ${y-2}l4 4M${x+2} ${y-2}l-4 4M${x} ${y-3}v6`:`M${x-4} ${y+2}l5 -3l-1 3Z`}" fill="none" stroke-width=".8"/>`).join('')+'</g>';
+   const wing=html.match(/data-layer="wing"[^>]*>(<image[^>]+>)/);
+   const points=wing?[[132,80],[152,92],[145,67],[120,98],[153,55]]:[[90,137],[106,150],[99,128],[115,158],[90,155]];
+   art=(wing?`<defs><mask id="${id}-alpha" mask-type="alpha">${wing[1]}</mask></defs><g mask="url(#${id}-alpha)">`:'<g>')+points.map(([x,y],j)=>`<path class="spark23 spark23-${j%3}" d="${n%3===0?`M${x-2} ${y}h4M${x} ${y-2}v4`:n%3===1?`M${x-2} ${y-2}l4 4M${x+2} ${y-2}l-4 4M${x} ${y-3}v6`:`M${x-4} ${y+2}l5 -3l-1 3Z`}" fill="none" stroke-width=".8"/>`).join('')+'</g>';
   }
   const layer=glow+`<g data-premium="${slot}" class="glow23" stroke="${color}" filter="url(#${id})">${art}</g>`;
   if(slot==='0')back+=layer;else front+=layer;
