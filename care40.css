@@ -52,7 +52,6 @@
  #view.home11[data-page=care] .tools40 button:last-child:nth-child(odd){grid-column:1/-1}
  #view.home11[data-page=care] .space9 .model8{left:35%!important;bottom:1%!important;width:min(65cqw,70cqh)!important;height:min(65cqw,70cqh)!important}
  #view.home11[data-page=care] .hint40{top:51px!important;left:35%!important;max-width:65%!important;font-size:13px}
- #view.home11[data-page=care] .hud7{width:67%;padding:5px}
  #view.home11[data-page=care] .space9[data-activity=play] .model8{width:38cqh!important;height:38cqh!important;bottom:25%!important;left:16%!important}
  .arena46{inset:28% 34% 1% 4%}
 }
@@ -78,3 +77,20 @@
 #view .rinsing46 .brush46{translate:-24% -124%}
 #view .rinsing46 .brush46 i{height:110%!important}
 #view .tools40 img{-webkit-user-drag:none}
+/* The main care menu uses the home dock. Activity tools stay separate. */
+#view.home11 .careDock49 img{object-fit:contain;filter:none}
+#view.home11 .careDock49 button{position:relative}
+.careDock49 .done49:after{content:"✓";position:absolute;top:1px;left:calc(50% + 6px);background:#146254;color:white;border:1px solid #ffe4a8;border-radius:50%;font:bold 11px/15px system-ui;width:15px}
+#view.home11[data-page=care] .hint40{border-radius:24px;box-shadow:0 4px 10px #30162844;text-wrap:balance}
+.hint40:after{content:"";position:absolute;top:100%;left:40%;border:10px solid transparent;border-top:13px solid #ffedc9;border-left-width:3px}
+#view.home11[data-page=care]:has([data-activity=main]) .hint40{top:auto!important;bottom:min(calc(20% + min(94vw,56dvh)),calc(100% - 139px))!important}
+@media(orientation:landscape){
+ #view.home11[data-page=care]:has([data-activity=main]) .hint40{top:max(60px,calc(env(safe-area-inset-top) + 60px))!important;bottom:auto!important;left:32%!important;max-width:60%!important}
+ #view.home11[data-page=care] .space9[data-activity=main] .model8{left:30%!important;bottom:2%!important;width:min(56vw,68dvh)!important;height:min(56vw,68dvh)!important}
+}
+#view.home11 .list8 .sleep49.next27{flex-direction:row!important;gap:6px;min-height:54px;font-size:15px}
+.sleep49 img{width:30px;height:30px}
+@media(orientation:portrait){
+ #view.home11[data-page=care] .space9[data-activity=main] .model8{bottom:max(28%,calc(152px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
+ #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(28% + min(87vw,48dvh)),calc(100% - 135px))!important}
+}

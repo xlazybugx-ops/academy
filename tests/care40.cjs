@@ -30,7 +30,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
  }
  await p.reload();await tap('Забота');
  assert(await p.evaluate(()=>{let s=db.pet6.care40;return s.clean&&s.love&&s.play&&s.bites===3}));
- for(const [width,height] of [[320,568],[844,390]]){await p.setViewportSize({width,height});await shot(width);assert(await p.evaluate(()=>{const a=document.querySelector('.tools40').getBoundingClientRect();return [...document.querySelectorAll('.tools40 button')].every(b=>b.getBoundingClientRect().top>=a.top&&b.getBoundingClientRect().right<=a.right)&&(innerWidth>innerHeight?a.width<=innerWidth*.3:a.height<innerHeight*.28)}))}
+ for(const [width,height] of [[320,568],[844,390]]){await p.setViewportSize({width,height});await shot(width);assert(await p.evaluate(()=>{const a=document.querySelector('.careDock49').getBoundingClientRect();return [...document.querySelectorAll('.careDock49 button')].every(b=>b.getBoundingClientRect().top>=a.top&&b.getBoundingClientRect().right<=a.right)&&(innerWidth>innerHeight?a.width<=innerWidth*.42:a.height<innerHeight*.28)}))}
  assert.deepEqual(errors,[]);console.log('care ok')
  }finally{await b.close();server.kill()}
 })()

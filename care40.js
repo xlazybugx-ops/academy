@@ -7,9 +7,37 @@ function openBath46(i){
  const m=room9();
  if(baths46[i]&&(!i||m.baths46?.[i])){m.tub46=i;save()}
  if(m.sleep)return open11('care');
- open11('care');document.querySelector('.tools40 .shower46')?.click()
+ open11('care');document.querySelector('.careDock49 .shower46')?.click()
 }
 (()=>{
+ const lines49={
+  hungry:["Животик урчит. Угостишь?","Чую яблочки! Давай перекусим?","У меня в животе целый оркестр!","Что у нас сегодня вкусного?","Можно мне кусочек?","Проголодался! Заглянем в «Еду»?","Хочу подкрепить свой огонёк!","Ур-р-р… Это мой животик!","Пора перекусить. Чем угостишь?","Я уже облизываюсь!"],
+  full:["Спасибо, я уже сыт!","Даже ягодка не поместится!","Ох, животик полный. Поиграем?","Я наелся. Погладишь меня?","Прибережём на завтра, ладно?","Спасибо! Мой животик доволен.","Фух, ещё кусочек — и я шарик!","Я сыт по самые ушки!","Сейчас не хочу, спасибо!","Вкусно пахнет, но я уже сыт.","Я наелся. Может, лучше в мяч?","Оставим на потом. Я сыт!"],
+  fed:["Спасибо! Как же вкусно!","Наелся. Слышишь, как я мурчу?","М-м-м! Вот теперь я сыт!","Спасибо за угощение!","Ух, сколько сил! Я наелся.","Мой огонёк снова яркий!","Вот это обед! Спасибо!","Сыт и счастлив. А ты?","Животик больше не урчит!","Последний кусочек был чудесный!"],
+  bite:["Хрум!","Ням-ням!","М-м-м!","Как вкусно!","Ух ты!","Вот это вкус!","Ам!","Прямо в ротик!","Ещё кусочек?","Угощай ещё!"],
+  fav:["Моё любимое!","Вот это сюрприз!","Ой, обожаю!","Лучшее лакомство!","Как раз об этом и мечтал!","Вкуснее не бывает!","Ура, моя вкусняшка!","Люблю такое!","Аж хвост завилял!","От восторга искры летят!"],
+  wash:["Давай купаться!","Хочу устроить пенную бурю!","Пора помыть чешуйки!","Искупаемся? Я люблю пену!","Кажется, хвост запылился!","Хочу под тёплый душ!","Сделаем мне шапку из пены?","Пора смыть пыль с лапок!","Где моя губка? Пора мыться!","Буль-буль! Пойдём в ванну?"],
+  clean:["Чисто и тепло! Спасибо!","Чешуйки блестят!","Фух, сухой до кончика хвоста!","Я пахну мылом и счастьем!","Какая мягкая у нас с тобой губка!","Ни одной пылинки!","Теперь я сверкаю!","Ух, как свежо!","Даже лапки сияют!","Спасибо! Обожаю тёплое полотенце."],
+  idle:["Погладь меня или поиграем!","Сыграем в мяч?","Почешешь за ушком?","А я уже соскучился!","Чем займёмся вместе?","Хочешь услышать, как я мурчу?","Мне с тобой хорошо!","Хвостик просит поиграть!","Погладишь меня по спинке?","Я готов ловить мяч!"],
+  love:["Мур-р-р! Как приятно!","Ой, щекотно!","Вот тут, за ушком!","От ласки я прямо таю!","Как тепло у тебя под ладошкой!","Слышишь? Это я мурчу.","Обнимаю тебя хвостиком!","Кажется, я замурчал как котёнок!","У меня мурашки по чешуйкам!","Спасибо, мне так уютно!"],
+  win:["Три попадания! Дай пять!","Все три! Ура!","Три попадания! Мы справились!","Есть третье! Мы команда!","Третий мяч в цели!","Три попадания! Ещё партию?","Три! У меня аж искры из носа!","Ура, поймали все три!","Три попадания! Вот это игра!","Три! Хлопнем лапками!"],
+  miss:["Почти!","Ещё чуть-чуть!","Мячик шустрый!","Попробуем ещё!","Ух, пролетел!","Чуть мимо!","Лови момент!","Мяч ускакал!","Не спеши!","Я за тебя болею!"],
+  hit:["Попадание!","Есть!","Точно в цель!","Ура, поймали!","Отличный бросок!","Вот так!","Прямо в точку!","Ловко!","Получилось!","Здорово!"],
+  bed:["Мне нужна кроватка.","Негде свернуться клубочком.","Где моя кроватка?","Хочу спать в кроватке.","Поставим мне кроватку?","Зеваю… А кроватки пока нет.","Хвостику нужна кроватка.","Мечтаю о мягкой кроватке.","Давай найдём кроватку!","Спать бы… Нужна кроватка!"]
+ };
+ const decks49={};
+ function line(key){
+  const deck=decks49[key]??={left:[]};
+  if(!deck.left.length){
+   deck.left=[...lines49[key]];
+   for(let i=deck.left.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck.left[i],deck.left[j]]=[deck.left[j],deck.left[i]]
+   }
+   if(deck.left.at(-1)===deck.last)deck.left.reverse()
+  }
+  return deck.last=deck.left.pop()
+ }
  const prior=daily8;
  let dispose=()=>{};
  daily8=function(){
@@ -19,7 +47,9 @@ function openBath46(i){
   try{prior()}finally{focus11='care'}
   const v=document.getElementById('view'),pet=db.pet6,model=v.querySelector('.model8'),list=v.querySelector('.list8');
   v.dataset.page='care';
-  v.querySelector('.hud7 button').hidden=false;
+  const home=v.querySelector('.hud7 button');
+  home.hidden=false;
+  home.nextElementSibling.after(home);
   const dressed=model.innerHTML,src=i=>'assets/care/'+i+'.webp';
   const state=pet.care40?.day===today?pet.care40:(pet.care40={day:today,bites:0});
   const full=()=>pet.meal8===today;
@@ -36,7 +66,7 @@ function openBath46(i){
    const b=document.createElement('button');
    b.setAttribute('aria-label',aria);
    if(i!=null)b.innerHTML='<img draggable="false" alt="" src="'+src(i)+'">';
-   b.append(label);b.onclick=action;list.append(b);return b
+   b.append(label);b.onclick=action;(list.querySelector('.dock27')||list).append(b);return b
   }
   function stage(next,msg){
    cleanup();cleanup=()=>{};
@@ -46,18 +76,30 @@ function openBath46(i){
    v.querySelectorAll('.ghost40,.arena46').forEach(e=>e.remove());
    hint.replaceChildren();
    mode=next;step=0;selected=null;
-   list.replaceChildren();list.className='list8 tools40';hint.textContent=msg;
+   list.replaceChildren();list.className=next==='main'?'list8':'list8 tools40';
+   if(next==='main')list.innerHTML='<div class="dock27 careDock49"></div>';hint.textContent=msg;
    model.setAttribute('aria-label','Погладить дракончика');
    if(next!=='main')button(null,'‹ Назад',()=>main());
   }
   function main(msg){
-   stage('main',msg||(!full()?'Угости меня!':!state.clean?'Давай купаться!':'Погладь меня или поиграем!'));
-   button(0,full()?'Сыт ✓':'Еда',()=>full()?open11('quests',1):food(),full()?'Сыт · квесты':'Покормить');
-   button(4,state.clean?'Чист ✓':'Душ',bath,'Душ').className='shower46';
-   button(6,state.love?'Ласка ✓':'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
-   button(7,state.play?'Мяч ✓':'Мяч',play,'Мяч');
+   stage('main',msg||(line(!full()?'hungry':!state.clean?'wash':'idle')));
+   button(0,full()?'Сыт':'Еда',()=>full()?hint.textContent=line('full'):food(),full()?'Сыт':'Покормить');
+   button(4,'Душ',bath,'Душ').className='shower46';
+   button(6,'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
+   button(7,'Мяч',play,'Мяч');
    const active=layout24(room9().placed,pet.equipped),bed=beds29.some(id=>active[id]);
-   button(8,'Сон',()=>bed?sleep9():open11('furniture',1),bed?'Уложить спать':'Выбрать кроватку');
+   const sleep=button(8,'Уложить спать',()=>{
+    if(bed)return sleep9();
+    hint.textContent=line('bed');
+    sleep.lastChild.textContent='Выбрать кроватку ›';
+    sleep.setAttribute('aria-label','Выбрать кроватку');
+    sleep.onclick=()=>open11('furniture',1)
+   });
+   sleep.className='next27 sleep49';list.prepend(sleep);
+   const icons=list.querySelectorAll('.careDock49 button');
+   [full(),state.clean,state.love,state.play].forEach((done,i)=>{
+    if(done){icons[i].classList.add('done49');icons[i].setAttribute('aria-description','Готово')}
+   })
   }
   function effect(i){
    const fx=document.createElement('div');fx.className='fx40 item'+i;
@@ -71,12 +113,12 @@ function openBath46(i){
     state.bites++;effect(i);
     if(state.bites>=3){
      pet.meal8=today;pet.fed++;save();
-     main('Спасибо, я сыт! Нажми «Сыт ✓», чтобы открыть квест.');return
+     main(line('fed'));return
     }
-    save();hint.textContent=(i===favorite?'Моё любимое! ':'Ням! ')+state.bites+' из 3 · Выбери ещё';
+    save();hint.textContent=line(i===favorite?'fav':'bite')+' '+state.bites+' из 3 · Выбери ещё';
    }else if(mode==='love'||mode==='main'){
     if(mode==='main')stage('love','');
-    if(++step===3){state.love=true;save();main('Мур-р-р! Как приятно!')}
+    if(++step===3){state.love=true;save();main(line('love'))}
     else hint.textContent='Ещё немного! '+step+' из 3';
     effect(6)
    }
@@ -197,7 +239,7 @@ function openBath46(i){
     last=stamp;drawAt(p);
     if(time>=duration[step]){
      stop();time=0;
-     if(++step===3){state.clean=true;save();main('Чисто и тепло! Спасибо!')}
+     if(++step===3){state.clean=true;save();main(line('clean'))}
      else guide()
     }
    }
@@ -267,9 +309,9 @@ function openBath46(i){
       flight=0;ball.disabled=shoot.disabled=false;
       if(hit){
        count++;effect(6);
-       if(count===3){state.play=true;save();main('Три попадания! Бросков: '+tries+'. Дай пять!');return}
-       say('Попадание! Ещё раз')
-      }else say('Почти! Целься в зелёную зону');
+       if(count===3){state.play=true;save();main(line('win')+' Бросков: '+tries);return}
+       say(line('hit')+' Ещё раз')
+      }else say(line('miss')+' Целься в зелёную зону');
       dir=tries%2?-1:1;pos=-dir*(reduced?.75:1);draw()
      }
     }else if(!reduced&&!document.hidden){
