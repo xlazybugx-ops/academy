@@ -11,10 +11,12 @@ module.exports=async function stroke(p,name,finish=true,fromTool=false){
  await p.waitForTimeout(300);assert.equal(await value(),before);
  const move=j=>touch('touchMove',x+Math.sin(j*.19)*r.width*.14,y+Math.cos(j*.19)*r.height*.09);
  for(let i=0;i<16;i++)await move(i);
+ // Let Chromium deliver the final coalesced touchmove before sampling.
+ await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
  const partial=await value();assert(partial>before);
  await p.waitForTimeout(350);assert.equal(await value(),partial);
  const brush=await p.locator('.brush46').boundingBox();
- await move(24);assert.equal(await value(),partial);
+ await move(24);await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));assert.equal(await value(),partial);
  const next=await p.locator('.brush46').boundingBox();
  assert(Math.abs(brush.x-next.x)>8&&Math.abs(brush.y-next.y)>4);
  await p.screenshot({path:'/tmp/stroke-'+name+'.png'});

@@ -94,3 +94,4 @@
  #view.home11[data-page=care] .space9[data-activity=main] .model8{bottom:max(28%,calc(152px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
  #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(28% + min(87vw,48dvh)),calc(100% - 135px))!important}
 }
+#view.home11[data-page=care] .hint40[data-topic]{pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}

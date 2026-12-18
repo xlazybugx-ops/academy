@@ -46,7 +46,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8849']
     },i);
     if(!fit)errors.push([width,i,type]);
     if(type===0&&[390,667].includes(width))await shot(width+'-'+i);
-    await tap('Сменить ванну');
+    await p.getByRole('button',{name:/^Сменить ванну/}).click();
    }
   }
   await tap('‹ Назад');await tap('Мяч');await shot('ball'+width);
