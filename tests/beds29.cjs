@@ -13,7 +13,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8883']
   await p.setViewportSize({width,height});
   await p.evaluate(()=>open11('furniture',0));
   const before=await p.evaluate(()=>JSON.stringify(db));
-  await p.getByRole('button',{name:'Кровати',exact:true}).click();
+  await p.getByRole('button',{name:'Магазин',exact:true}).click();await p.getByLabel('Категория').selectOption('bed');
   for(let i=0;i<6;i++){
    const toggle=p.locator('.bedPreview29');
    assert.equal(await p.locator('.space9').getAttribute('data-bed'),String(i));
@@ -22,7 +22,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8883']
    if(i===2&&process.env.SHOTS)await p.screenshot({path:'/tmp/try'+width+'.png'});
    await toggle.click();
    assert.equal(await p.evaluate(()=>JSON.stringify(db)),before);
-   await p.getByRole('button',{name:'Другая кровать'}).click();
+   await p.getByRole('button',{name:'Следующий вариант'}).click();
   }
   const checks=await p.evaluate(async()=>{
    let count=0;

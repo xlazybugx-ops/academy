@@ -11,21 +11,25 @@ for(let type=0;type<6;type++){
   await p.evaluate(s=>skinChoose12(s),skin);assert.equal(await p.evaluate(()=>focus11),'home');assert.equal(await p.evaluate(()=>room9().skin12),skin);
   const body=await p.locator('.model8').screenshot();assert.equal(body.equals(original),false,'unchanged model '+type+' skin '+skin);assert(captures.every(image=>!image.equals(body)),'identical color '+type+' skin '+skin);captures.push(body);
   await p.reload();assert.equal(await p.evaluate(()=>room9().skin12),skin);assert((await p.locator('.model8').screenshot()).equals(body),'reload changed pixels');
-  await p.evaluate(()=>category11('skin'));assert.equal(await p.evaluate(()=>cursor11),skin);assert.equal(await p.getByRole('button',{name:'Этот цвет выбран',exact:true}).isDisabled(),true);
+  await p.evaluate(()=>category11('skin'));assert.equal(await p.evaluate(()=>current32().i),skin);assert(await p.getByRole('button',{name:'Вернуть исходный вид'}).isVisible());
   if(type===0)await p.screenshot({path:'qa-color15/skin'+skin+'.png'})
  }
  await p.evaluate(()=>skinChoose12(0));const reset=await p.locator('.model8').screenshot();if(!reset.equals(original)){fs.writeFileSync('qa-color15/fail-native-'+type+'-'+(process.env.BROWSER||'chromium')+'.png',original);fs.writeFileSync('qa-color15/fail-reset-'+type+'-'+(process.env.BROWSER||'chromium')+'.png',reset)}assert(reset.equals(original),'native color did not return '+type)
 }
 // All UI actions, not just direct calls: paid color -> room -> reopen active choice.
 await p.evaluate(()=>{db.pet6.type=0;room9().skins12={};room9().skin12=0;home64()});const bank=await p.evaluate(()=>balance());
-await p.getByRole('button',{name:'Меню',exact:true}).tap();await p.getByRole('button',{name:'Одежда',exact:true}).tap();await p.getByRole('button',{name:'Расцветки дракона',exact:true}).tap();await p.getByRole('button',{name:'Следующий вариант',exact:true}).tap();await p.getByRole('button',{name:'Купить и применить',exact:true}).tap();assert.equal(await p.evaluate(()=>balance()),bank-25);assert.equal(await p.evaluate(()=>focus11),'home');
-await p.getByRole('button',{name:'Меню',exact:true}).tap();await p.getByRole('button',{name:'Одежда',exact:true}).tap();await p.getByRole('button',{name:'Расцветки дракона',exact:true}).tap();assert.equal(await p.evaluate(()=>cursor11),1);await p.evaluate(()=>skinChoose12(1));assert.equal(await p.evaluate(()=>balance()),bank-25);
+const tap=name=>p.getByRole('button',{name,exact:true}).tap();
+await tap('Одежда');await tap('Магазин');await p.getByLabel('Категория').selectOption('skin');await tap('Купить за 25 мон.');
+assert.equal(await p.evaluate(()=>balance()),bank-25);assert.equal(await p.evaluate(()=>room9().skin12),0);
+await tap('В примерочную');await tap('Применить');await tap('Домой');await tap('Одежда');
+assert.equal(await p.evaluate(()=>current32().i),1);assert.equal(await p.evaluate(()=>balance()),bank-25);
 // Classic palette choice must remove the custom tint rather than hide a changed type.
 await p.evaluate(()=>color62(1));assert.equal(await p.evaluate(()=>db.pet6.type),1);assert.equal(await p.evaluate(()=>room9().skin12),0);assert.equal(await p.locator('[data-layer=body]').getAttribute('filter'),null);
 // Previously bought generic 'pet color' is redeemed once, with no second charge.
 await p.evaluate(()=>{db.pet6.type=0;const m=room9();m.skin12=0;m.skins12={};db.purchases=[{id:0,cost:25,status:'owned',week:monday(today)}];db.ledger62={openingXP:0,openingCoins:25,entries:{},purchaseOffset:0};save();go62('console')});assert.equal(await p.evaluate(()=>balance()),0);
-await p.getByRole('button',{name:'Выбрать оплаченный цвет',exact:true}).tap();await p.getByRole('button',{name:'Следующий вариант',exact:true}).tap();await p.getByRole('button',{name:'Применить цвет',exact:true}).tap();assert.equal(await p.evaluate(()=>balance()),0);assert.equal(await p.evaluate(()=>room9().skin12),1);assert.equal(await p.evaluate(()=>db.purchases[0].skinRedeemed15),1);
-await p.evaluate(()=>{category11('skin');open11('closet',2)});assert(await p.getByRole('button',{name:'Заработать монеты',exact:true}).isVisible());await p.getByRole('button',{name:'Заработать монеты',exact:true}).tap();assert.equal(await p.evaluate(()=>room9().skin12),1);assert.equal(await p.evaluate(()=>focus11),'tasks');
+await tap('Выбрать оплаченный цвет');await tap('Забрать оплаченный цвет');await tap('В примерочную');await tap('Применить');
+assert.equal(await p.evaluate(()=>balance()),0);assert.equal(await p.evaluate(()=>room9().skin12),1);assert.equal(await p.evaluate(()=>db.purchases[0].skinRedeemed15),1);
+await tap('Магазин');assert(await p.locator('.collection32 button:disabled').isVisible());assert.equal(await p.evaluate(()=>room9().skin12),1);
 // Old generic purchase opens a choice and never charges without applying a color.
 await p.evaluate(()=>{db.purchases=[];db.ledger62={openingXP:0,openingCoins:50,entries:{},purchaseOffset:0};home64();buy(0)});assert.equal(await p.evaluate(()=>balance()),50);assert.equal(await p.evaluate(()=>kind11),'skin');assert.equal(await p.evaluate(()=>db.purchases.length),0);
 // Same native filter is used on the front wing layer, including the cloak case.

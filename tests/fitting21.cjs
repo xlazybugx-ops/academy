@@ -4,8 +4,8 @@ for(const [width,height] of [[390,844],[667,375],[1180,820]]){await p.setViewpor
 for(const page of ['furniture','closet','necklace']){
 const before=await p.evaluate(()=>JSON.stringify(db));await p.evaluate(page=>{kind11='horn';open11(page)},page);assert(await p.locator('.fitting21 .space9').isVisible());assert(await p.locator('.fitting21 .model8 svg').isVisible());assert.equal(await p.locator('.preview11').count(),0);assert.equal(await p.evaluate(()=>JSON.stringify(db)),before,'preview changed save');
 const bounds=await p.locator('.fitting21').boundingBox();assert(bounds.width>150&&bounds.height>180);const paper=await p.locator('.paper8').boundingBox();assert(paper.y+paper.height<=height+1);assert(bounds.x+bounds.width<=width+1);
-if(page==='furniture'){assert.equal(await p.locator('.fitting21 .rug9').count(),1)}
+if(page==='furniture'){assert.equal(await p.locator('.fitting21 .rug9').count(),0);await p.evaluate(()=>tab32(true));assert.equal(await p.locator('.fitting21 .rug9').count(),1)}
 await p.screenshot({path:`qa-fitting21/${page}-${width}-${process.env.BROWSER||'chromium'}.png`});
 }
-await p.evaluate(()=>{category11('vest');cursor11=4;render()});assert(await p.locator('.fitting21 [data-layer=vest]').count());await p.getByRole('button',{name:'Следующий вариант',exact:true}).click();assert.equal(await p.evaluate(()=>cursor11),5);assert(await p.locator('.fitting21 [data-layer=vest]').count());await p.evaluate(()=>home64());assert.equal(await p.locator('.fitting21').count(),0);
+await p.evaluate(()=>{category11('vest');pickShelf32('vest','vest-4');render()});assert(await p.locator('.fitting21 [data-layer=vest]').count());await p.getByRole('button',{name:'Следующий вариант',exact:true}).click();assert.equal(await p.evaluate(()=>current32().i),5);assert(await p.locator('.fitting21 [data-layer=vest]').count());await p.evaluate(()=>home64());assert.equal(await p.locator('.fitting21').count(),0);
 }assert.deepEqual(errors,[]);console.log('PASS scene and chooser at 3 sizes, furniture and clothing previews, no save mutation, paging, home exit');}finally{if(b)await b.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

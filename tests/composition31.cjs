@@ -10,10 +10,12 @@ const server=require('child_process').spawn('python',['-m','http.server','8881']
  await p.goto('http://127.0.0.1:8881');
  await p.evaluate(()=>{pick6(0);tick8(0,0);home64();const m=room9();m.gems=30;m.bought.plant=true;m.placed.plant=true;save();open11('furniture')});
  const before=await p.evaluate(()=>JSON.stringify(db));
- await p.getByRole('button',{name:'Витрина наград',exact:true}).click();
+ await p.getByRole('button',{name:'Магазин',exact:true}).click();await p.getByLabel('Категория').selectOption('showcase');
  assert(await p.locator('.case31').isVisible());
  assert.equal(await p.evaluate(()=>JSON.stringify(db)),before);
- await p.getByRole('button',{name:/Купить и поставить/}).click();
+ await p.getByRole('button',{name:/Купить за 10/}).click();
+ assert(await p.evaluate(()=>room9().placed.plant&&!room9().placed.showcase));
+ await p.getByRole('button',{name:'К своим вещам'}).click();await p.getByRole('button',{name:'Поставить'}).click();
  await p.reload();
  assert.deepEqual(await p.evaluate(()=>{const m=room9();return [m.gems,m.bought.plant,m.placed.plant,m.placed.showcase]}),[20,true,false,true]);
  for(const [width,height] of [[390,844],[320,568],[667,375],[1180,820],[844,390],[768,1024]]){

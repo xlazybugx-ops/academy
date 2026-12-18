@@ -18,7 +18,7 @@ daily8=function(){
  v.querySelector('.hud7 button').hidden=true;
  }
  if(v.matches('.fittingView21')){
- const hint=v.querySelector('.fittingHint21');if(hint)hint.textContent=['jewels12','wardrobe-menu'].includes(focus11)?'Моя комната':'Примерка';
+ const hint=v.querySelector('.fittingHint21');if(hint)hint.textContent=active32()?(shelf32.shop&&!shelf32.receipt&&current32()?'Предпросмотр':shelf32.room?'Моя комната':'Мой дракон'):['jewels12','wardrobe-menu'].includes(focus11)?'Моя комната':'Примерка';
  const pager=list.querySelector('.pager11'),title=list.querySelector('h1');
  if(pager&&title){pager.querySelector('span').replaceChildren(title);list.prepend(pager)}
  }
