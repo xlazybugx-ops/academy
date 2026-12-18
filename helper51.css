@@ -1,0 +1,11 @@
+#view .helper51{display:block;box-sizing:border-box;font:600 15px/1.26 system-ui;text-align:center;text-wrap:balance;color:#482437!important;background:#fff2d6!important;border:2px solid #eabb70!important;box-shadow:0 3px 9px #28132942!important;border-radius:20px;padding:8px 14px;margin:0 auto;text-shadow:none!important;pointer-events:auto}
+#view .helper51 strong{display:block;color:#126057;font-size:14px;margin-top:3px}
+#view :is(.home51,.fit51){position:absolute;z-index:16;left:50%;translate:-50% 0;width:min(92%,370px);min-height:44px}
+#view .fit51{top:4px;width:min(96%,340px);font-size:13px;padding:6px}
+#view .fitting21:has(.fit51) .fittingHint21{visibility:hidden}
+#view .task51{margin:8px auto 0;width:min(100%,400px);font-size:14px}
+#view .task51 strong{font-size:13px}
+@media(orientation:landscape) and (max-height:520px){
+ #view .home51{left:auto;right:10px;translate:none;width:44%;font-size:13px;padding:6px}
+}
+#view .slot51{height:94px;flex:none;display:flow-root}

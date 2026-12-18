@@ -157,6 +157,10 @@
     })
    }
    if(idx===9){
+    const bedtime=document.createElement("label");bedtime.textContent="Время сна для напоминаний ";
+    const clock=document.createElement("input");clock.type="time";clock.value=helper51.bedtime();
+    clock.onchange=()=>{if(clock.value){db.settings.bed51=clock.value;save()}else clock.value=helper51.bedtime()};
+    bedtime.append(clock);s.append(bedtime)
     get('#base').parentNode.firstChild.textContent='Бесплатные минуты в выходной (до 60)';
     get('#rate').parentNode.firstChild.textContent='Монеты за 15 минут';
    }
