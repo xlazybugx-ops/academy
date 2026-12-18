@@ -8,24 +8,20 @@ dragon8=function(type,wear=true,preview={}){
  const equipped={...(wear?premium23().worn:{})};
  if(Number.isInteger(preview.premium)){const slot=Math.floor(preview.premium/3);delete equipped[slot];equipped[slot]=preview.premium}
  while(Object.keys(equipped).length>2){const keep=Number.isInteger(preview.premium)?String(Math.floor(preview.premium/3)):null;delete equipped[Object.keys(equipped).find(k=>k!==keep)]}
- const m=room9(),chain=m.chain;let html;
- try{if(equipped[1]!=null)m.chain=false;html=dragonBefore23(type,wear,preview)}finally{m.chain=chain}
- if(type==null)return html;
- let front='',back='';
+ if(type==null)return dragonBefore23(type,wear,preview);
+ const layers={};
  for(const [slot,n] of Object.entries(equipped)){
-  const i=n%3,[x,y]=headFit17[type];
-  let art='';
-  if(slot==='0')art=art35('head',13+i,25,160,135,36);
-  if(slot==='1')art=chain12(type,i);
-  if(slot==='2')art=art35('head',10+i,x-28,-16,60,21);
-  if(slot==='3'){
-   const points=html.includes('data-layer="wing"')?[[133,77],[151,60],[121,99]]:[[94,133],[107,149],[96,154]];
-   art=points.map(([a,b],j)=>`<g class="spark23 spark23-${j}">${art35('horn',10+i,a-5,b-5,10,10)}</g>`).join('')
-  }
-  const layer=`<g data-premium="${slot}" class="glow23">${art}</g>`;
-  if(slot==='0')back+=layer;else front+=layer;
+  const i=n%3,[x]=headFit17[type];
+  const wrap=art=>`<g data-premium="${slot}" class="glow23">${art}</g>`;
+  if(slot==='0')layers.aura=wrap(art35('head',13+i,25,160,135,36));
+  if(slot==='1')layers.necklace=wrap(chain12(type,i));
+  if(slot==='2')layers.halo=wrap(art35('head',10+i,x-28,-16,60,21));
+  if(slot==='3')layers.sparks=wing=>{
+   const points=wing?[[133,77],[151,60],[121,99]]:[[94,133],[107,149],[96,154]];
+   return wrap(points.map(([a,b],j)=>`<g class="spark23 spark23-${j}">${art35('horn',10+i,a-5,b-5,10,10)}</g>`).join(''))
+  };
  }
- return html.replace(/(<svg\b[^>]*>)/,'$1'+back).replace(/<\/svg>$/,front+'</svg>');
+ return dragonBefore23(type,wear,preview,layers);
 };
 const contentBefore23=content11;
 content11=function(){

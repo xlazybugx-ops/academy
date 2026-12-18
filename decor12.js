@@ -79,8 +79,8 @@ const feet36=[
  [[17,161,40,22],[43,163,41,26],[78,164,43,22]],
  [[18,161,39,22],[42,164,40,26],[82,164,44,22]]
 ];
-function season35(t,i){
- return vest12(t,11+i)+[0,2,1].map(j=>art35('paws',3*i+j,...feet36[t][j])).join('')
+function paws44(t,i){
+ return '<g data-layer="paws">'+[0,2,1].map(j=>art35('paws',3*i+j,...feet36[t][j])).join('')+'</g>'
 }
 function headwear17(t,kind,i){
  const [x,y,,scale]=headFit17[t];
@@ -116,7 +116,9 @@ function wing33(type,i){
  const [x,y]=[[86,119],[83,120],[84,120],[80,121],[82,120],[80,120]][type];
  return `<g data-layer="wing" data-wing="${i}"><image href="assets/wings/${i}.webp" x="${x}" y="${y+inset-height}" width="${width}" height="${height}" preserveAspectRatio="none"/></g>`
 }
-dragon8=function(type,wear=true,preview={}){
+// Back to front. The shop, wardrobe, room and care share this same stack.
+const layerOrder44=['aura','horn-back','wing','body','necklace','vest','mantle','scarf','paws','head','halo','sparks'];
+dragon8=function(type,wear=true,preview={},effects={}){
  if(type==null)return '<img class="egg8" alt="Яйцо" src="assets/sprites/egg.webp">';
  const uid='cloth12-'+(++serial12),p=room9(),get=k=>Object.hasOwn(preview,k)?preview[k]:wear?worn8(k):null;
  const h=Object.hasOwn(preview,'horn')?null:get('hat'),horn=Object.hasOwn(preview,'hat')?null:get('horn'),s=get('cape'),w=get('wing'),v=get('vest'),c=get('mantle');
@@ -127,16 +129,21 @@ dragon8=function(type,wear=true,preview={}){
  const raw='<image href="'+src+'" width="200" height="200"/>';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
- if(h==null&&horn!=null)html+=horn30(type,horn,uid+'-far',true);
- html+=wing33(type,themes9[set]?[5,1,10,0][set]:w);
- html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+raw+'</g>';
- if(c!=null)html+=mantle12(type,c,uid+'-mantle');
- if(themes9[set])html+=season35(type,set);
- else if(v!=null)html+=vest12(type,v,uid+'-vest');
- if(wear&&p.chain)html+=chain12(type);
- if(s!=null)html+=scarf12(type,s,uid+'-scarf');
- if(h!=null)html+=headwear17(type,'hat',h,uid+'-crown');
- else if(horn!=null)html+=horn30(type,horn,uid+'-horn',false);
+ const seasonal=!!themes9[set],wing=wing33(type,seasonal?[5,1,10,0][set]:w);
+ const layers={
+  ...effects,
+  'horn-back':h==null&&horn!=null?horn30(type,horn,uid+'-far',true):'',
+  wing,
+  body:nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+raw+'</g>',
+  necklace:effects.necklace||(wear&&p.chain?chain12(type):''),
+  vest:seasonal?vest12(type,11+set):v!=null?vest12(type,v):'',
+  mantle:c!=null?mantle12(type,c):'',
+  scarf:s!=null?scarf12(type,s):'',
+  paws:seasonal?paws44(type,set):'',
+  head:h!=null?headwear17(type,'hat',h):horn!=null?horn30(type,horn,uid+'-horn',false):'',
+  sparks:effects.sparks?.(!!wing)
+ };
+ html+=layerOrder44.map(k=>layers[k]).join('');
  return html+'</svg>'
 };
 dress8=function(k,i){

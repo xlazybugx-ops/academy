@@ -21,6 +21,20 @@ daily8=function(){
   };
   stage.append(button);
  }
+ const item=current32();
+ if(!shelf32.room&&(shelf32.shop||item?.on)&&(item?.k==='chain'||(item?.k==='premium'&&Math.floor(item.i/3)===1))){
+  const cover=[...stage.querySelectorAll('.model8 [data-layer]:is([data-layer=vest],[data-layer=mantle],[data-layer=scarf])')];
+  if(cover.length&&stage.querySelector('[data-layer=necklace]')){
+   const b=document.createElement('button');b.className='bedPreview29';
+   b.textContent='Показать кулон';b.setAttribute('aria-pressed','false');
+   b.onclick=()=>{
+    const show=b.getAttribute('aria-pressed')!=='true';
+    cover.forEach(e=>e.style.visibility=show?'hidden':'');
+    b.setAttribute('aria-pressed',String(show));b.textContent=show?'Весь наряд':'Показать кулон'
+   };
+   stage.append(b)
+  }
+ }
  view.prepend(stage);
  const hint=document.createElement('p');hint.className='fittingHint21';hint.textContent='Примерка · выбранное появится после подтверждения';stage.append(hint);
 };

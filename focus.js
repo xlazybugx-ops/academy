@@ -21,11 +21,11 @@ function routinePage11(i){
  const flags=day(today).routines8?.[i]||[],j=routines8[i].slice(1).findIndex((_,j)=>!flags[j]);
  if(j<0)return card11(i?'Вечерние дела готовы!':'Утренние дела готовы!','Можно отдохнуть или выбрать другое занятие.','',"open11('home')",'К дракону');
  const text=routines8[i][j+1];
- return '<p class="eyebrow11">'+(i?'Вечер':'Утро')+' · '+(j+1)+' из 3</p>'+card11(text,hints11[text],'За это дело +1 монета','routineDone11('+i+','+j+')')
+ return '<p class="eyebrow11">'+(i?'Вечер':'Утро')+' · '+(j+1)+' из 3</p>'+card11(text,hints11[text],remaining26('coins')?'За это дело +1 монета':'Все доступные монеты уже собраны','routineDone11('+i+','+j+')')
 }
 function routineDone11(i,j){
  if(day(today).routines8?.[i]?.[j])return;const before=balance(),egg=!age63();tick8(i,j);
- win11(egg?'Дракон вылупился!':'Дело сделано!', '+'+(balance()-before)+' монета',i?'evening':'morning')
+ win11(egg?'Дракон вылупился!':'Дело сделано!', balance()>before?'+1 монета':'Дело засчитано. Лимит монет достигнут.',i?'evening':'morning')
 }
 // Indexed by subjects6. Each subject is completed before the next one opens.
 const study38=[
@@ -196,7 +196,7 @@ function content11(){
  if(focus11==='cups')return gallery39();
  if(focus11==='quests')return questPage11()+action11('Мои кубки',"open11('cups')");
  if(focus11==='care')return carePage11();
- if(focus11==='quarter')return card11('Награда за четверть','Введи средний балл и отправь результат родителю. После подтверждения откроется сезонный наряд.','Наряд с курточкой, носочками и крыльями.','','',quarterPanel62());
+ if(focus11==='quarter')return card11('Награда за четверть','Введи средний балл и отправь результат родителю. После подтверждения откроется сезонный наряд.','Наряд с курточкой, носочками и крыльями.','','',quarterPanel62().replace('<select id="q62"', '<select aria-label="Четверть" id="q62"').replace('<input id="grade62"', '<input aria-label="Средний балл" id="grade62"'));
  if(focus11==='wardrobe-menu')return card11('Что примерим?','Выбери один вид одежды.','', '', '',Object.entries(gear8).map(([k,[name]])=>action11(name,"category11('"+k+"')")).join('')+action11('Сезонные наряды',"category11('looks')")+action11('Ожерелье',"open11('necklace')"));
  if(focus11==='necklace')return card11('Ожерелье','Украшение надевается на шею питомца.',room9().jewel?'Уже куплено':'Стоимость 5 кристаллов',"necklace9()",room9().chain?'Снять':room9().jewel?'Надеть':'Купить и надеть',preview11(dragon8(db.pet6.type)));
  if(focus11==='menu')return card11('Выбери занятие','К чему хочешь перейти?','','','',[
@@ -207,7 +207,7 @@ function content11(){
 daily8=function(){
  date=today;const v=document.getElementById('view'),home=focus11==='home'&&db.pet6.type!==null,alive=db.pet6.type!=null&&age63()>0;
  v.className='daily8 focus11 '+(home?'home11':'task11');v.dataset.room=room62;v.style.backgroundImage='';document.getElementById('nav').hidden=true;
- v.innerHTML=(home?'<div class="pet8">'+scene9(alive)+'</div>':'')+'<div class="paper8"><div class="hud7">'+action11('Домой',"open11('home')")+action11('Меню',"open11('menu')")+money10()+'</div><main class="list8" tabindex="-1">'+(note8?'<p role="status" class="notice11 '+(focus11==='furniture'?'quiet11':'')+'">'+esc(note8)+'</p>':'')+content11()+'</main></div>';
+ v.innerHTML=(home?'<div class="pet8">'+scene9(alive)+'</div>':'')+'<div class="paper8"><div class="hud7">'+action11('Домой',"open11('home')")+action11('Меню',"open11('menu')")+money10()+'</div><div class="list8" tabindex="-1">'+(note8?'<p role="status" class="notice11 '+(focus11==='furniture'?'quiet11':'')+'">'+esc(note8)+'</p>':'')+content11()+'</div></div>';
  v.querySelectorAll('.actions9').forEach(e=>e.remove());if(['morning','evening','subjects','reward','tasks'].includes(focus11))v.querySelector('.wallet10')?.remove();
  v.querySelector('.list8').scrollTop=0
 };
