@@ -52,7 +52,7 @@ content11=function(){
  }
  if(focus11==='family-history')return card11('Мои семейные бонусы','Запрос резервирует кристаллы. Родитель подтвердит договорённость; при отмене они вернутся.','','','',f.requests.length?f.requests.map(r=>'<section><b>'+esc(r.title)+'</b><p>'+esc(familyStatus22[r.status])+' · '+r.cost+' крист.'+(r.date?' · '+esc(r.date):'')+'</p></section>').join(''):'<p>Пока нет запросов.</p>')+action11('Выбрать бонус',"open11('family')");
  let html=contentBefore22();
- if(['tasks','lesson','morning','evening'].includes(focus11))html+='<p class="bonus11">За впервые завершённое задание дня +2 кристалла к семейной цели.</p>';
+ if(['tasks','morning','evening'].includes(focus11))html+='<p class="bonus11">За впервые завершённое задание дня +2 кристалла к семейной цели.</p>';
  if(['menu','home'].includes(focus11)){
   const item=familyCatalog22.find(x=>x[0]===f.goal),cfg=item&&f.config[item[0]];
   html+=action11('Семейные бонусы · '+room9().gems+' ♦',"open11('family')");

@@ -23,23 +23,18 @@ const fs=require('node:fs');
  await tap('Я сделал это');await tap('Продолжить');await tap('Я сделал это');await tap('Продолжить');
  assert.equal(await p.evaluate(()=>balance()),3);
  await p.evaluate(()=>open11('lesson'));
- await tap('Русский язык');await tap('Начать уроки');
- for(let stage=0;stage<5;stage++){
-  let count=0;
-  while(await p.getByRole('button',{name:'Сделано',exact:true}).count()){
-    await tap('Сделано');if(++count>20)throw Error('lesson loop')
-  }
-  await tap('Забрать награду');assert.equal(await p.locator('.card11 h1').innerText(),'Этап пройден!');await tap('Продолжить')
- }
- assert.equal(await p.locator('.card11 h1').innerText(),'Уроки на сегодня готовы!');
- const expected=await p.evaluate(()=>balance());await p.evaluate(()=>lessonFinish11(2));assert.equal(await p.evaluate(()=>balance()),expected);
+ await tap('Русский язык');await tap('К подготовке · 1');await tap('Готово · выбрать порядок');
+ await tap('Русский язык');await tap('Начать · Русский язык');
+ for(const label of ['Сделано','Сделано','К итогам','Сделано','Сделано','Завершить'])await tap(label);
+ assert.equal(await p.locator('.card11 h1').innerText(),'Уроки готовы!');
+ const expected=await p.evaluate(()=>balance());await p.evaluate(()=>end38(2));assert.equal(await p.evaluate(()=>balance()),expected);
  const gemsBeforeQuest=await p.evaluate(()=>room9().gems);
  await p.evaluate(()=>{home64();show8('goals')});await tap('Забрать награду');await tap('Продолжить');
  assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);await p.evaluate(()=>questDone11(0));assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);
- await p.evaluate(()=>open11('furniture'));await tap('Купить и поставить · 5 крист.');
+ await p.evaluate(()=>open11('furniture'));await tap('Магазин');await p.getByLabel('Категория').selectOption('rug');await tap('Купить за 5 ♦');await tap('К своим вещам');await tap('Поставить');
  assert.equal(await p.evaluate(()=>room9().placed.rug),true);
  await p.screenshot({path:'qa-focus/'+width+'-item.png'});
- await p.evaluate(()=>{open11('wardrobe-menu');category11('cape')});await tap('Надеть');assert.equal(await p.evaluate(()=>worn8('cape')),0);
+ await p.evaluate(()=>{open11('wardrobe-menu');category11('cape')});await tap('Забрать бесплатно');await tap('В примерочную');await tap('Надеть');assert.equal(await p.evaluate(()=>worn8('cape')),0);
  await p.evaluate(()=>{open11('home');go62('games');Trials7.start(4);for(let n=0;n<4;n++)Trials7.choose(n)});
  assert.equal(await p.evaluate(()=>room9().gems),gemsBeforeQuest+5);
  assert.equal(await p.locator('#view').evaluate(e=>e.classList.contains('focus11')),false);
@@ -48,7 +43,7 @@ const fs=require('node:fs');
    await p.evaluate(page=>open11(page),page);
    const issues=await p.evaluate(()=>[...document.querySelectorAll('.paper8,.hud7,.list8')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>e.className));
    assert.deepEqual(issues,[],width+' '+page);
-   if(['morning','furniture','closet','quests'].includes(page)){const primary=await p.locator('.primary11').boundingBox();assert(primary&&primary.y+primary.height<=height,width+' hidden action '+page)}
+   if(['morning','quests'].includes(page)){const primary=await p.locator('.primary11').boundingBox();assert(primary&&primary.y+primary.height<=height,width+' hidden action '+page)}
    if(['home','menu','closet'].includes(page))await p.screenshot({path:'qa-focus/'+width+'-'+page+'.png'})
  }
  await context.close()

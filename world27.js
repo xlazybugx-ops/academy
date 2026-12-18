@@ -6,9 +6,9 @@ daily8=function(){
  v.dataset.page=focus11;
  if(v.matches('.home11')){
  const d=day(today),left=r=>routines8[r].slice(1).find((_,j)=>!d.routines8?.[r]?.[j]);
- const morning=left(0),lesson=!isWeekend25(today)&&route6.find(r=>!d.checks[r.i]),evening=left(1);
+ const morning=left(0),lesson=(!isWeekend25(today)||d.v6?.home?.length)&&route6.find(r=>!d.checks[r.i]),evening=left(1);
  const next=morning?'morning':lesson?'lesson':evening?'evening':'quests';
- const title=morning||lesson?.t||evening||'Все дела готовы! К квестам';
+ const title=morning||(lesson&&date===today?lessonTitle38():lesson?.t)||evening||'Все дела готовы! К квестам';
  const items=[['berries','Забота','care'],['crown','Одежда','wardrobe-menu'],['nest','Комната','furniture'],['crystals','Бонусы','family']];
  const notice=list.querySelector('.notice11');
  list.innerHTML='<button class="next27" aria-label="Продолжить дела" onclick="open11(\''+next+'\')"><small>'+(morning?'Утро':lesson?'Учёба':evening?'Вечер':'Готово')+' · '+today.slice(8)+'.'+today.slice(5,7)+'</small>'+esc(title)+' ›</button><div class="dock27">'+items.map(([art,name,page])=>'<button onclick="open11(\''+page+'\')"><img alt="" src="assets/v6/'+art+'.webp">'+name+'</button>').join('')+'</div>';
