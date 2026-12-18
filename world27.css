@@ -1,0 +1,56 @@
+#view.focus11.home11{display:block;position:relative;background:#402638}
+#view.home11 .pet8,#view.home11 .paper8{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;margin:0;background:none;box-shadow:none}
+#view.home11 .space9{z-index:0;inset:0}
+#view.home11 .space9:after{background:linear-gradient(#2c13288c,transparent 19%,transparent 66%,#291220c9)}
+#view.home11 .paper8{pointer-events:none;z-index:12;display:flex;flex-direction:column;justify-content:space-between}
+#view.home11 .hud7{background:none;border:0;box-shadow:none;padding: max(10px,env(safe-area-inset-top)) 14px 0;display:flex;justify-content:space-between}
+#view.home11 .hud7 button[hidden]{display:none}
+#view.home11 :is(.hud7 button,.wallet10,.dock27){background:#321f34eb;border:1px solid #e6ba77;border-radius:22px;color:#ffe9bb;box-shadow:0 3px 10px #28111d55;padding:9px 16px}
+#view.home11 button,#view.home11 .model8{pointer-events:auto;cursor:pointer}
+#view.home11 .model8{bottom:29%;height:49%;left:10%;width:80%}
+#view.home11 .night9 .model8{bottom:34%;height:40%;width:63%;left:16%}
+#view.home11 .space9{bottom:0}
+#view.home11 .list8{flex:none!important;align-self:center;max-width:480px!important;padding:0 12px max(10px,env(safe-area-inset-bottom))!important;overflow:visible}
+#view.home11 .next27{background:linear-gradient(#20796e,#124c4a);border:2px solid #f3cf86;border-radius:20px;color:#fff4d9;margin:0 0 7px;padding:8px;font-size:17px}
+.next27 small{display:block;font:600 12px system-ui;color:#ffe1a0}
+.dock27{display:flex;gap:3px}
+#view.home11 .dock27{padding:3px}
+#view.home11 .dock27 button{background:none;border:0;box-shadow:none;color:#fff3d6;font:600 13px system-ui;margin:0;padding:3px 0;min-width:0}
+.dock27 img,.tiles27 img{display:block;width:39px;height:34px;object-fit:contain;margin:auto}
+#view.home11 .notice11{position:absolute;bottom:100%;padding:5px 12px;left:8%;right:8%;text-align:center}
+#view.focus11.task11{background:linear-gradient(#2e183330,#29142a88),url(assets/rooms/world7-main.webp) center/cover;display:flex;align-items:center}
+#view.task11 .paper8{height:auto;max-height:94%;width:min(540px,94%);border-radius:24px;overflow:hidden;background:#fff0d9f5}
+#view.task11 .list8{flex:0 1 auto;padding:16px!important}
+#view .tiles27{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#view .tiles27 h1{grid-column:1/-1}
+#view .tiles27 button{margin:0;padding:6px;font-size:15px}
+#view .tiles27 .how11,.fittingView21 .list8>.bonus11:last-child,.fittingView21 .how11:not(:only-child){display:none}
+#view[data-page=furniture] .how11,#view[data-page=premium] .how11{display:block}
+#view .fitting21{margin:0;border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+#view .fittingHint21{top:8px;bottom:auto;left:9px;right:auto;background:#392338da;color:#ffebbf}
+#view .pager11:has(h1){gap:5px}
+#view .pager11 h1{font-size:18px;margin:0}
+#view .pager11 span:has(h1){white-space:normal;flex:1}
+@media(orientation:portrait){
+#view.focus11.fittingView21{grid-template-rows:55% 45%}
+#view.home11 .space9:before{background-position:57% center}
+#view.home11 .space9:not(.night9) :is(.rug9,.tree9,.bed9,.extra10){translate:0 -12vh}
+#view.home11 .night9 :is(.bed9,.quilt9){translate:0 -8vh}
+}
+@media(orientation:landscape){
+#view.home11 .list8{align-self:flex-end;width:42%!important}
+#view.home11 .space9:not(.night9) .model8{width:52%;height:71%;bottom:12%;left:2%}
+#view.home11 .dock27 button{font-size:12px}
+#view.home11 .dock27 img{height:28px}
+#view.home11 .space9:not(.night9) .bed9{bottom:42%}
+}
+#view.home11 .paper8,#view.home11 .list8,#view.home11 .dock27 button{background:transparent!important;border:none!important;box-shadow:none!important}
+#view.home11 .dock27 button,#view.home11 .next27{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-shadow:none!important;gap:0;min-width:0}
+#view.home11 .next27{background:linear-gradient(#20796e,#124c4a)!important;border:2px solid #f3cf86!important}
+#view.home11 .dock27 button{flex:1}
+#view.home11 .pet8{z-index:1}
+#view .dock27 img,#view .tiles27 img{border-radius:50%;object-fit:cover;aspect-ratio:1;width:auto;background:#ffe4ad;box-shadow:0 0 0 1px #e9b65b; margin:2px auto}
+#view.home11 .dock27 img{background:#ffdf9a;filter:sepia(.32)}
+#view.focus11.task11:is([data-page="menu"],[data-page="tasks"],[data-page="morning"],[data-page="evening"]){align-items:flex-end;background-image:linear-gradient(#24112855,#241128ee 75%),url(assets/rooms/world7-main.webp)}
+#view.task11:is([data-page="menu"],[data-page="tasks"],[data-page="morning"],[data-page="evening"]) .paper8{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+#view.task11:is([data-page="menu"],[data-page="tasks"],[data-page="morning"],[data-page="evening"]) :is(h1,.how11,.eyebrow11){color:#fff3d4!important;text-shadow:0 1px 5px #210e19}
