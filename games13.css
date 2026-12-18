@@ -103,3 +103,74 @@
  .world7 .panel7 .game13 .message13{height:36px;min-height:36px;font-size:12px}
  .world7 .panel7 .hall13 .trialGrid7 button span{font-size:13px!important}
 }
+/* Keep the hall and the active board on the same usable surface. */
+#view.world7[data-room=games]:has(.hall13) .panel7{inset:60px 3% 6px!important;max-height:none!important;margin:0 auto!important;padding:10px!important}
+#view.world7 .panel7 .hall13{background:none!important;padding:0!important;margin:0;display:grid;grid-template-rows:auto auto 1fr;height:100%;min-height:0}
+#view.world7 .panel7 .hall13 h2{margin:2px 0;font:700 22px Georgia}
+#view.world7 .panel7 .hall13 p{font:500 14px/1.3 system-ui;margin:4px auto 8px;max-width:48ch}
+#view.world7 .panel7 .hall13 .trialGrid7{width:100%;height:100%;margin:0 auto;grid-auto-rows:minmax(0,1fr);gap:7px;min-height:0}
+#view.world7 .panel7 .hall13 .trialGrid7 button{background:linear-gradient(145deg,#26675f,#153844)!important;border:1px solid #e6b665!important;box-shadow:inset 0 0 0 2px #ffffff18!important;border-radius:16px;min-height:0;gap:3px;padding:4px;margin:0;text-shadow:none;color:#fff4d8!important}
+#view.world7 .panel7 .hall13 small{color:#ffe0a2!important;font:500 13px system-ui}
+#view.world7 .panel7 .hall13 img{width:clamp(35px,8dvh,90px);height:clamp(35px,8dvh,90px);filter:drop-shadow(0 3px 2px #0e182d66)}
+#trial13{grid-template-columns:minmax(0,1fr)}
+#trial13 .slots13{gap:3px}
+#trial13 .slots13 span{min-width:0;flex:0 1 32px}
+#trial13 .challenge13,#trial13 .play13,#trial13 .foot13{min-width:0}
+#trial13 .buttons13 button{min-width:0;font-size:13px;padding:4px}
+#trial13 .gamehead13{box-shadow:none!important;border:none!important}
+#trial13 #level14{max-height:90dvh;overflow:auto;box-sizing:border-box;margin:auto}
+#trial13 #level14 button[aria-pressed=true]{background:#166358!important;color:#fff8df!important}
+#trial13.game-0 .board13{--ratio13:.95}
+#trial13.game-0 .face13 small{display:none}
+#trial13.game-3 .face13 .rule14 img{height:clamp(17px,3.3dvh,27px);width:clamp(17px,3.3dvh,27px)}
+#trial13 .face13 .rule14{gap:1px}
+#trial13.game-3 .rule14 b{font-size:clamp(15px,2.4dvh,20px)}
+#trial13.game-3 .board13 .cell13{padding:2px}
+#trial13 .balance14 img{height:22px}
+#trial13 .board13 .lit13 img{filter:drop-shadow(0 0 7px #fff2aa);scale:1.13}
+@media(orientation:portrait){
+ #view.world7[data-room=games]:has(.hall13) .panel7{flex:1 1 0;min-height:0!important;width:calc(100% - 16px)!important;margin:8px auto!important}
+ #trial13.game-3 .board13{--ratio13:.82}
+ #trial13.game-5 .board13{--ratio13:1.1}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #view.world7 .panel7 .hall13 .trialGrid7 button span{font-size:13px!important}
+ #view.world7 .panel7 .hall13 img{height:35px}
+ #view.world7 .panel7 .hall13 small{font-size:11px}
+ #view.world7 .panel7 .hall13 p{font-size:12px}
+ #view.world7 .panel7 #trial13 .gamehead13 h2{font-size:18px}
+ #view.world7 .panel7 #trial13 .hint13{font-size:13px}
+ #view.world7 .panel7 #trial13 .gamehead13 .prize13{display:none}
+ #view.world7 .panel7 #trial13.game-3 .question13{font-size:16px}
+ #view.world7 .panel7 #trial13.game-3 .board13{padding:9px;gap:4px}
+ #view.world7 .panel7 #trial13.game-2 .progress13{min-height:32px;height:32px;font-size:12px}
+ #view.world7 .panel7 #trial13.game-2 .board13{padding:9px;gap:3px;min-height:250px}
+ #view.world7 .panel7 #trial13.game-0 .board13{min-height:226px}
+ #view.world7 .panel7 #trial13 .buttons13 button{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #trial13{grid-template-columns:minmax(170px,35%) minmax(0,1fr)}
+ #view.world7 .panel7 .hall13 p{margin:1px auto 5px;max-width:100%;font-size:12px}
+ #view.world7 .panel7 .hall13 img{height:36px}
+ #view.world7 .panel7 .hall13 small{font-size:11px}
+ #view.world7 .panel7 #trial13.game-3 .question13{font-size:15px}
+ #view.world7 .panel7 #trial13 .buttons13 button{font-size:12px;padding:3px}
+ #trial13.game-3 .face13 .rule14 img{height:16px}
+}
+@media(orientation:portrait){
+ #view.world7[data-room=games]:has(.hall13) .panel7{inset:auto!important}
+}
+#view.world7 .panel7 #trial13.game-3 .board13 .cell13{padding:1px}
+#trial13.game-3 .rule14>span{min-height:0;flex:0 1 auto}
+#trial13.game-3 .rule14>span img{max-height:100%}
+#view.world7 .panel7 #trial13 .buttons13 button{min-width:0;overflow-wrap:anywhere}
+#view.world7 .panel7 #trial13 .buttons13 .again13:not([hidden])~button{display:none}
+#trial13.won13 .buttons13 [onclick="Trials7.retry()"]{display:none}
+#trial13.game-0 .check13{pointer-events:none}
+@media(orientation:landscape) and (max-height:600px){
+ #trial13 #level14[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(94vw,610px);padding:12px}
+ #trial13 #level14 :is(h3,p){grid-column:1/-1;margin:0;font-size:16px}
+ #trial13 #level14 button{margin:0;font-size:14px;min-width:0;padding:6px}
+}
+#trial13.game-7 .lit13::after{content:"";position:absolute;right:5%;top:3%;width:32%;height:40%;background:url(assets/trials/glow.webp) center/contain no-repeat;pointer-events:none}
+#trial13 .gamehead13 .prize13{height:32px;box-sizing:border-box}

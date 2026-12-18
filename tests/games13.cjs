@@ -44,8 +44,8 @@ const {spawn}=require('node:child_process');
  await p.getByRole('button',{name:'Показать порядок',exact:true}).tap();await p.waitForTimeout(3700);
  const seq=await p.evaluate(()=>{flashObserver13.disconnect();return flashes13.map(x=>x.n)});
  assert.equal(seq.length,4);for(const j of seq)await cell(j).tap();await won();
- assert.equal(await p.evaluate(()=>room9().gems),startGems+25);await p.evaluate(()=>{for(let j=0;j<16;j++)Trials7.choose(j)});assert.equal(await p.evaluate(()=>room9().gems),startGems+25);
- await p.reload();assert.equal(await p.evaluate(()=>room9().gems),startGems+25);
+ assert.equal(await p.evaluate(()=>room9().gems),startGems+5);await p.evaluate(()=>{for(let j=0;j<16;j++)Trials7.choose(j)});assert.equal(await p.evaluate(()=>room9().gems),startGems+5);
+ await p.reload();assert.equal(await p.evaluate(()=>room9().gems),startGems+5);
  // Delayed mismatch and sequence callbacks cannot affect the next round or revive an exited one.
  await p.evaluate(()=>{go62('games');Trials7.start(0);Trials7.choose(0);Trials7.choose(1)});
  await p.evaluate(()=>Trials7.start(2));const serial=await p.locator('#trial13').getAttribute('data-serial');await p.waitForTimeout(1000);assert.equal(await p.locator('#trial13').getAttribute('data-serial'),serial);
@@ -62,6 +62,6 @@ const {spawn}=require('node:child_process');
    await p.screenshot({path:'qa-games13/'+w+'-game'+i+'.png'})
   }
  }
- assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': 5 original games, 25 crystals, duplicate guard, stable DOM/focus, timers, 5 viewport sizes');
+ assert.deepEqual(errors,[]);console.log('PASS '+(process.env.BROWSER||'chromium')+': 5 original games, 5 daily crystals, duplicate guard, stable DOM/focus, timers, 5 viewport sizes');
  }finally{if(b)await b.close();s.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});
