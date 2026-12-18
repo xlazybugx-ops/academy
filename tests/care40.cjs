@@ -3,7 +3,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox']});
  try{
- const p=await b.newPage({reducedMotion:'reduce'}),errors=[];
+ const p=await b.newPage({hasTouch:true,reducedMotion:'reduce'}),errors=[];
  p.setDefaultTimeout(3000);
  p.on('pageerror',e=>errors.push(e.message));
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
@@ -20,8 +20,8 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
  assert.equal(await p.evaluate(()=>db.pet6.care40.bites),1);
  for(const item of ['Ягоды','Булочка']){await tap(item);await dragon.click()}
  assert(await p.evaluate(()=>db.pet6.meal8===today));
- await tap('Душ');await tap('Губка');await p.waitForTimeout(1400);await shot(1);
- await tap('Душ');await p.waitForTimeout(900);await shot(4);await tap('Полотенце');await p.waitForTimeout(500);await shot(5);
+ await tap('Душ');await tap('Губка');await p.waitForTimeout(400);assert.equal(await p.locator('progress').evaluate(e=>e.value),0);
+ for(const name of ['Губка','Душ','Полотенце'])await require('./stroke47.cjs')(p,name,true,name==='Душ');
  await p.locator('.tub46').waitFor({state:'detached'});
  assert.equal(await p.locator('.brush46,.suds46,.rain46,.ghost40').count(),0);
  await tap('Ласка');for(let i=0;i<3;i++)await dragon.click();

@@ -75,3 +75,6 @@
 #view .suds46 i[hidden]{display:none!important}
 #view .brush46 i{height:182%!important}
 #view.home11[data-page=care] .tools40 button:disabled{opacity:.7}
+#view .rinsing46 .brush46{translate:-24% -124%}
+#view .rinsing46 .brush46 i{height:110%!important}
+#view .tools40 img{-webkit-user-drag:none}

@@ -11,7 +11,9 @@ function openBath46(i){
 }
 (()=>{
  const prior=daily8;
+ let dispose=()=>{};
  daily8=function(){
+  dispose();dispose=()=>{};
   if(focus11!=='care'||db.pet6.type==null||!age63()||room9().sleep)return prior();
   focus11='home';
   try{prior()}finally{focus11='care'}
@@ -28,6 +30,7 @@ function openBath46(i){
   const space=model.closest('.space9');
   space.replaceChildren(model);space.removeAttribute('data-bed');
   let mode,step,selected,ignoreRelease=false,cleanup=()=>{};
+  dispose=()=>cleanup();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function button(i,label,action,aria=label){
    const b=document.createElement('button');
@@ -121,11 +124,12 @@ function openBath46(i){
    stage('bath','');
    const m=room9(),owned=baths46.map((_,i)=>i).filter(i=>!i||m.baths46?.[i]);
    let tub=owned.includes(m.tub46)?m.tub46:0;
-   let time=0,frame=0,last=0,held=false,active=false,auto=false,anchor,foam,toolImage,drops;
+   let time=0,last=0,pointer=null,anchor,foam,toolImage,drops;
    const duration=[2400,2200,2000];
    const progress=document.createElement('progress');progress.max=1;progress.setAttribute('aria-label','Готовность');
    const title=document.createElement('span');hint.append(title,progress);
-   const use=button(3,'Губка',()=>run(true));
+   const use=button(3,'Губка',()=>model.focus({preventScroll:true}));
+   use.style.touchAction='none';use.style.userSelect='none';
    const change=button(null,'',()=>{
     tub=owned[(owned.indexOf(tub)+1)%owned.length];m.tub46=tub;save();
     model.querySelector('.tub46').outerHTML=tub46(tub);
@@ -148,59 +152,79 @@ function openBath46(i){
     const total=Math.round(28*(step===0?t:step===1?1-t:0));
     [...foam.children].forEach((el,j)=>el.hidden=j>=total);
     drops.style.opacity=step===2?1-t:0;
-    if(toolImage){
-     const x=anchor?.x??((step===1?61:47)+(reduced?0:Math.sin(time/245)*(step===1?10:19)));
-     const y=anchor?.y??(59+(reduced?0:Math.cos(time/210)*6));
-     toolImage.style.left=x+'%';toolImage.style.top=(step===1?Math.min(y,18):y)+'%';
+    if(toolImage&&anchor){
+     toolImage.style.left=anchor.x*100+'%';
+     toolImage.style.top=anchor.y*100+'%'
     }
    }
    function guide(){
     const name=names[3+step];
     use.innerHTML='<img alt="" src="'+src(3+step)+'">'+name;
     use.setAttribute('aria-label',name);
-    model.setAttribute('aria-label',name+' · применить');
-    title.textContent=(step+1)+'/3 · '+['Намыль','Ополосни','Вытри'][step]+' меня. Води пальцем или нажми «'+name+'»';
+    model.setAttribute('aria-label',name+' · води пальцем или стрелками');
+    title.textContent=(step+1)+'/3 · '+['Намыль меня губкой','Смой пену душем','Вытри меня полотенцем'][step]+'. Води пальцем по мне!';
     show()
    }
+   function hideTool(){
+    toolImage?.remove();toolImage=null;anchor=null;last=0;
+    model.classList.remove('rinsing46')
+   }
    function stop(){
-    held=active=auto=false;anchor=null;cancelAnimationFrame(frame);
-    toolImage?.remove();toolImage=null;model.classList.remove('rinsing46')
-   }
-   function tick(now){
-    if(!space.isConnected||!space.contains(model)||document.hidden||mode!=='bath'){stop();return}
-    const elapsed=Math.min(60,now-last);last=now;
-    if(auto||held)time+=elapsed;
-    show();
-    if(time>=duration[step]){
-     stop();time=0;
-     if(++step===3){state.clean=true;save();main('Чисто и тепло! Спасибо!')}
-     else guide();
-     return
-    }
-    frame=requestAnimationFrame(tick)
-   }
-   function run(automatic){
-    if(active)return;
-    auto=automatic;active=true;last=performance.now();
-    toolImage=document.createElement('div');toolImage.className='brush46';
-    toolImage.innerHTML='<img alt="" src="'+src(3+step)+'">';
-    if(step===1){model.classList.add('rinsing46');toolImage.append(document.createElement('i'))}
-    model.append(toolImage);show();frame=requestAnimationFrame(tick)
+    pointer=null;hideTool()
    }
    function point(e){
     const r=model.getBoundingClientRect();
-    anchor={x:Math.min(78,Math.max(20,(e.clientX-r.left)*100/r.width)),y:Math.min(72,Math.max(22,(e.clientY-r.top)*100/r.height))}
+    return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}
+   }
+   function drawAt(p){
+    if(!toolImage){
+     toolImage=document.createElement('div');toolImage.className='brush46';
+     toolImage.innerHTML='<img alt="" src="'+src(3+step)+'">';
+     if(step===1){model.classList.add('rinsing46');toolImage.append(document.createElement('i'))}
+     model.append(toolImage)
+    }
+    anchor=p;show()
+   }
+   function stroke(p,stamp){
+    if(!model.isConnected||document.hidden||mode!=='bath'){stop();return}
+    if(p.x<.08||p.x>.94||p.y<.14||p.y>.79){hideTool();return}
+    // Credit only intervals between successive strokes. A pause cannot be banked.
+    if(anchor){
+     const dt=stamp-last,distance=Math.hypot(p.x-anchor.x,p.y-anchor.y);
+     if(distance<.002)return;
+     if(dt>0&&dt<=100)time+=Math.min(dt,distance*4500)
+    }
+    last=stamp;drawAt(p);
+    if(time>=duration[step]){
+     stop();time=0;
+     if(++step===3){state.clean=true;save();main('Чисто и тепло! Спасибо!')}
+     else guide()
+    }
    }
    function down(e){
-    if(auto||!e.isPrimary)return;
-    model.setPointerCapture(e.pointerId);held=true;point(e);run(false)
+    if(!e.isPrimary||e.button!==0||pointer!==null)return;
+    stop();pointer=e.pointerId;ignoreRelease=true;
+    e.currentTarget.setPointerCapture(pointer);
+    stroke(point(e),e.timeStamp)
    }
-   function move(e){if(held&&e.isPrimary)point(e)}
-   function end(){if(held)stop()}
-   function key(e){if(!e.detail&&mode==='bath')run(true)}
-   const actions={pointerdown:down,pointermove:move,pointerup:end,pointercancel:end,lostpointercapture:end,click:key};
-   for(const [k,f] of Object.entries(actions))model.addEventListener(k,f);
-   cleanup=()=>{stop();for(const [k,f] of Object.entries(actions))model.removeEventListener(k,f)};
+   function move(e){if(pointer===e.pointerId)stroke(point(e),e.timeStamp)}
+   function end(e){if(pointer===e.pointerId)stop()}
+   function key(e){
+    const delta={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]}[e.key];
+    if(!delta||pointer!==null)return;
+    e.preventDefault();
+    const p=anchor||{x:.47,y:.5};
+    stroke({x:Math.max(.18,Math.min(.82,p.x+delta[0])),y:Math.max(.23,Math.min(.71,p.y+delta[1]))},e.timeStamp)
+   }
+   const events={pointerdown:down,pointermove:move,pointerup:end,pointercancel:end,lostpointercapture:end,keydown:key};
+   const controller=new AbortController(),opts={signal:controller.signal};
+   for(const node of [model,use]){
+    for(const [k,f] of Object.entries(events))node.addEventListener(k,f,opts);
+    node.addEventListener('blur',()=>{if(pointer===null)hideTool()},opts)
+   }
+   window.addEventListener('blur',stop,opts);
+   document.addEventListener('visibilitychange',stop,opts);
+   cleanup=()=>{controller.abort();stop()};
    guide()
   }
   function play(){

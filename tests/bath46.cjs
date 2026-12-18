@@ -3,7 +3,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8849']
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox']});
  try{
- const p=await b.newPage({reducedMotion:'no-preference'}),errors=[];
+ const p=await b.newPage({hasTouch:true,reducedMotion:'no-preference'}),errors=[];
  p.setDefaultTimeout(3000);
  p.on('pageerror',e=>errors.push(e.message));
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
@@ -26,10 +26,11 @@ const server=require('child_process').spawn('python',['-m','http.server','8849']
  await p.reload();assert.equal(await p.locator('.tub46').count(),0);await tap('Забота');await tap('Душ');
  assert.equal(await p.locator('[data-tub="1"]').count(),1);
  const r=await p.locator('.model8').boundingBox();
- await p.mouse.move(r.x+r.width*.5,r.y+r.height*.5);await p.mouse.down();await p.waitForTimeout(700);await p.mouse.up();
+ const stroke=require('./stroke47.cjs');
+ await stroke(p,'Губка',false);
  const value=()=>p.locator('progress').evaluate(e=>e.value);
  const partial=await value();assert(partial>0&&partial<1);await p.waitForTimeout(200);assert.equal(await value(),partial);
- await tap('Губка');await p.locator('button[aria-label="Душ"]').waitFor();await tap('Душ');await shot('rinse');await tap('‹ Назад');
+ await stroke(p,'Губка');await stroke(p,'Душ',false);await tap('‹ Назад');
  assert.equal(await p.locator('.brush46,.suds46,.tub46,.rain46').count(),0);
  assert.equal(await p.locator('.model8 [data-layer]').count(),5);
  await p.evaluate(()=>{room9().baths46={1:true,2:true,3:true,4:true}});
