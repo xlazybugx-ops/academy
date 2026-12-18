@@ -30,6 +30,15 @@
 @media(orientation:landscape){
  #view.home11 .space9[data-bed]:not(.night9) .model8{left:45%}
  #view.home11 .space9[data-bed]:not(.night9) .rug9{left:calc(45% - var(--zone)*.34)}
- #view.home11 .space9[data-bed]:not(.night9) .lamp9{left:30%}
  #view.home11 .space9:not(.night9):has(.case31) .rug9{left:calc(45% - var(--zone)*.34);width:calc(var(--zone)*.68)}
 }
+/* The usable wall ends at the left window jamb. */
+#view .space9{--wall35:clamp(23cqw,calc(34cqw - 3.5cqh),32cqw)}
+#view .space9[data-room24] .picture9{
+ left:calc(var(--wall35) - var(--frame31)*.5);width:var(--frame31);height:var(--frame31);
+ border:0;padding:0;box-shadow:none;background-color:transparent;background-size:contain;
+ background-position:center;background-repeat:no-repeat;transform:none;font-size:0
+}
+#view .space9[data-room24] .lamp9{left:46%;top:0;bottom:auto;width:min(12cqw,14cqh);height:26%;background-position:center top}
+#view .space9 .rug9 i{display:none}
+#view .space9 .model8 svg.tile35{position:static;inset:auto;overflow:hidden}

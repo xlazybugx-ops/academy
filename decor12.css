@@ -26,7 +26,7 @@
 @media(orientation:landscape) and (max-height:460px){.focus11 .card11:has(.preview11)>.preview11:has(svg[data-model]){height:155px}}
 @media(prefers-reduced-motion:no-preference){.space9 .lamp9{animation:light12 4s ease-in-out infinite}@keyframes light12{50%{filter:drop-shadow(0 0 4px #ffe9ab77)}}}
 /* The lantern is attached to the ceiling. Floor objects share the floor plane. */
-.space9 .lamp9,.space9:has(.tree9) .lamp9,.space9:has(.extra10.shelf10) .lamp9{z-index:2;background:transparent url(assets/props/wall-lantern.svg) center top/contain no-repeat;top:0;left:11%;bottom:auto;width:15%;height:40%;filter:drop-shadow(-2px 3px 2px #4a2d2855)}
+.space9 .lamp9,.space9:has(.tree9) .lamp9,.space9:has(.extra10.shelf10) .lamp9{z-index:2;background:transparent url(assets/art35/room4.webp) center top/contain no-repeat;top:0;left:11%;bottom:auto;width:15%;height:40%;filter:drop-shadow(-2px 3px 2px #4a2d2855)}
 .space9 .extra10.fountain10,.space9:has(.bed9) .extra10.fountain10{z-index:5;right:0;bottom:12%;width:18%}
 .space9 .extra10.ball10{right:22%;bottom:4%;width:10%}
 .space9:has(.extra10.shelf10) .tree9{left:0;bottom:12%;width:20%}

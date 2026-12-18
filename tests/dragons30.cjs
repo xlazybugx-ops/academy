@@ -27,7 +27,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8889']
   for(let i=0;i<10;i++){
    const layers=await p.locator('.model8 [data-layer]').evaluateAll(nodes=>nodes.map(n=>n.dataset.layer));
    assert.deepEqual(layers,['horn-back','body','horn']);
-   shapes.add(await p.locator('[data-layer=horn] path').first().getAttribute('d'));
+   shapes.add(await p.locator('[data-layer=horn] [data-art]').first().getAttribute('data-art'));
    await p.getByRole('button',{name:'Следующий вариант',exact:true}).click();
   }
   assert.equal(shapes.size,10);

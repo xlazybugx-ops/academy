@@ -1,8 +1,8 @@
 .detailGlow24{animation:detail24 4s ease-in-out infinite;pointer-events:none}@keyframes detail24{0%,100%{opacity:.5}50%{opacity:1}}
-.space9[data-room24="0"]:before{background-image:url(assets/design24/room-0.svg),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
-.space9[data-room24="1"]:before{background-image:url(assets/design24/room-1.svg),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
-.space9[data-room24="2"]:before{background-image:url(assets/design24/room-2.svg),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
-.space9[data-room24="3"]:before{background-image:url(assets/design24/room-3.svg),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
+.space9[data-room24="0"]:before{background-image:url(assets/art35/wall0.webp),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
+.space9[data-room24="1"]:before{background-image:url(assets/art35/wall1.webp),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
+.space9[data-room24="2"]:before{background-image:url(assets/art35/wall2.webp),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
+.space9[data-room24="3"]:before{background-image:url(assets/art35/wall3.webp),url(assets/rooms/attic.webp);background-size:100% 100%,cover}
 .space9 .bed9.variant24{aspect-ratio:4/3;width:40%;bottom:22%}.space9.night9 .bed9.variant24{width:85%;bottom:12%}
 .space9 .lamp9.variant24{height:36%;width:18%}.space9 .picture9.variant24{border:none;box-shadow:none;width:27%;height:25%;transform:none;color:transparent}
 .space9 .rug9.variant24{height:32%;color:transparent}.space9 .rug9.variant24 i{display:none}

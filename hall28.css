@@ -25,7 +25,7 @@
 #view .space9 .rug9{width:calc(var(--zone)*.77);left:calc(var(--zone)*.105);height:23%;bottom:4%;background-size:100% 100%!important;border-radius:0}
 #view.home11 .space9:not(.night9) .bed9,#view .space9 .bed9{width:min(var(--zone)*.34,35cqh);left:calc(var(--zone)*.65);bottom:20%;background-position:center bottom!important}
 #view .space9:not(.night9) .model8,#view.home11 .space9:not(.night9) .model8{width:min(var(--zone)*.68,54cqh);height:auto;aspect-ratio:1;bottom:11%;left:calc(var(--zone)*.46);translate:-50% 0;filter:brightness(var(--light)) drop-shadow(-3px 5px 3px #24142966)}
-#view .space9 .model8 svg{height:100%;width:100%;position:absolute;inset:0}
+#view .space9 .model8>svg{height:100%;width:100%;position:absolute;inset:0}
 #view .space9.night9{--bed:min(var(--zone)*.84,73cqh)}
 #view .space9.night9 :is(.tree9,.extra10){visibility:hidden}
 #view .space9.night9 :is(.bed9,.quilt9){width:var(--bed);left:calc(var(--zone)*.5 - var(--bed)*.5);bottom:13%}
