@@ -1,0 +1,31 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const server=require('child_process').spawn('python',['-m','http.server','8840'],{stdio:'ignore'});
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox']});
+ try{
+ const p=await b.newPage({reducedMotion:'reduce'}),errors=[];
+ p.setDefaultTimeout(3000);
+ p.on('pageerror',e=>errors.push(e.message));
+ p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await p.goto('http://127.0.0.1:8840');
+ await p.evaluate(()=>{pick6(0);tick8(0,0);home64()});
+ const tap=name=>p.getByRole('button',{name,exact:true}).click();
+ await p.setViewportSize({width:390,height:844});
+ await tap('Забота');
+ const dragon=p.locator('.model8');
+ const shot=async n=>{await p.waitForTimeout(300);await p.screenshot({path:'/tmp/care'+n+'.png'})};
+ await shot(0);
+ await tap('Покормить');await shot(3);
+ await p.getByText('Яблоко',{exact:true}).dragTo(dragon);
+ assert.equal(await p.evaluate(()=>db.pet6.care40.bites),1);
+ for(const item of ['Ягоды','Булочка']){await tap(item);await dragon.click()}
+ assert(await p.evaluate(()=>db.pet6.meal8===today));
+ await tap('Душ');await dragon.click();await shot(1);await dragon.click();await dragon.click();
+ await tap('Ласка');for(let i=0;i<3;i++)await dragon.click();
+ await tap('Мяч');await shot(2);for(let i=0;i<3;i++)await tap('Поймать мяч');
+ await p.reload();await tap('Забота');
+ assert(await p.evaluate(()=>{let s=db.pet6.care40;return s.clean&&s.love&&s.play&&s.bites===3}));
+ for(const [width,height] of [[320,568],[844,390]]){await p.setViewportSize({width,height});await shot(width);assert(await p.evaluate(()=>{const a=document.querySelector('.tools40').getBoundingClientRect();return [...document.querySelectorAll('.tools40 button')].every(b=>b.getBoundingClientRect().top>=a.top&&b.getBoundingClientRect().right<=a.right)&&a.height<innerHeight*.28}))}
+ assert.deepEqual(errors,[]);console.log('care ok')
+ }finally{await b.close();server.kill()}
+})()

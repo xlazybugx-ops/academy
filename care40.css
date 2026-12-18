@@ -1,0 +1,22 @@
+#view.home11[data-page=care] .space9 .model8{left:50%!important;translate:-50% 0!important;bottom:19%!important;width:min(88vw,54dvh)!important;height:min(88vw,54dvh)!important;touch-action:none;user-select:none;z-index:10}
+#view.home11[data-page=care] .tools40,.hint40{position:absolute!important;left:50%!important;translate:-50% 0;right:auto!important;display:flex!important;align-items:center;justify-content:center;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;width:96%!important;max-width:460px!important;height:auto!important;background:#321f34f5!important;border:1px solid #efc477!important;border-radius:22px;padding:4px!important;gap:0!important;margin:0!important}
+#view.home11 .tools40 button{flex:1;min-width:0;min-height:44px;background:transparent!important;color:#ffe9bb!important;border:0!important;box-shadow:none!important;font:700 clamp(11px,3.3vw,15px) system-ui;padding:4px 0;margin:0;touch-action:none;user-select:none;border-radius:16px;display:grid;justify-items:center;align-content:center}
+#view.home11 .tools40 button.chosen40{background:#236e66!important}
+#view .tools40 img{height:clamp(34px,7dvh,60px);width:100%;object-fit:contain;pointer-events:none}
+#view .hint40{top:max(13%,65px)!important;bottom:auto!important;z-index:11;color:#492538;background:#ffedc9!important;font:bold clamp(14px,4vw,18px)/1.25 system-ui;text-align:center;padding:10px 16px!important;width:max-content!important;max-width:88%!important;pointer-events:none}
+#view .ball40,.ghost40{position:absolute;z-index:14;left:21%;top:42%;translate:-50% -50%;width:70px;height:70px;padding:0;border:none;box-shadow:none;background:transparent url(assets/care/7.webp) center/contain no-repeat;transition:left .35s,top .35s}
+.ghost40{position:fixed;pointer-events:none;background:none;transition:none;z-index:99}
+.fx40,.foam40:after{position:absolute;inset:0;pointer-events:none;z-index:20}
+.fx40 img{position:absolute;width:26%!important;height:26%!important;left:37%!important;top:40%!important;animation:care40 .8s both}
+.fx40 i,.foam40:after{background:radial-gradient(circle at 30% 25%,#fff,#a0ebff99 55%,#fff);border-radius:50%}
+.fx40 i{position:absolute;left:calc(10% + var(--k)*12%);top:55%;width:7%;aspect-ratio:1;animation:care40 .65s calc(var(--k)*25ms) both}
+.foam40:after{content:'';inset:48% auto auto 36%;width:16%;aspect-ratio:1;box-shadow:2em 1em #d9faffdd,-1em 2em #efffffcc,4em -1em #c4faffbb}
+.fx40:not(.item3,.item4) i{background:#ffdd79;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.item4 i{animation-direction:reverse}
+@keyframes care40{from{transform:translateY(25%) scale(.6)}to{transform:translateY(-135%) scale(1.2);opacity:0}}
+@media(max-height:520px){#view.home11[data-page=care] .space9 .model8{bottom:22%!important;width:48dvh!important;height:48dvh!important}#view .hint40{top:52px!important;padding:5px!important;font-size:14px}#view.home11 .tools40 button{font-size:12px;padding:0}}
+@media(prefers-reduced-motion:reduce){.fx40 *{animation:none!important}#view .ball40{transition:none}}
+#view.home11[data-page=care] .tools40{flex-flow:row nowrap!important}
+#view.home11[data-page=care] .tools40 button{width:auto!important;flex:1 1 0!important}
+#view.home11[data-page=care] .space9{height:100%!important}
+#view .fx40 img{object-fit:contain}
