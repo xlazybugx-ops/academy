@@ -20,7 +20,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8846']
    const look={mantle,cape:count%13,...(hat?{hat:count%10}:{horn:count%10}),...(seasonal?{outfit:vest-11}:{vest,wing:count%12})};
    box.innerHTML=dragon8(type,true,look);
    const names=[...box.querySelectorAll('[data-layer]')].map(e=>e.dataset.layer);
-   const expect=[...(!hat?['horn-back']:[]),'wing','body','necklace','vest','mantle','scarf',...(seasonal?['paws']:[]),hat?'hat':'horn'];
+   const expect=[...(!hat?['horn-back']:[]),'body','wing','necklace','vest','mantle','scarf',...(seasonal?['paws']:[]),hat?'hat':'horn'];
    if(names.join()!==expect.join()||!m.chain||box.querySelectorAll('[data-premium]').length!==2)throw Error([type,vest,mantle,neck,names]);
    count++
   }
@@ -46,7 +46,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8846']
  await p.evaluate(()=>{tab32(false);home64()});
  assert.equal(await p.locator('[data-layer=necklace]').count(),0);
  await p.evaluate(()=>{premium23().worn={1:3};save();open11('home')});
- await p.reload();assert.deepEqual(await p.locator('.model8 [data-layer]').evaluateAll(a=>a.map(e=>e.dataset.layer)),['wing','body','necklace','vest','mantle','scarf']);
+ await p.reload();assert.deepEqual(await p.locator('.model8 [data-layer]').evaluateAll(a=>a.map(e=>e.dataset.layer)),['body','wing','necklace','vest','mantle','scarf']);
  await p.evaluate(()=>open11('care'));await p.getByText('Душ',{exact:true}).click();
  assert.equal(await p.locator('.model8 [data-layer]').count(),1);
  assert.deepEqual(errors,[]);console.log('PASS',count,'combined looks, preview isolation, reload, bath')

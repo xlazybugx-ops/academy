@@ -117,7 +117,7 @@ function wing33(type,i){
  return `<g data-layer="wing" data-wing="${i}"><image href="assets/wings/${i}.webp" x="${x}" y="${y+inset-height}" width="${width}" height="${height}" preserveAspectRatio="none"/></g>`
 }
 // Back to front. The shop, wardrobe, room and care share this same stack.
-const layerOrder44=['aura','horn-back','wing','body','necklace','vest','mantle','scarf','paws','head','halo','sparks'];
+const layerOrder44=['aura','horn-back','body','wing','necklace','vest','mantle','scarf','paws','head','halo','sparks'];
 dragon8=function(type,wear=true,preview={},effects={}){
  if(type==null)return '<img class="egg8" alt="Яйцо" src="assets/sprites/egg.webp">';
  const uid='cloth12-'+(++serial12),p=room9(),get=k=>Object.hasOwn(preview,k)?preview[k]:wear?worn8(k):null;

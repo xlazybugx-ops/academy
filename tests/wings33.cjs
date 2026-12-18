@@ -26,6 +26,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8893']
    for(let i=0;i<12;i++){
     const div=document.createElement('div');div.innerHTML=dragon8(t,false,{wing:i});
     const img=div.querySelector('[data-layer=wing] image');
+    if(!div.querySelector('[data-layer=body] + [data-layer=wing]'))throw Error("wing behind body");
     const [x,y,w,h]=['x','y','width','height'].map(a=>+img.getAttribute(a));
     if(x+w>200||y<0)throw Error('clipped');
     const wing=await pixels(img.getAttribute('href'),x,y,w,h);
