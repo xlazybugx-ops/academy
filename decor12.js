@@ -82,9 +82,12 @@ const feet36=[
 function paws44(t,i){
  return '<g data-layer="paws">'+[0,2,1].map(j=>art35('paws',3*i+j,...feet36[t][j])).join('')+'</g>'
 }
+// Centre, contact line, width and roll in the 200-unit pet view.
+const crownFit48=[[68,47,54,5],[67,48,53,5],[65,48,52,6],[63,51,49,5],[65,45,51,5],[63,47,51,5]];
 function headwear17(t,kind,i){
- const [x,y,,scale]=headFit17[t];
- return `<g data-layer="hat" transform="rotate(-4 ${x} ${y})">${art35('head',i,x-29*scale,y-35,60*scale,39)}</g>`
+ const [x,y,w,roll]=crownFit48[t];
+ const h=w*[.68,.59,.58,.55,.56,.64,.62,.51,.66,.56][i];
+ return `<g data-layer="hat" style="filter:drop-shadow(0 1px 1px #35143266)" transform="rotate(${roll} ${x} ${y})">${art35('crowns',i,x-w/2,y-h,w,h)}</g>`
 }
 function horn30(t,i,id,far){
  const [x,y,a,b]=roots30[t],w=[21,29,33,38,33,28,34,38,29,28][i],h=[22,38,28,40,31,34,34,31,37,29][i];
