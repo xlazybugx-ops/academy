@@ -4,7 +4,7 @@
 .space9:before{content:"";position:absolute;inset:0;background:url(assets/rooms/attic.webp) center 65%/cover}
 .space9.night9:before{filter:brightness(.46) saturate(.72) hue-rotate(193deg)}
 .space9 .floor9,.space9 .window9,.space9 .bed9>*,.space9 .lamp9:after{display:none}
-.space9 .bed9,.space9 .quilt9{background:transparent url(assets/sprites/bed.webp) center bottom/contain no-repeat;inset:auto 2% 25% auto;width:48%;aspect-ratio:2041/770;height:auto;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 5px 3px #33142177)}
+.space9 .bed9,.space9 .quilt9{background:transparent none center bottom/contain no-repeat;inset:auto 2% 25% auto;width:48%;aspect-ratio:2041/770;height:auto;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 5px 3px #33142177)}
 .night9 .bed9,.night9 .quilt9{width:90%;right:5%;bottom:18%}
 .night9 .quilt9{clip-path:polygon(22% 64%,30% 29%,81% 29%,90% 62%,90% 100%,22% 100%);color:transparent;font-size:0;padding:0;filter:none}
 .night9 .model8{bottom:27%;left:14%;transform:rotate(-21deg)}

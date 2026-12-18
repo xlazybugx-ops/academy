@@ -34,7 +34,7 @@ function furnish9(id){
  m.placed[id]=!m.placed[id];
  const old=Object.keys(previous9).find(k=>previous9[k]===id);
  if(old){db.pet6.owned[old]=true;db.pet6.equipped[old]=m.placed[id]}
- if(id==='bed'&&!m.placed.bed)m.sleep=false;
+ if((id==='bed'||id.startsWith('bed24_'))&&!m.placed[id])m.sleep=false;
  save();show8('room',m.placed[id]?'Теперь уютнее!':'Убрано в шкаф')
 }
 function sleep9(){
