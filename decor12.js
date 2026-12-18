@@ -46,35 +46,49 @@ const roots30=[[85,45,46,43],[85,44,44,43],[84,44,46,43],[80,48,42,46],[82,42,44
 const horns30=[['Янтарные клыки'], ['Хрустальные пики'], ['Завитки барашка'], ['Лесные ветви'], ['Гребень прилива'], ['Рога феникса'], ['Грозовые стрелы'], ['Рунические бивни'], ['Северная корона'], ['Полумесяцы']];
 // Each 224px tile has a two-pixel transparent gutter.
 function art35(sheet,i,x,y,w,h){
- return `<svg class="tile35" data-art="${sheet}-${i}" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${i%4*224+2} ${Math.floor(i/4)*224+2} 220 220" preserveAspectRatio="none" overflow="hidden"><image href="assets/art35/${sheet}.webp" width="896" height="896"/></svg>`
+ return `<svg class="tile35" data-art="${sheet}-${i}" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${i%4*224+2} ${Math.floor(i/4)*224+2} 220 220" preserveAspectRatio="none" overflow="hidden"><image href="assets/art35/${sheet}.webp?v=36" width="896" height="896"/></svg>`
 }
+// Neck, chest and shoulder anchors are in the same 200-unit view as the pet.
+// The near leg occupies the arch on the right of each waistcoat.
+const cut36=[
+ [43,99,49,53,48,90,44],[42,99,50,55,47,91,45],
+ [42,99,48,53,47,90,44],[40,100,47,54,45,94,44],
+ [40,99,47,54,45,89,43],[40,99,47,53,44,90,43]
+];
 function scarf12(t,i){
- const {x,y,w,tilt}=fit12[t];
- return `<g data-layer="scarf" transform="rotate(${tilt} ${x+w/2} ${y})">${art35('scarf',i,x-5,y-3,w+10,i===12?22:17)}</g>`
+ const [,,,,x,y,w]=cut36[t];
+ return `<g data-layer="scarf">${art35('scarf',i,x-2,y,w+3,i===12?24:21)}</g>`
 }
 function vest12(t,i){
- const {x,y,w}=fit12[t];
- return `<g data-layer="vest" data-cut="${types6[t]}" transform="translate(${x} ${Math.max(y+5,99)}) skewX(-6)">${art35('vest',i,0,0,w+2,46)}</g>`
+ const [x,y,w,h]=cut36[t];
+ return `<g data-layer="vest" data-cut="${types6[t]}">${art35('vest',i,x,y,w,h)}</g>`
 }
 function mantle12(t,i){
- const {x,y,w}=fit12[t];
- return '<g data-layer="mantle">'+art35('mantle',i,x+w-5,y,65,66)+'</g>'
+ const [,,,,x,y,w]=cut36[t];
+ return `<g data-layer="mantle" transform="translate(${x+w-18} ${y+6}) skewX(9)">${art35('mantle',i,0,0,57,62)}</g>`
 }
 function chain12(t,premium){
- const {x,y,w}=fit12[t];
- return '<g data-layer="necklace">'+art35(premium==null?'mantle':'scarf',premium==null?11:13+premium,x,y+5,w,28)+'</g>'
+ const [,,,,x,y,w]=cut36[t];
+ return '<g data-layer="necklace">'+art35(premium==null?'mantle':'scarf',premium==null?11:13+premium,x+2,y+7,w-9,30)+'</g>'
 }
+const feet36=[
+ [[17,161,39,22],[46,163,40,27],[82,164,43,22]],
+ [[20,162,39,22],[44,163,40,28],[83,164,44,22]],
+ [[19,162,39,22],[43,163,40,26],[80,164,44,22]],
+ [[21,164,37,22],[42,167,40,25],[81,168,42,21]],
+ [[17,161,40,22],[43,163,41,26],[78,164,43,22]],
+ [[18,161,39,22],[42,164,40,26],[82,164,44,22]]
+];
 function season35(t,i){
- const paws=[[34,174,64,179,96,174],[36,174,64,179,95,174],[34,174,62,178,95,175],[35,174,61,180,92,175],[34,174,61,179,95,175],[35,174,63,179,94,175]][t];
- return vest12(t,11+i)+[0,2,4].map(j=>art35('mantle',12+i,paws[j]-15,paws[j+1]-15,26,23)).join('')
+ return vest12(t,11+i)+[0,2,1].map(j=>art35('paws',3*i+j,...feet36[t][j])).join('')
 }
 function headwear17(t,kind,i){
  const [x,y,,scale]=headFit17[t];
- return `<g data-layer="hat" transform="rotate(-7 ${x} ${y})">${art35('head',i,x-29*scale,y-35,58*scale,36)}</g>`
+ return `<g data-layer="hat" transform="rotate(-4 ${x} ${y})">${art35('head',i,x-29*scale,y-35,60*scale,39)}</g>`
 }
 function horn30(t,i,id,far){
  const [x,y,a,b]=roots30[t],w=[21,29,33,38,33,28,34,38,29,28][i],h=[22,38,28,40,31,34,34,31,37,29][i];
- return `<g data-layer="${far?'horn-back':'horn'}" transform="translate(${far?a:x} ${far?b:y}) scale(${far?-.78:1} ${far?.84:1})">${art35('horn',i,-w*.23,4-h,w,h)}</g>`
+ return `<g data-layer="${far?'horn-back':'horn'}" transform="translate(${far?a:x-2} ${far?b+2:y-1}) scale(${far?.71:1} ${far?.82:1})">${art35('horn',i,-w*.23,4-h,w,h)}</g>`
 }
 function clearLook30(){
  const p=db.pet6,m=room9();p.style63??={};

@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
  let cases=0;
  for(let t=0;t<6;t++)for(const skin of [0,2]){
   const bare=await capture(t,skin,null);
-  for(let vest=0;vest<4;vest++){
+  for(let vest=0;vest<11;vest++){
    const dressed=await capture(t,skin,vest);let changed=0;
    for(let y=0;y<217;y++)for(let x=0;x<200;x++){
     const n=(y*200+x)*4;
