@@ -78,7 +78,7 @@ mantle12=function(type,i,id){if(i<8)return mantleBefore24(type,i,id);const n=i-8
 const headBefore24=headwear17;
 headwear17=function(type,kind,i,id){let h=headBefore24(type,kind,i,id);if(i<7)return h;
  if(kind==='hat')return h.replace('fill="'+['#ffe4ac','#f2f6d8','#f9dda5'][i-7]+'"','class="detailGlow24" fill="'+['#ffe4ac','#f2f6d8','#f9dda5'][i-7]+'"');
- return h.replace('</g>',`<path class="detailGlow24" d="${hornContours20[type]}" fill="none" stroke="${['#ffd19d','#c9ece8','#d9b8eb'][i-7]}" stroke-width=".55" stroke-dasharray="${[2,4,1][i-7]} 4"/></g>`);
+ return h;
 };
 // Lightweight species-clipped inlays give wings genuinely distinct construction.
 const dragonBefore24=dragon8;
@@ -88,12 +88,12 @@ dragon8=function(type,wear=true,preview={}){let html=dragonBefore24(type,wear,pr
  '<path d="M128 69L141 102L155 84L167 115L183 95M128 69L118 115M141 102L128 122M155 84L148 127"/>',
  '<path d="M126 70Q155 82 182 111M126 70Q142 98 151 130M126 70Q130 97 113 119"/><path d="M134 89L145 96L138 110L129 103Z M158 98L171 106L162 120L152 113Z"/>',
  '<path d="M128 73L145 91L163 83L181 108L160 120L141 110L122 120Z"/><path d="M145 86v10m-5 -5h10M160 115v10m-5 -5h10"/>'
- ][n];return html.replace('</svg>',`<defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs><g data-design24="wing" class="detailGlow24" clip-path="url(#${id})" stroke="${color}" fill="none" stroke-width=".8">${art}</g></svg>`)};
+ ][n];return html.replace('</svg>',`<defs><clipPath id="${id}"><path d="${path}"/></clipPath><mask id="${id}-alpha" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><image href="assets/sprites/${types6[type]}.webp" width="200" height="200"/></mask></defs><g data-design24="wing" mask="url(#${id}-alpha)" class="detailGlow24" clip-path="url(#${id})" stroke="${color}" fill="none" stroke-width=".8">${art}</g></svg>`)};
 const contentBefore24=content11;
 content11=function(){
  if(focus11==='room24'){const i=cursor11-1,m=roomDesign24(),owned=i<0||m.owned[i];return card11(i<0?'Родная мансарда':roomNames24[i],'Меняются отделка стен и пола. Окно, форма комнаты и места предметов сохраняются.',owned?'Отделка доступна':'50 монет',!owned&&balance()<50?"open11('tasks')":`chooseRoom24(${i})`,!owned&&balance()<50?'К полезным делам':m.theme===i?'Выбрано':owned?'Применить':'Купить и применить')+pager11(cursor11,roomNames24.length+1,"open11('room24',")+action11('Мебель',"open11('furniture')")}
  let html=contentBefore24();
- if(focus11==='closet'){const first={cape:10,vest:8,mantle:8,hat:7,horn:7,wing:7}[kind11],n=cursor11-first,names={cape:['Шарф с застёжкой','Двойной шейный платок','Шарф с листовидными концами'],vest:['Жилет путешественника с карманами','Стёганый жилет','Жилет с накладным воротником'],mantle:['Походный плащ','Плащ с фестонами','Звёздная мантия'],hat:['Корона с лепестками','Башенная корона','Корона с кристальным гребнем'],horn:['Руническая гравировка','Ледяные насечки','Звёздная инкрустация'],wing:['Листовые прожилки','Мозаичные перепонки','Крылья созвездий']};if(n>=0&&n<3)html=html.replace(/(<h1>).*?(<\/h1>)/,'$1'+names[kind11][n]+'$2')}
+ if(focus11==='closet'){const first={cape:10,vest:8,mantle:8,hat:7,wing:7}[kind11],n=cursor11-first,names={cape:['Шарф с застёжкой','Двойной шейный платок','Шарф с листовидными концами'],vest:['Жилет путешественника с карманами','Стёганый жилет','Жилет с накладным воротником'],mantle:['Походный плащ','Плащ с фестонами','Звёздная мантия'],hat:['Корона с лепестками','Башенная корона','Корона с кристальным гребнем'],horn:['Руническая гравировка','Ледяные насечки','Звёздная инкрустация'],wing:['Листовые прожилки','Мозаичные перепонки','Крылья созвездий']};if(n>=0&&n<3)html=html.replace(/(<h1>).*?(<\/h1>)/,'$1'+names[kind11][n]+'$2')}
  return html;
 };
 const careBefore24=carePage11;

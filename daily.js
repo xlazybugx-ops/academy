@@ -1,11 +1,11 @@
 // One coordinate system for the pet, clothing and wing masks.
 const shapes8=[
- [65,40,52,84,86,91,'M89 114 Q121 100 124 69 Q128 48 167 42 L154 56 Q185 56 196 98 L170 122 L144 135 L115 121Z'],
- [64,40,51,83,83,89,'M87 116 Q119 103 123 67 L154 43 L151 57 L195 98 L159 140 L116 120Z'],
- [62,42,50,82,84,92,'M87 119 Q114 104 121 77 L154 57 L147 68 L194 113 L154 138 L110 120Z'],
- [61,41,49,81,87,91,'M87 117 Q119 103 118 68 L139 55 Q191 57 198 98 L165 144 L116 123Z'],
- [62,39,49,82,83,87,'M88 115 Q121 98 123 67 L154 45 L151 56 L199 98 L166 139 L119 120Z'],
- [61,42,48,81,83,88,'M86 115 Q116 99 123 67 L146 54 L152 63 Q197 61 199 106 L164 144 L118 120Z']
+ [65,40,52,84,86,91,'M86 115 Q86 109 98 105 Q123 98 124 64 L121 43 L165 36 L199 54 L199 122 L158 135 L141 127 L114 117 L98 116Z'],
+ [64,40,51,83,83,89,'M84 116 Q84 108 98 103 Q119 98 116 61 L107 41 L163 37 L200 63 L200 133 L171 131 L154 119 L136 135 L108 119 L94 115Z'],
+ [62,42,50,82,84,92,'M86 117 Q88 109 103 104 Q119 99 119 72 L122 53 L169 55 L200 98 L200 125 L162 118 L139 130 L110 119 L94 117Z'],
+ [61,41,49,81,87,91,'M83 115 Q84 107 99 102 Q120 97 117 62 L114 42 L188 41 L200 88 L200 145 L148 137 L119 126 L102 118Z'],
+ [62,39,49,82,83,87,'M83 113 Q84 106 99 101 Q123 91 120 62 L121 36 L200 37 L200 140 L143 136 L119 119 L96 114Z'],
+ [61,42,48,81,83,88,'M84 116 Q83 107 99 104 Q120 94 118 68 L115 48 L182 43 L199 84 L199 144 L160 139 L148 128 L110 118Z']
 ];
 const gear8={cape:['Шарф','scarf'],hat:['Корона','crown'],horn:['Рога','horns'],wing:['Крылья','wings']};
 function worn8(k){
@@ -18,10 +18,9 @@ function dragon8(type,wear=true,preview={}){
  const m=room9(),outfit=preview.wing!=null?null:preview.outfit??(wear?m.outfit:null),season=themes9[outfit];
  const get=k=>preview[k]??(wear?worn8(k):null),h=get('hat'),s=get('cape'),w=get('wing'),a=get('horn');
  const img=(name,x,y,width,height)=>'<image href="assets/sprites/'+name+'.webp" x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'"/>';
- const fill=type===1||type===4?`<image href="assets/v6/${types6[type]}.webp" width="200" height="200" style="clip-path:path('M30 74 L40 66 L44 46 L72 32 L88 54 L88 74 L75 84 L70 104 L100 121 L106 148 L82 165 L63 154 L42 131 L51 102 L56 85 L32 82 Z')"/>`:'';
  const base='<image href="'+src+'" width="200" height="200"/>';
  const ruby=['#a72137','#65355e','#00756d'][s],shade=['#601528','#371939','#004748'][s];
- return '<svg viewBox="0 -17 200 217" role="img" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">'+fill+base+
+ return '<svg viewBox="0 -17 200 217" role="img" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">'+base+
  (season?wing9(type,season):w==null?'':'<g style="clip-path:path(\''+wing+'\');filter:hue-rotate('+[125,225,305][w]+'deg) saturate(1.7)">'+base+'</g>')+
  (a==null?'':(h==null?img('horn'+a,cx-38,cy-35,87,51):'<g style="clip-path:inset(0 0 0 50%)" transform="translate('+(cx-75)+' 9)">'+img('horn'+a,55,4,70,42)+'</g>'))+
  (h==null?'':img('hat'+h,cx-29,cy-38,58,42))+

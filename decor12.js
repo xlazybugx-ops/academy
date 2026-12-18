@@ -91,21 +91,36 @@ function headwear17(type,kind,i,id){
  if(i>=7)crest=['M-21 0L-23 -14L-15 -9L-9 -21L0 -14L9 -21L15 -9L24 -14L21 0Q0 8 -21 0Z','M-21 0L-21 -12L-14 -12L-14 -21L-5 -21L-5 -12L5 -12L5 -21L14 -21L14 -12L23 -12L21 0Q0 8 -21 0Z','M-21 0L-24 -8L-14 -17L-5 -8L0 -26L5 -8L14 -17L24 -8L21 0Q0 8 -21 0Z'][i-7];
  const placement=`translate(${x} ${y}) rotate(${a}) scale(${z})`;
  if(kind==='hat')return `<g data-layer="hat" transform="${placement}" stroke="${dark}" stroke-linejoin="round"><defs><linearGradient id="${id}"><stop stop-color="${dark}"/><stop offset=".45" stop-color="${gold}"/><stop offset=".65" stop-color="#fff0c2"/><stop offset="1" stop-color="${gold}"/></linearGradient></defs><path d="${crest}" fill="url(#${id})" stroke-width="1.2"/><path d="M-21 -3 Q0 4 21 -3 L21 2 Q0 9 -21 2Z" fill="${gold}" stroke-width="1"/><path d="M0 -10 L5 -4 L0 2 L-5 -4Z" fill="${gem}" stroke="#fff0c2"/><path d="M-17 -2L-15 0M15 -2L17 -1" stroke="#fff0c2" stroke-width="2"/></g>`;
- return nativeHorns20(type,i,id)
+ return horn30(type,i,id,false)
 }
-// Decorate the horns already painted into each species, preserving their
-// perspective, attachment, texture and occlusion by the head scales.
-const hornContours20=[
- 'M88 43Q104 44 117 32Q132 25 141 10Q141 32 126 43Q112 53 96 53Z M54 33L60 17L64 25L62 36Z',
- 'M92 37L119 9L111 30L101 41Z M49 38L59 19L63 21L57 39Z',
- 'M88 43Q111 31 130 34L140 15L141 32L157 27L158 33L143 39L130 40L108 50Z M56 35L65 23L73 15L77 17L73 28L64 40Z',
- 'M103 35Q115 24 116 6Q126 25 120 39L112 47Z M60 26Q68 17 89 15L94 7L92 20L72 30Z',
- 'M104 37L129 9L124 28L112 43Z M73 25L98 5L94 17L83 31Z',
- 'M92 41Q119 33 130 14Q131 35 112 46L102 49Z M54 33Q66 20 76 9L74 23L63 38Z'
+// Root coordinates on each 200-unit portrait. The far horn is drawn behind the skull.
+const roots30=[[85,45,46,43],[85,44,44,43],[84,44,46,43],[80,48,42,46],[82,42,44,41],[81,43,43,41]];
+const horns30=[
+ ['Янтарные клыки','#763315','#f7a639','M-6 2Q-4 -9 14 -16 Q14 -5 5 3Q0 6 -6 2Z','M-3 -1Q2 -9 11 -13'],
+ ['Хрустальные пики','#294c89','#86e4ff','M-7 1L0 -16L22 -37L19 -15L7 3L0 5Z','M-3 1L7 -15L21 -35L11 -14L4 2'],
+ ['Завитки барашка','#713c28','#f8d598','M-6 1C-5 -26 39 -27 33 -2C29 14 9 10 14 -3Q17 -8 22 -4C16 1 25 4 25 -4C24 -13 11 -11 6 2Q0 6 -6 1Z','M-3 0C3 -23 37 -20 29 -1'],
+ ['Лесные ветви','#59331b','#cf8742','M-6 1Q-3 -9 10 -14Q16 -18 13 -31Q19 -28 19 -18Q32 -22 38 -37Q40 -23 30 -17L45 -20Q40 -13 25 -11Q11 -7 6 3Q0 6 -6 1Z','M-3 0Q0 -7 16 -14L30 -20'],
+ ['Гребень прилива','#174c63','#48d7cc','M-6 1Q-1 -16 22 -27L16 -15L38 -20L28 -9L43 -10Q24 1 6 4Q0 6 -6 1Z','M-2 0L17 -20M2 0L30 -16M6 1L31 -7'],
+ ['Рога феникса','#84251d','#ff8b32','M-7 1C-5 -15 12 -14 11 -32Q18 -27 16 -18Q27 -22 28 -38C40 -14 15 -2 6 3Q1 6 -7 1Z','M-3 0C2 -10 26 -12 29 -30'],
+ ['Грозовые стрелы','#202444','#878bcd','M-6 1L8 -19L23 -18L40 -34L30 -10L16 -10L7 4Q0 6 -6 1Z','M-3 0L11 -16L25 -15L37 -30'],
+ ['Рунические бивни','#572039','#ef9567','M-7 0Q-3 -12 17 -13Q38 -14 48 -29Q43 -6 21 -3L6 4Q0 6 -7 0Z','M-2 -2Q4 -9 21 -10L36 -14M10 -9L14 -5L16 -11M22 -11L26 -7L28 -12'],
+ ['Северная корона','#235579','#a8f3ff','M-6 1L-5 -18L0 -12L7 -39L13 -18L25 -31L20 -11L32 -15L8 3Q0 6 -6 1Z','M-2 0L7 -34L6 -6L22 -25L10 -5'],
+ ['Полумесяцы','#382062','#c78afa','M-6 0C-8 -21 19 -36 32 -33C10 -25 6 -9 20 -6Q15 1 6 4Q-1 6 -6 0Z','M-3 0Q-2 -20 22 -30']
 ];
-function nativeHorns20(type,i,id){
- const shift=[0,170,255,90,160,20,245,325,160,260][i],saturation=[.8,.4,.65,.65,.65,1,.45,.65,.3,.6][i];
- return toneFilter15(id+'-tone',shift,saturation,1.04)+`<defs><clipPath id="${id}-shape"><path d="${hornContours20[type]}"/></clipPath></defs><g data-layer="horn" clip-path="url(#${id}-shape)"><image href="assets/sprites/${types6[type]}.webp" width="200" height="200" filter="url(#${id}-tone)"/></g>`
+function horn30(type,i,id,far){
+ const [x,y,a,b]=roots30[type], [,dark,light,d,lines]=horns30[i];
+ const pos=far?'translate('+a+' '+b+') rotate(-39) scale(.74)':'translate('+x+' '+y+')';
+ return `<defs><linearGradient id="${id}" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="${light}"/><stop offset=".35" stop-color="#fff5cf"/><stop offset=".55" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+ <g data-layer="${far?'horn-back':'horn'}" transform="${pos}" stroke-linejoin="round" stroke-linecap="round">
+ <path d="${d}" fill="url(#${id})" stroke="${dark}" stroke-width=".65"/>
+ <path d="${lines}" fill="none" stroke="#fffadf" stroke-opacity=".8" stroke-width="1.15" class="${i>=7?'detailGlow24':''}"/>
+ <path d="M-5 0Q-1 4 7 0M-3 -4Q1 -1 8 -4" fill="none" stroke="${dark}" stroke-opacity=".5" stroke-width="1"/>
+ ${far?'<path d="'+d+'" fill="#291537" opacity=".23"/>':''}</g>`
+}
+function clearLook30(){
+ const p=db.pet6,m=room9();p.style63??={};
+ for(const [key,[,item]] of Object.entries(gear8)){p.style63[key]=null;p.equipped[item]=false}
+ m.outfit=null;m.chain=false;premium23().worn={};save();open11('home')
 }
 function mantle12(type,i,id){
  const p=cloth12[[1,2,3,0,6,7,8,9,10,11,12][i]],shift=[0,0,-1,-3,-1,-1][type];
@@ -129,10 +144,10 @@ dragon8=function(type,wear=true,preview={}){
  const [cx,cy,,,,,wing]=shapes8[type],src='assets/sprites/'+types6[type]+'.webp';
  const colorID=uid+'-color',nativeColor=colorFilter15(type,skin,colorID);
  const raw='<image href="'+src+'" width="200" height="200"/>';
- const patch=type===1||type===4?`<image href="assets/v6/${types6[type]}.webp" width="200" height="200" style="clip-path:path('M30 74 L40 66 L44 46 L72 32 L88 54 L88 74 L75 84 L70 104 L100 121 L106 148 L82 165 L63 154 L42 131 L51 102 L56 85 L32 82 Z')"/>`:'';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
- html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+patch+raw+'</g>';
+ if(h==null&&horn!=null)html+=horn30(type,horn,uid+'-far',true);
+ html+=nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+raw+'</g>';
  if(c!=null)html+=mantle12(type,c,uid+'-mantle');
  // Use the source wing silhouette for ordinary and seasonal wings alike.
  // Native SVG clipping also keeps the overlay stable in WebKit.
@@ -178,6 +193,7 @@ closetPage11=function(){
  let name=kind11==='cape'?cloth12[i][0]+' шарф':kind11==='vest'?cloth12[[2,1,4,3,6,7,8,9,10,11,12][i]][0]+' жилет':kind11==='mantle'?['Звёздный','Лесной','Небесный','Рубиновый','Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей','Рассветный феникс','Полярный страж','Аметистовый мудрец'][i]+' плащ':gear8[kind11][0]+' · '+(i+1);
  const first={cape:6,vest:4,mantle:4,hat:3,horn:3,wing:3}[kind11];
  if(i>=first)name=['Хранитель леса','Морской странник','Солнечный рыцарь','Лунный чародей','Рассветный феникс','Полярный страж','Аметистовый мудрец'][i-first]+' · '+gear8[kind11][0];
+ if(kind11==='horn')name=horns30[i][0];
  return card11(name,'Это примерка. Вещь появится на питомце после нажатия кнопки.',owned?'Вещь уже доступна':'Цена '+cost+' монет',"dress8('"+kind11+"',"+i+')',active?'Снять':owned?'Надеть':'Купить и надеть',preview11(dragon8(db.pet6.type,true,{[kind11]:i})))+pager11(i,spec.count,"open11('closet',")+action11('Другой вид одежды',"open11('wardrobe-menu')")
 };
 const contentBefore12=content11;
@@ -185,7 +201,7 @@ content11=function(){
  if(focus11==='wardrobe-menu')return card11('Что примерим?','Выбери одежду или расцветку.','','','',[
  ['Шарфы',"category11('cape')"],['Жилеты',"category11('vest')"],['Плащи',"category11('mantle')"],['Расцветки дракона',"category11('skin')"],['Украшения',"open11('jewels12')"],['Сезонные наряды',"category11('looks')"]].map(([t,a])=>action11(t,a)).join(''));
  if(focus11==='jewels12')return card11('Украшения','Выбери, что примерить.','','','',[
- ['Короны',"category11('hat')"],['Рога',"category11('horn')"],['Крылья',"category11('wing')"],['Ожерелье',"open11('necklace')"]].map(([t,a])=>action11(t,a)).join(''));
+ ['Снять всё',"clearLook30()"],['Короны',"category11('hat')"],['Рога',"category11('horn')"],['Крылья',"category11('wing')"],['Ожерелье',"open11('necklace')"]].map(([t,a])=>action11(t,a)).join(''));
  return contentBefore12()
 };
 const setBefore12=set9;

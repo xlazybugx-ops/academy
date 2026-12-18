@@ -1,7 +1,7 @@
 const {chromium,webkit}=require('playwright');const {spawn}=require('node:child_process');const assert=require('node:assert/strict');const fs=require('node:fs');
 (async()=>{const server=spawn('python',['-m','http.server','8846'],{stdio:'ignore'});let browser;const engine=process.env.BROWSER==='webkit'?webkit:chromium;
 try{browser=await engine.launch(engine===chromium&&process.env.CHROME?{executablePath:process.env.CHROME,args:['--no-sandbox']}:{});const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'}),errors=[];p.setDefaultTimeout(5000);fs.mkdirSync('qa-color15',{recursive:true});p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});await p.goto('http://127.0.0.1:8846/');
-await p.evaluate(()=>{pick6(0);tick8(0,0);journal62().openingCoins+=2000;save();home64()});
+await p.evaluate(()=>{pick6(0);tick8(0,0);journal62().openingCoins+=2000;room9().skins12={1:true,2:true,3:true,4:true};save();home64()});
 // Regression is visual: saving a filter string was insufficient in WebKit.
 for(let type=0;type<6;type++){
  await p.evaluate(t=>{db.pet6.type=t;db.pet6.style63={};db.pet6.equipped={};room9().outfit=null;room9().chain=false;room9().skin12=0;save();home64()},type);
