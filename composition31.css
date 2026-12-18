@@ -1,0 +1,35 @@
+/* Back wall and floor. Sleep keeps its own pose, foreground and registration. */
+#view.home11 .space9[data-bed]:not(.night9) .bed9,
+#view .space9[data-bed]:not(.night9) .bed9{
+ width:min(var(--zone)*.611,65cqh);bottom:24%;right:1%;left:auto
+}
+#view .space9{--axis31:19cqw;--case31:min(36cqw,35cqh);--frame31:min(26cqw,22cqh)}
+#view .space9 .case31{
+ position:absolute;z-index:2;left:calc(var(--axis31) - var(--case31)*.5);
+ width:var(--case31);aspect-ratio:1;bottom:26%;background:center/contain no-repeat;
+ filter:brightness(var(--light)) drop-shadow(-2px 3px 2px #24122766);pointer-events:none
+}
+.case31 .shelf31{position:absolute;inset:30% 20% 38%;display:flex;align-items:flex-end;justify-content:space-evenly}
+#view .space9:not(.night9) .picture9{
+ width:var(--frame31);height:var(--frame31);left:calc(var(--axis31) - var(--frame31)*.5);
+ top:31%;transform:none
+}
+#view .space9:has(.case31):not(.night9) .picture9{top:auto;bottom:calc(29% + var(--case31))}
+#view .space9:not(.night9) .lamp9{left:39%;top:12%;width:11%;height:21%}
+#view .space9.night9 .case31{display:none}
+@media(orientation:landscape){
+ #view.home11 .space9[data-bed]:not(.night9) .bed9{right:calc(25% - min(17.719cqw,32.5cqh))}
+ #view.home11:has(.space9[data-bed]:not(.night9),.space9:not(.night9) .case31) .list8{
+  display:grid!important;grid-template-columns:30% 39%;gap:8px;align-items:center;justify-content:space-between;
+  align-self:center;width:100%!important;max-width:none!important
+ }
+ #view.home11:has(.space9[data-bed]:not(.night9),.space9:not(.night9) .case31) .next27{margin:0;font-size:clamp(12px,2.1vw,17px)}
+}
+#view.home11 .space9:not(.night9):has(.case31) .model8,#view .space9:not(.night9):has(.case31) .model8{left:45%}
+#view .space9:not(.night9):has(.case31) .rug9{left:11%}
+@media(orientation:landscape){
+ #view.home11 .space9[data-bed]:not(.night9) .model8{left:45%}
+ #view.home11 .space9[data-bed]:not(.night9) .rug9{left:calc(45% - var(--zone)*.34)}
+ #view.home11 .space9[data-bed]:not(.night9) .lamp9{left:30%}
+ #view.home11 .space9:not(.night9):has(.case31) .rug9{left:calc(45% - var(--zone)*.34);width:calc(var(--zone)*.68)}
+}

@@ -8,7 +8,9 @@ function roomDesign24(){return db.roomDesign24??={theme:-1,owned:{}}}
 function chooseRoom24(i){if(!Number.isInteger(i)||i< -1||i>=roomNames24.length)return;const m=roomDesign24();if(i>=0&&!m.owned[i]){if(!spend6('room24-'+i,50))return;m.owned[i]=true}m.theme=i;save();render()}
 const roomNames24=['Лесная мастерская','Полярный зал','Звёздная обсерватория','Солнечная мансарда','Лунная крепость','Эльфийская роща','Медная башня','Ледяной дворец','Атлас созвездий'];
 // One item per physical zone. Inventory stays intact when an item is replaced.
-const zones24={rug:'floor',bed:'large',lamp:'light',plant:'left',picture:'wall',shelf:'left',fountain:'large',ball:'accent',crystals:'accent'};
+furniture9.showcase=['Витрина наград',10];
+const caseFinish31=[0,1,3,5,0,2,1,4,3,5];
+const zones24={showcase:'left',rug:'floor',bed:'large',lamp:'light',plant:'left',picture:'wall',shelf:'left',fountain:'large',ball:'accent',crystals:'accent'};
 function layout24(placed,equipped){
  const slots={},active={};
  for(const id of ['shelf','fountain','ball','crystals'])if(equipped[id])slots[zones24[id]]=id;
@@ -39,6 +41,10 @@ scene9=function(alive){
  }finally{m.placed=placed;db.pet6.equipped=equipped;m.sleep=sleep}
  const theme=focus11==='room24'?cursor11-1:roomDesign24().theme;
  html=html.replace('class="space9 ',`data-room24="${theme}" class="space9 `);
+ if(active.showcase){
+  const finish=caseFinish31[theme+1]??0;
+  html=html.replace('<div class="model8">','<div class="case31" role="img" aria-label="Витрина для будущих наград" style="background-image:url(assets/cases/'+finish+'.webp)"><div class="shelf31"></div></div><div class="model8">');
+ }
  const bed=beds29.findIndex(id=>active[id]);
  if(bed>=0)html=html.replace('data-room24=', 'data-bed="'+bed+'" data-room24=');
  for(const id of Object.keys(active))if(slot24(id)!=='bed'&&id.includes('24_')){
@@ -51,7 +57,7 @@ scene9=function(alive){
 const furnitureBefore24=furniturePage11;
 furniturePage11=function(){
  const rows=Object.entries(furniture9),[id,[name,cost]]=rows[cursor11%rows.length],m=room9(),short=!m.bought[id]&&m.gems<cost;
- return card11(name,'Один предмет в каждой зоне. Новый вариант заменит прежний; все покупки останутся в шкафу.',m.bought[id]?'Предмет уже твой':cost+' кристаллов',short?"go62('games')":`furnish9('${id}')`,short?'Заработать кристаллы':m.placed[id]?'Убрать в шкаф':m.bought[id]?'Поставить':'Купить и поставить · '+cost+' крист.')+pager11(cursor11,rows.length,"open11('furniture',")+action11(beds29.includes(id)?'Другая кровать':'Кровати',"open11('furniture',"+Object.keys(furniture9).indexOf(beds29[(beds29.indexOf(id)+1)%beds29.length])+")")+action11('Отделка комнаты',"open11('room24')");
+ return card11(name,id==='showcase'?'Для будущих наград. Отделка меняется вместе с комнатой. Заменяет дерево или полку.':'Один предмет в каждой зоне. Новый вариант заменит прежний; все покупки останутся в шкафу.',m.bought[id]?'Предмет уже твой':cost+' кристаллов',short?"go62('games')":`furnish9('${id}')`,short?'Заработать кристаллы':m.placed[id]?'Убрать в шкаф':m.bought[id]?'Поставить':'Купить и поставить · '+cost+' крист.')+pager11(cursor11,rows.length,"open11('furniture',")+action11(beds29.includes(id)?'Другая кровать':'Кровати',"open11('furniture',"+Object.keys(furniture9).indexOf(beds29[(beds29.indexOf(id)+1)%beds29.length])+")")+(id==='showcase'?'':action11('Витрина наград',"open11('furniture',"+Object.keys(furniture9).indexOf('showcase')+")"))+action11('Отделка комнаты',"open11('room24')");
 };
 const sleepBefore24=sleep9;
 sleep9=function(){const m=room9(),active=layout24(m.placed,db.pet6.equipped);if(!Object.keys(active).some(id=>slot24(id)==='bed')||!age63()||db.pet6.type==null)return;m.sleep=!m.sleep;if(m.sleep)m.rest=today;save();show8(page8==='wear'?'day':page8,m.sleep?'Сладких снов…':'Доброе утро!')};
