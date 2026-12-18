@@ -26,7 +26,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8881']
     const rect=s=>document.querySelector(s).getBoundingClientRect();
     const box=rect('.space9'),bed=rect('.bed9'),pic=rect('.picture9'),cab=rect('.case31'),dock=rect('.dock27');
     const old=Math.min(box.width*(innerWidth>innerHeight?.58:1)*.47,box.height*.50);
-    if(Math.abs(bed.width-old*1.3)>.1||bed.bottom>dock.top+1||pic.bottom>cab.top||cab.right>bed.left+1||Math.abs(pic.x+pic.width/2-box.x-Math.max(.23*box.width,Math.min(.32*box.width,.34*box.width-.035*box.height)))>1)throw Error(JSON.stringify({id,t,box,bed,pic,cab,dock}));
+    if(Math.abs(bed.width-old*1.3)>.1||bed.bottom>dock.top+1||pic.left<cab.right||cab.right>bed.left+1||cab.top<box.top||pic.right>box.left+.56*box.width||document.querySelectorAll('.place39').length!==6)throw Error(JSON.stringify({id,t,box,bed,pic,cab,dock}));
    }
   });
   await p.locator('.model8').click();

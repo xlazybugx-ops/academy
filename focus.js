@@ -193,7 +193,8 @@ function content11(){
  if(focus11==='lesson')return lessonPage11();
  if(focus11==='furniture')return furniturePage11();
  if(focus11==='closet')return closetPage11();
- if(focus11==='quests')return questPage11();
+ if(focus11==='cups')return gallery39();
+ if(focus11==='quests')return questPage11()+action11('Мои кубки',"open11('cups')");
  if(focus11==='care')return carePage11();
  if(focus11==='quarter')return card11('Награда за четверть','Введи средний балл и отправь результат родителю. После подтверждения откроется сезонный наряд.','Наряд с курточкой, носочками и крыльями.','','',quarterPanel62());
  if(focus11==='wardrobe-menu')return card11('Что примерим?','Выбери один вид одежды.','', '', '',Object.entries(gear8).map(([k,[name]])=>action11(name,"category11('"+k+"')")).join('')+action11('Сезонные наряды',"category11('looks')")+action11('Ожерелье',"open11('necklace')"));

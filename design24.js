@@ -43,7 +43,7 @@ scene9=function(alive){
  html=html.replace('class="space9 ',`data-room24="${theme}" class="space9 `);
  if(active.showcase){
   const finish=caseFinish31[theme+1]??0;
-  html=html.replace('<div class="model8">','<div class="case31" role="img" aria-label="Витрина для будущих наград" style="background-image:url(assets/cases/'+finish+'.webp)"><div class="shelf31"></div></div><div class="model8">');
+  html=html.replace('<div class="model8">',cabinet39(finish)+'<div class="model8">');
  }
  const bed=beds29.findIndex(id=>active[id]);
  if(bed>=0)html=html.replace('data-room24=', 'data-bed="'+bed+'" data-room24=');
