@@ -20,12 +20,17 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
  assert.equal(await p.evaluate(()=>db.pet6.care40.bites),1);
  for(const item of ['Ягоды','Булочка']){await tap(item);await dragon.click()}
  assert(await p.evaluate(()=>db.pet6.meal8===today));
- await tap('Душ');await dragon.click();await shot(1);await dragon.click();await dragon.click();
+ await tap('Душ');await tap('Губка');await p.waitForTimeout(1400);await shot(1);
+ await tap('Душ');await p.waitForTimeout(900);await shot(4);await tap('Полотенце');await p.waitForTimeout(500);await shot(5);
+ await p.locator('.tub46').waitFor({state:'detached'});
+ assert.equal(await p.locator('.brush46,.suds46,.rain46,.ghost40').count(),0);
  await tap('Ласка');for(let i=0;i<3;i++)await dragon.click();
- await tap('Мяч');await shot(2);for(let i=0;i<3;i++)await tap('Поймать мяч');
+ await tap('Мяч');await shot(2);for(const side of ['Вправо','Влево','Вправо']){
+  await tap(side);await tap(side);await tap('Бросить');await p.waitForTimeout(250)
+ }
  await p.reload();await tap('Забота');
  assert(await p.evaluate(()=>{let s=db.pet6.care40;return s.clean&&s.love&&s.play&&s.bites===3}));
- for(const [width,height] of [[320,568],[844,390]]){await p.setViewportSize({width,height});await shot(width);assert(await p.evaluate(()=>{const a=document.querySelector('.tools40').getBoundingClientRect();return [...document.querySelectorAll('.tools40 button')].every(b=>b.getBoundingClientRect().top>=a.top&&b.getBoundingClientRect().right<=a.right)&&a.height<innerHeight*.28}))}
+ for(const [width,height] of [[320,568],[844,390]]){await p.setViewportSize({width,height});await shot(width);assert(await p.evaluate(()=>{const a=document.querySelector('.tools40').getBoundingClientRect();return [...document.querySelectorAll('.tools40 button')].every(b=>b.getBoundingClientRect().top>=a.top&&b.getBoundingClientRect().right<=a.right)&&(innerWidth>innerHeight?a.width<=innerWidth*.3:a.height<innerHeight*.28)}))}
  assert.deepEqual(errors,[]);console.log('care ok')
  }finally{await b.close();server.kill()}
 })()

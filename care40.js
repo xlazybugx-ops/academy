@@ -1,3 +1,14 @@
+const baths46=[['Дубовая купель',0],['Морская ракушка',10],['Пруд с кувшинками',15],['Ледяной дворец',20],['Драконья корона',25]];
+function tub46(i){
+ const img='<img draggable="false" alt="" src="assets/bath/'+i+'.webp">';
+ return '<div class="tub46" data-tub="'+i+'">'+img+dragon8(db.pet6.type,false,{skin:room9().skin12})+img+'</div>'
+}
+function openBath46(i){
+ const m=room9();
+ if(baths46[i]&&(!i||m.baths46?.[i])){m.tub46=i;save()}
+ if(m.sleep)return open11('care');
+ open11('care');document.querySelector('.tools40 .shower46')?.click()
+}
 (()=>{
  const prior=daily8;
  daily8=function(){
@@ -14,7 +25,10 @@
   const names=['Яблоко','Ягоды','Булочка','Губка','Душ','Полотенце','Ласка','Мяч','Сон'];
   const hint=document.createElement('div');
   hint.className='hint40';hint.role='status';v.append(hint);
-  let mode,step,selected,ball;
+  const space=model.closest('.space9');
+  space.replaceChildren(model);space.removeAttribute('data-bed');
+  let mode,step,selected,ignoreRelease=false,cleanup=()=>{};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function button(i,label,action,aria=label){
    const b=document.createElement('button');
    b.setAttribute('aria-label',aria);
@@ -22,9 +36,13 @@
    b.append(label);b.onclick=action;list.append(b);return b
   }
   function stage(next,msg){
-   model.classList.remove('foam40');
-   if(mode==='bath')model.innerHTML=dressed;
-   mode=next;step=0;selected=null;ball?.remove();
+   cleanup();cleanup=()=>{};
+   model.innerHTML=dressed;
+   space.dataset.activity=next;
+   space.classList.toggle('spa46',next==='bath');
+   v.querySelectorAll('.ghost40,.arena46').forEach(e=>e.remove());
+   hint.replaceChildren();
+   mode=next;step=0;selected=null;
    list.replaceChildren();list.className='list8 tools40';hint.textContent=msg;
    model.setAttribute('aria-label','Погладить дракончика');
    if(next!=='main')button(null,'‹ Назад',()=>main());
@@ -32,9 +50,9 @@
   function main(msg){
    stage('main',msg||(!full()?'Угости меня!':!state.clean?'Давай купаться!':'Погладь меня или поиграем!'));
    button(0,full()?'Сыт ✓':'Еда',()=>full()?open11('quests',1):food(),full()?'Сыт · квесты':'Покормить');
-   button(4,state.clean?'Чист ✓':'Душ',bath);
+   button(4,state.clean?'Чист ✓':'Душ',bath,'Душ').className='shower46';
    button(6,state.love?'Ласка ✓':'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
-   button(7,state.play?'Мяч ✓':'Мяч',play);
+   button(7,state.play?'Мяч ✓':'Мяч',play,'Мяч');
    const active=layout24(room9().placed,pet.equipped),bed=beds29.some(id=>active[id]);
    button(8,'Сон',()=>bed?sleep9():open11('furniture',1),bed?'Уложить спать':'Выбрать кроватку');
   }
@@ -53,11 +71,6 @@
      main('Спасибо, я сыт! Нажми «Сыт ✓», чтобы открыть квест.');return
     }
     save();hint.textContent=(i===favorite?'Моё любимое! ':'Ням! ')+state.bites+' из 3 · Выбери ещё';
-   }else if(mode==='bath'&&i===3+step){
-    step++;
-    if(step===3){state.clean=true;save();main('Чисто и тепло! Спасибо!')}
-    else bathTool();
-    effect(i);
    }else if(mode==='love'||mode==='main'){
     if(mode==='main')stage('love','');
     if(++step===3){state.love=true;save();main('Мур-р-р! Как приятно!')}
@@ -65,10 +78,10 @@
     effect(6)
    }
   }
-  model.onclick=()=>{if(selected!==null||mode==='love'||mode==='main')apply(selected)};
+  model.onclick=e=>{if(mode==='bath'||(ignoreRelease&&e.detail))return;if(selected!==null||mode==='love'||mode==='main')apply(selected)};
   model.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();model.click()}};
   let start;
-  model.onpointerdown=e=>{start=e.clientX;model.setPointerCapture(e.pointerId)};
+  model.onpointerdown=e=>{ignoreRelease=mode==='bath';if(ignoreRelease)return;start=e.clientX;model.setPointerCapture(e.pointerId)};
   model.onpointermove=e=>{
    if(e.buttons&&mode==='love'&&Math.abs(start-e.clientX)>35&&step<2){start=e.clientX;apply(6)}
   };
@@ -90,10 +103,11 @@
      v.append(ghost);ghost.style.left=a.clientX+'px';ghost.style.top=a.clientY+'px'
     };
     b.onlostpointercapture=()=>{ghost.remove();b.onpointermove=null};
+    b.onpointercancel=()=>ghost.remove();
     b.onpointerup=a=>{
      const r=model.getBoundingClientRect();
      if(ghost.isConnected&&a.clientX>=r.left&&a.clientX<=r.right&&a.clientY>=r.top&&a.clientY<=r.bottom){
-      b.click();apply(i);
+      ghost.remove();b.click();apply(i);
       dragged=true;
      }
     }
@@ -104,25 +118,145 @@
    [0,1,2].forEach(tool)
   }
   function bath(){
-   stage('bath','');model.innerHTML=dragon8(pet.type,false,{skin:room9().skin12});bathTool()
-  }
-  function bathTool(){
-   while(list.children.length>1)list.lastChild.remove();
-   selected=3+step;tool(selected);
-   model.setAttribute('aria-label',names[selected]);
-   model.classList.toggle('foam40',step===1);
-   hint.textContent=['Намыль меня губкой','Смой пену душем','Вытри меня полотенцем'][step]+' · Коснись меня';
+   stage('bath','');
+   const m=room9(),owned=baths46.map((_,i)=>i).filter(i=>!i||m.baths46?.[i]);
+   let tub=owned.includes(m.tub46)?m.tub46:0;
+   let time=0,frame=0,last=0,held=false,active=false,auto=false,anchor,foam,toolImage,drops;
+   const duration=[2400,2200,2000];
+   const progress=document.createElement('progress');progress.max=1;progress.setAttribute('aria-label','Готовность');
+   const title=document.createElement('span');hint.append(title,progress);
+   const use=button(3,'Губка',()=>run(true));
+   const change=button(null,'',()=>{
+    tub=owned[(owned.indexOf(tub)+1)%owned.length];m.tub46=tub;save();
+    model.querySelector('.tub46').outerHTML=tub46(tub);
+    change.textContent='↻ '+baths46[tub][0]
+   });
+   change.textContent='↻ '+baths46[tub][0];change.hidden=owned.length<2;
+   change.setAttribute('aria-label','Сменить ванну');
+   if(owned.length<5)button(null,'Ванны',()=>{
+    stop();open11('furniture');shelf32.shop=true;pickShelf32('bath');render()
+   },'Магазин ванн');
+   model.innerHTML=tub46(tub)+'<div class="suds46"></div><div class="rain46"></div>';
+   foam=model.querySelector('.suds46');drops=model.querySelector('.rain46');
+   for(let j=0;j<28;j++){
+    const dot=document.createElement('i');
+    dot.style.cssText='left:'+(23+(j*17)%45)+'%;top:'+(51+(j*j*3+j*5)%17)+'%;width:'+(8+j%6)+'%';
+    foam.append(dot)
+   }
+   function show(){
+    const t=time/duration[step];progress.value=t;
+    const total=Math.round(28*(step===0?t:step===1?1-t:0));
+    [...foam.children].forEach((el,j)=>el.hidden=j>=total);
+    drops.style.opacity=step===2?1-t:0;
+    if(toolImage){
+     const x=anchor?.x??((step===1?61:47)+(reduced?0:Math.sin(time/245)*(step===1?10:19)));
+     const y=anchor?.y??(59+(reduced?0:Math.cos(time/210)*6));
+     toolImage.style.left=x+'%';toolImage.style.top=(step===1?Math.min(y,18):y)+'%';
+    }
+   }
+   function guide(){
+    const name=names[3+step];
+    use.innerHTML='<img alt="" src="'+src(3+step)+'">'+name;
+    use.setAttribute('aria-label',name);
+    model.setAttribute('aria-label',name+' · применить');
+    title.textContent=(step+1)+'/3 · '+['Намыль','Ополосни','Вытри'][step]+' меня. Води пальцем или нажми «'+name+'»';
+    show()
+   }
+   function stop(){
+    held=active=auto=false;anchor=null;cancelAnimationFrame(frame);
+    toolImage?.remove();toolImage=null;model.classList.remove('rinsing46')
+   }
+   function tick(now){
+    if(!space.isConnected||!space.contains(model)||document.hidden||mode!=='bath'){stop();return}
+    const elapsed=Math.min(60,now-last);last=now;
+    if(auto||held)time+=elapsed;
+    show();
+    if(time>=duration[step]){
+     stop();time=0;
+     if(++step===3){state.clean=true;save();main('Чисто и тепло! Спасибо!')}
+     else guide();
+     return
+    }
+    frame=requestAnimationFrame(tick)
+   }
+   function run(automatic){
+    if(active)return;
+    auto=automatic;active=true;last=performance.now();
+    toolImage=document.createElement('div');toolImage.className='brush46';
+    toolImage.innerHTML='<img alt="" src="'+src(3+step)+'">';
+    if(step===1){model.classList.add('rinsing46');toolImage.append(document.createElement('i'))}
+    model.append(toolImage);show();frame=requestAnimationFrame(tick)
+   }
+   function point(e){
+    const r=model.getBoundingClientRect();
+    anchor={x:Math.min(78,Math.max(20,(e.clientX-r.left)*100/r.width)),y:Math.min(72,Math.max(22,(e.clientY-r.top)*100/r.height))}
+   }
+   function down(e){
+    if(auto||!e.isPrimary)return;
+    model.setPointerCapture(e.pointerId);held=true;point(e);run(false)
+   }
+   function move(e){if(held&&e.isPrimary)point(e)}
+   function end(){if(held)stop()}
+   function key(e){if(!e.detail&&mode==='bath')run(true)}
+   const actions={pointerdown:down,pointermove:move,pointerup:end,pointercancel:end,lostpointercapture:end,click:key};
+   for(const [k,f] of Object.entries(actions))model.addEventListener(k,f);
+   cleanup=()=>{stop();for(const [k,f] of Object.entries(actions))model.removeEventListener(k,f)};
+   guide()
   }
   function play(){
-   model.querySelectorAll('.fx40').forEach(x=>x.remove());
-   stage('play','Лови мяч! Коснись его три раза');
-   ball=document.createElement('button');ball.className='ball40';ball.setAttribute('aria-label','Поймать мяч');
-   v.append(ball);
-   ball.onclick=()=>{
-    if(++step===3){state.play=true;save();main('Три ловких броска!');effect(6);return}
-    hint.textContent='Поймано '+step+' из 3';
-    ball.style.left=step===1?'78%':'46%';ball.style.top=step===1?'57%':'46%';
+   stage('play','');
+   const arena=document.createElement('div');arena.className='arena46';
+   arena.innerHTML='<div class="hoop46"></div><div class="lane46"></div><button class="shot46" aria-label="Бросить мяч"></button>';
+   space.append(arena);
+   const ball=arena.querySelector('button'),lane=arena.querySelector('.lane46');
+   const shoot=button(null,'Бросить',throwBall);
+   let pos=-1,dir=1,frame,prev=performance.now(),flight=0,count=0,tries=0,hit=false;
+   const say=msg=>hint.textContent=msg+' · '+count+'/3';
+   say(reduced?'Стрелками поставь мяч в зелёную зону и брось':'Когда мяч в зелёной зоне, нажми «Бросить»');
+   model.setAttribute('aria-label','Дракон болеет за тебя');
+   function draw(){
+    const x=50+pos*38;
+    ball.style.left=x+'%';lane.classList.toggle('ready46',Math.abs(pos)<=.29);
+    ball.style.top='80%';
    }
+   function throwBall(){
+    if(flight||mode!=='play')return;
+    tries++;flight=performance.now();hit=Math.abs(pos)<=.29;
+    shoot.disabled=true;ball.disabled=true;
+   }
+   ball.onclick=throwBall;
+   if(reduced){
+    for(const delta of [-1,1])button(null,delta<0?'←':'→',()=>{if(!flight){pos=Math.max(-1,Math.min(1,pos+delta*.25));draw()}},delta<0?'Влево':'Вправо');
+    pos=-.75
+   }
+   function tick(now){
+    if(mode!=='play'||!arena.isConnected)return;
+    const dt=Math.min(40,now-prev);prev=now;
+    if(flight){
+     const t=Math.min(1,(now-flight)/(reduced?150:680));
+     if(!reduced){
+      ball.style.top=(80-57*t-29*Math.sin(Math.PI*t))+'%';
+      const landing=hit?50:50+Math.sign(pos)*Math.max(23,Math.abs(pos)*38);
+      ball.style.left=((50+pos*38)*(1-t)+landing*t)+'%'
+     }
+     if(t>=1){
+      flight=0;ball.disabled=shoot.disabled=false;
+      if(hit){
+       count++;effect(6);
+       if(count===3){state.play=true;save();main('Три попадания! Бросков: '+tries+'. Дай пять!');return}
+       say('Попадание! Ещё раз')
+      }else say('Почти! Целься в зелёную зону');
+      dir=tries%2?-1:1;pos=-dir*(reduced?.75:1);draw()
+     }
+    }else if(!reduced&&!document.hidden){
+     pos+=dir*dt/(1250-count*175);
+     if(Math.abs(pos)>=1){pos=Math.sign(pos);dir*=-1}
+     draw()
+    }
+    frame=requestAnimationFrame(tick)
+   }
+   cleanup=()=>{cancelAnimationFrame(frame);arena.remove()};
+   draw();frame=requestAnimationFrame(tick)
   }
   main()
  }

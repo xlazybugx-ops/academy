@@ -1,5 +1,5 @@
 // Only selection lives here. No catalogue cursor is written to the profile.
-const roomGroups32={bed:'Кровати',rug:'Ковры',lamp:'Светильники',picture:'Картины',plant:'Растения',showcase:'Витрина',extra:'Другой декор',finish:'Отделка комнаты'};
+const roomGroups32={bed:'Кровати',rug:'Ковры',lamp:'Светильники',picture:'Картины',plant:'Растения',showcase:'Витрина',extra:'Другой декор',finish:'Отделка комнаты',bath:'Ванны для душа'};
 const petGroups32={cape:'Шарфы',vest:'Жилеты',mantle:'Плащи',hat:'Короны',horn:'Рога',wing:'Крылья',skin:'Расцветки',chain:'Ожерелье',premium:'Особые украшения',looks:'Сезонные наряды'};
 let shelf32=null;
 function gearName32(k,i){
@@ -23,6 +23,7 @@ function catalog32(room){
  if(room){
   for(const [id,[name,price]] of Object.entries(furniture9))add(slot24(id),id,name,price,m.bought[id],m.placed[id],'gem');
   for(const [id,name,price] of items6)if(['shelf','fountain','ball','crystals'].includes(id))add('extra',id,name,price,p.owned[id],p.equipped[id]);
+  if(age63())baths46.forEach(([name,price],i)=>{if(i)add('bath',i,name,price,m.baths46?.[i],m.tub46===i,'gem')});
   const d=roomDesign24();
   roomNames24.forEach((name,i)=>add('finish',i,name,50,d.owned[i],d.theme===i));
  }else{
@@ -41,7 +42,7 @@ function catalog32(room){
  return rows
 }
 function pickShelf32(group,key){
- const s=shelf32,all=catalog32(s.room),available=all.filter(x=>x.owned!==s.shop);
+ const s=shelf32,all=catalog32(s.room),available=all.filter(x=>x.owned!==s.shop&&(s.shop||x.k!=='bath'));
  const first=available.find(x=>x.key===key)||available.find(x=>!s.shop&&x.k===group&&x.on)||available.find(x=>x.k===group)||available.find(x=>!s.shop&&x.on)||available[0];
  s.group=first?.k;s.key=first?.key;s.receipt=null;
 }
@@ -88,7 +89,7 @@ function buy32(key){
  if(!admin62){
  if(credit)credit.skinRedeemed15=i;
  else if(x.currency==='gem'){
-  m.gems-=price;economy26().purchases.push({id:k==='chain'?'necklace':i,date:today})
+  m.gems-=price;economy26().purchases.push({id:k==='bath'?'bath-'+i:k==='chain'?'necklace':i,date:today})
  }else if(price&&!spend6(k==='extra'?i:k+'-'+i,price))return;
  }
  own41(x);
@@ -96,7 +97,8 @@ function buy32(key){
 }
 function own41({k,i},room=shelf32.room){
  const m=room9(),p=db.pet6;
- if(k==='finish')roomDesign24().owned[i]=true;
+ if(k==='bath')(m.baths46??={})[i]=true;
+ else if(k==='finish')roomDesign24().owned[i]=true;
  else if(k==='extra')p.owned[i]=true;
  else if(room)m.bought[i]=true;
  else if(k==='premium')premium23().owned[i]=true;
@@ -107,6 +109,7 @@ function own41({k,i},room=shelf32.room){
 // Apply a selection only to the supplied appearance. Store previews use a copy.
 function place32(x,p,d,pr,remove){
  const {k,i}=x,m=p.room9;
+ if(k==='bath')return;
  if(k==='finish'){d.theme=remove?-1:i;return}
  if(k==='extra'||furniture9[i]){
   const zone=zones24[slot24(i)];
@@ -143,6 +146,7 @@ function use32(key){
 }
 function scene32(){
  const s=shelf32,x=current32(),pet=db.pet6,d=db.roomDesign24,pr=db.premium23;
+ if(s.shop&&x?.k==='bath')return {scene:'<div class="space9 spa46"><div class="model8">'+tub46(x.i)+'</div></div>'};
  const projected=structuredClone(pet),finish={...d},effects={...pr,worn:{...pr?.worn}};
  projected.room9.sleep=false;
  if(s.shop&&x)place32(x,projected,finish,effects,false);
@@ -179,8 +183,9 @@ content11=function(){
  const tabs='<div class="tabs32">'+[own,'Магазин'].map((name,i)=>'<button aria-pressed="'+(s.shop===!!i)+'" onclick="tab32('+!!i+')">'+name+'</button>').join('')+'</div>';
  const pane=html=>'<section class="collection32">'+tabs+html+'</section>';
  if(!s.room&&!age63())return pane('<p>Сначала помоги дракону вылупиться.</p>'+button('К первому делу',"open11('morning')",'main32'));
+ if(s.receipt?.k==='bath')return pane('<strong>'+esc(s.receipt.name)+' теперь у тебя!</strong><p>Ванна появится только во время купания.</p>'+button('Выбрать для душа','openBath46('+s.receipt.i+')','main32'));
  if(s.receipt)return pane('<div class="empty32" role="status"><strong>'+esc(s.receipt.name)+' теперь у тебя!</strong><p>'+(s.room?'Открой свои вещи, чтобы изменить комнату.':'Примерь обновку на драконе.')+'</p></div>'+button(s.room?'К своим вещам':'В примерочную','tab32(false)','main32')+button('Продолжить покупки','group32(shelf32.group)'));
- const available=catalog32(s.room).filter(row=>row.owned!==s.shop);
+ const available=catalog32(s.room).filter(row=>row.owned!==s.shop&&(s.shop||row.k!=='bath'));
  if(!available.length){
   const title=s.shop?'Всё уже у тебя!':s.room?'В комнате пока пусто':'Пока нет нарядов';
   const help=s.shop?'Здесь появятся новые вещи.':s.room?'Выбери мебель в магазине. Купленные вещи появятся здесь.':'В магазине есть бесплатные вещи. Забери первую и надень её здесь.';
@@ -203,6 +208,10 @@ content11=function(){
   info=x.on?(s.room?'Уже в комнате':'Сейчас на драконе'):(s.room?'В твоей коллекции':'В твоём гардеробе');
   action=button(label,"use32('"+x.key+"')",'main32');
   if(!s.room&&available.some(r=>r.on&&r.k!=='skin'))action+=button('Снять всё','clearLook30()','reset32');
+ }
+ if(x.k==='bath'){
+  info=blocked32(x)||'Только для душа. Место в комнате не занимает.';
+  action+=button('Вернуться в душ','openBath46()')
  }
  return pane(selector+item+'<div class="status32" role="status">'+info+'</div>'+action)
 };
