@@ -1,10 +1,10 @@
 /* Each foreground uses the same sprite as its base. The seam follows the quilt. */
-[data-bed="0"]{--art29:url(assets/beds/0.webp);--seam:58%;--seat:.145}
-[data-bed="1"]{--art29:url(assets/beds/1.webp);--seam:51%;--seat:.18}
-[data-bed="2"]{--art29:url(assets/beds/2.webp);--seam:52%;--seat:.18}
-[data-bed="3"]{--art29:url(assets/beds/3.webp);--seam:71%;--seat:.09}
-[data-bed="4"]{--art29:url(assets/beds/4.webp);--seam:53%;--seat:.18}
-[data-bed="5"]{--art29:url(assets/beds/5.webp);--seam:45%;--seat:.21}
+[data-bed="0"]{--art29:url(assets/beds/0.webp);--seam:58%;--seat:.202}
+[data-bed="1"]{--art29:url(assets/beds/1.webp);--seam:51%;--seat:.232}
+[data-bed="2"]{--art29:url(assets/beds/2.webp);--seam:52%;--seat:.232}
+[data-bed="3"]{--art29:url(assets/beds/3.webp);--seam:71%;--seat:.135}
+[data-bed="4"]{--art29:url(assets/beds/4.webp);--seam:53%;--seat:.232}
+[data-bed="5"]{--art29:url(assets/beds/5.webp);--seam:45%;--seat:.256}
 #view .space9[data-bed] :is(.bed9,.quilt9){
  background:var(--art29) center/contain no-repeat;aspect-ratio:2;height:auto;
  border:0;border-radius:0;padding:0;box-shadow:none;color:transparent;font-size:0;
@@ -21,14 +21,22 @@
 #view .space9[data-bed]:not(.night9) .tree9{width:min(var(--zone)*.175,21cqh);bottom:26%;left:0}
 #view .space9[data-bed].night9{--bed:min(var(--zone)*.93,86cqh)}
 #view .space9[data-bed].night9 .model8{
- bottom:calc(13% + var(--bed)*(var(--seat) - .025));width:calc(var(--bed)*.54);
- left:calc(var(--zone)*.5 - var(--bed)*.27);transform:none;clip-path:inset(-50% -50% 12%)
+ bottom:calc(13% + var(--bed)*var(--seat));width:calc(var(--bed)*.73);
+ left:calc(var(--zone)*.5 - var(--bed)*.37);height:auto;aspect-ratio:auto;
+ transform:none;translate:none;clip-path:none;animation:none;
+ filter:brightness(.93) drop-shadow(0 3px 2px #1a112b88)
 }
+#view .night9 .model8 .sleep34{
+ display:block;width:100%;height:auto;position:static;transform-origin:50% 100%
+}
+@media (prefers-reduced-motion:no-preference){
+ #view .night9 .sleep34{animation:rest34 4.8s ease-in-out infinite}
+}
+@keyframes rest34{50%{transform:scaleY(1.018)}}
 #view .space9[data-bed].night9 .bed9{filter:brightness(.86) drop-shadow(-2px 6px 4px #180e2688)}
 #view .space9[data-bed].night9 .quilt9{clip-path:ellipse(40% 50% at 50% calc(var(--seam) + 50%));filter:brightness(.86)}
 #view .space9[data-bed].night9 .zzz9{left:calc(var(--zone)*.19);top:auto;bottom:calc(13% + var(--bed)*.53)}
 #view .fitting21 .bedPreview29{position:absolute;top:10px;right:10px;z-index:10;margin:0;padding:8px 12px;width:auto;min-height:44px;font-size:14px;color:#ffe9bb;background:#321f34eb;border:1px solid #e6ba77;border-radius:22px}
-#view .space9[data-bed].night9 .model8>svg{transform:rotate(-46deg);transform-origin:center 75%}
 @container (min-aspect-ratio: 1/1){
  #view .space9[data-bed].night9 .picture9{visibility:hidden}
 }

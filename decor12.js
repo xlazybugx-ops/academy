@@ -172,7 +172,6 @@ dragon8=function(type,wear=true,preview={}){
  if(s!=null)html+=scarf12(type,s,uid+'-scarf');
  if(h!=null)html+=headwear17(type,'hat',h,uid+'-crown');
  else if(horn!=null)html+=headwear17(type,'horn',horn,uid+'-horn');
- if(p.sleep&&wear&&room62==='home'&&focus11==='home')html+='<g data-layer="sleep-mask">'+mask9(type)+'</g>';
  return html+'</svg>'
 };
 dress8=function(k,i){

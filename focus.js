@@ -90,8 +90,9 @@ function category11(k){kind11=k;open11('closet')}
 function carePage11(){
  const m=room9(),alive=age63()&&db.pet6.type!=null;
  if(!alive)return card11('Помоги дракону вылупиться','Выполни первое дело. Потом его можно будет кормить и укладывать спать.','За бытовое дело +1 монета',"open11('morning')",'К первому делу');
- return card11('Позаботься о драконе',m.sleep?'Питомец спит. Разбуди его, когда захочешь продолжить.':'Кормить можно один раз в день. Сон доступен после покупки кроватки.','Квесты за заботу приносят кристаллы.','', '',
- action11(m.sleep?'Разбудить':db.pet6.meal8===today?'Уже сыт':'Покормить',m.sleep?'sleep9()':'feed11()',true)+action11(m.placed.bed?'Уложить спать':'Выбрать кроватку',m.placed.bed?'sleep9()':"open11('furniture',1)"))
+ if(m.sleep)return card11('Дракончик спит','Он укрылся одеялом. После сна вернутся все украшения.','','sleep9()','Разбудить');
+ return card11('Позаботься о драконе',m.placed.bed?'Можно покормить дракончика или уложить его спать.':'Чтобы уложить дракончика спать, поставь кроватку в комнате.','Квесты за заботу приносят кристаллы.','', '',
+ action11(db.pet6.meal8===today?'Уже сыт':'Покормить','feed11()',true)+action11(m.placed.bed?'Уложить спать':'Выбрать кроватку',m.placed.bed?'sleep9()':"open11('furniture',1)"))
 }
 function feed11(){if(db.pet6.meal8===today)return;care8();win11('Спасибо за угощение!','Дракон сыт. Проверь награду в квестах.','quests')}
 function pickPage11(){const t=cursor11%types6.length;return card11('Выбери своего дракона',typeNames6[t]+'. Сначала появится яйцо. Первое выполненное дело поможет ему вылупиться.','Первое бытовое дело принесёт 1 монету','pick11('+t+')','Выбрать этого дракона',preview11('<img src="assets/sprites/'+types6[t]+'.webp" alt="'+typeNames6[t]+' дракон">'))+pager11(t,types6.length,"open11('home',")}

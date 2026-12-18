@@ -47,6 +47,10 @@ function market9(){
  return '<h2>Моя комната</h2>'+btn8('Мини-игры · +5 кристаллов',"go62('games')",'row8 on8')+
  Object.entries(furniture9).map(([id,[label,cost]])=>btn8('<img alt="" src="'+(id==='picture'?'assets/rooms/world7-main.webp':'assets/sprites/'+({lamp:'lantern',plant:'tree'}[id]||id)+'.webp')+'"><span>'+label+'</span><strong>'+(m.placed[id]?'Убрать':m.bought[id]?'Поставить':'Купить · '+cost+' ♦')+'</strong>',"furnish9('"+id+"')",'row8 buy9')).join('')
 }
+// Render the night pose independently of the wardrobe and its preview.
+function sleeping34(type){
+ return `<img class="sleep34" src="assets/sleep/${type}.webp" alt="${typeNames6[type]} дракон спит под одеялом">`
+}
 function scene9(alive){
  const m=room9(),p=m.placed,asleep=alive&&m.sleep;
  return `<div class="space9 ${asleep?'night9':''}">
@@ -57,7 +61,7 @@ function scene9(alive){
  ${p.rug?'<div class="rug9"><i>✦　✧　✦</i></div>':''}
  ${p.bed?`<div class="bed9"><div></div><i></i></div>`:''}
  ${['shelf','crystals','fountain','ball'].map(id=>db.pet6.equipped[id]?'<img class="extra10 '+id+'10" src="assets/sprites/'+id+'.webp" alt="">':'').join('')}
- <div class="model8">${dragon8(alive?db.pet6.type:null)}</div>
+ <div class="model8">${asleep?sleeping34(db.pet6.type):dragon8(alive?db.pet6.type:null)}</div>
  ${asleep?'<div class="quilt9">✦　☾　✦</div><b class="zzz9">z Z</b>':''}</div>
  <div class="actions9">${alive&&!asleep?btn8(db.pet6.meal8===today?'Сыт ✓':'Покормить','care8()','meal8'):''}
  ${alive&&p.bed?btn8(asleep?'Разбудить':'Спать','sleep9()','meal8'):''}</div>`

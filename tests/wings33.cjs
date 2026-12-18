@@ -54,7 +54,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8893']
  await tap('В примерочную');assert.equal(await wing(),0);await tap('Надеть');await p.reload();
  assert.equal(await p.evaluate(()=>balance()),coins-15);
  assert.equal(await p.locator('.model8 [data-layer=wing]').getAttribute('data-wing'),'1');
- await p.evaluate(()=>{room9().placed={[beds29[0]]:true};room9().sleep=true;open11("home")});assert.equal(await wing(),1);assert.equal(await p.locator(".quilt9").count(),1);
+ await p.evaluate(()=>{room9().placed={[beds29[0]]:true};room9().sleep=true;open11("home")});assert.equal(await wing(),0);assert.equal(await p.locator(".sleep34").count(),1);assert.equal(await p.locator(".quilt9").count(),1);
  await p.evaluate(()=>{room9().sleep=false;home64()});await tap('Одежда');await choose('wing');await tap('Снять');await p.reload();
  assert.equal(await wing(),0);assert.deepEqual(errors,[]);console.log('PASS wings');
  }finally{await b.close()}
