@@ -15,6 +15,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8839']
  await p.evaluate(()=>{db.weeks['2026-12-07']={extra:[],spent:0,approved:true,grades:[5,4]};db.weeks['2026-12-14']={extra:[],spent:0,approved:true,grades:[5]};
  for(let n=0;n<42;n++)day(shift('2026-09-01',n)).routines8=[[1,1,1],[1,1,1]];
  go62('parents');parent=true;render()});
+ await p.getByRole('button',{name:'Кубки за четверть',exact:true}).click();
  assert.deepEqual(await counts(),[6,5,0,0,0,0]);
  for(const [text,book,crown] of [['5 5 3',0,0],['4 5',1,0],['5 5',1,1]]){
   await p.fill('#marks39-0',text);await p.evaluate(()=>marks39(0));

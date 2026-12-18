@@ -18,18 +18,18 @@ const familyCatalog22=[
 function family22(){const f=db.family22??={config:{},requests:[],skills:{},goal:null};for(const [id,,,cost] of familyCatalog22)f.config[id]??={cost,enabled:true};return f}
 function requestFamily22(id){
  const f=family22(),item=familyCatalog22.find(x=>x[0]===id),cfg=f.config[id],m=room9();
- if(!item||!cfg?.enabled||!Number.isInteger(cfg.cost)||cfg.cost<1||m.gems<cfg.cost||f.requests.some(r=>r.id===id&&['pending','approved'].includes(r.status)))return;
- m.gems-=cfg.cost;f.requests.push({id,title:item[1],cost:cfg.cost,status:'pending',created:new Date().toISOString()});save();open11('family-history');
+ if(!item||!cfg?.enabled||!Number.isInteger(cfg.cost)||cfg.cost<1||(!admin62&&m.gems<cfg.cost)||f.requests.some(r=>r.id===id&&['pending','approved'].includes(r.status)))return;
+ if(!admin62)m.gems-=cfg.cost;f.requests.push({id,title:item[1],cost:cfg.cost,status:'pending',created:new Date().toISOString()});save();open11('family-history');
 }
 function goalFamily22(id){if(!familyCatalog22.some(x=>x[0]===id))return;family22().goal=id;save();render()}
 function resolveFamily22(i,status){
  if(!parent||!Number.isInteger(i))return;const r=family22().requests[i];if(!r)return;
  if(r.status==='pending'&&['approved','cancelled'].includes(status)){
   if(status==='approved'&&gameMinutes25(r.id)>0){const k=document.getElementById('family-date-'+i)?.value;if(!k||k<today||!isWeekend25(k)||allowed(k)+gameMinutes25(r.id)>consoleCap25(k))return alert('Выберите день с доступным временем для бонуса в пределах общего лимита выходного');playDay(k).extra+=gameMinutes25(r.id);r.date=k}
-  if(status==='cancelled')room9().gems+=r.cost;r.status=status;
+  if(!admin62&&status==='cancelled')room9().gems+=r.cost;r.status=status;
  }else if(r.status==='approved'&&['done','cancelled'].includes(status)){
   if(status==='cancelled'&&gameMinutes25(r.id)>0&&r.date){const old=playDay(r.date).extra;playDay(r.date).extra=Math.max(0,old-gameMinutes25(r.id));if(playDay(r.date).used>allowed(r.date)){playDay(r.date).extra=old;return alert('Часть времени уже использована. Отметьте бонус полученным')}}
-  if(status==='cancelled')room9().gems+=r.cost;r.status=status;
+  if(!admin62&&status==='cancelled')room9().gems+=r.cost;r.status=status;
  }else return;
  r.updated=new Date().toISOString();save();render();
 }
@@ -48,7 +48,7 @@ content11=function(){
   const items=familyCatalog22.filter(([id])=>f.config[id]?.enabled);
   if(!items.length)return card11('Семейные бонусы','Родители пока не выбрали доступные бонусы. Договоритесь вместе.','','','');
   const i=cursor11%items.length,[id,title,how]=items[i],cost=f.config[id].cost,gems=room9().gems,waiting=f.requests.some(r=>r.id===id&&['pending','approved'].includes(r.status));
-  return card11(title,how+' После запроса договоритесь с родителем о дне и времени.',`${gems} / ${cost} кристаллов · ${gems>=cost?'хватает!':'осталось '+(cost-gems)}`,waiting?"open11('family-history')":gems>=cost?`requestFamily22('${id}')`:"open11('tasks')",waiting?'Посмотреть мой запрос':gems>=cost?'Обменять кристаллы':'К полезным делам')+pager11(i,items.length,"open11('family',")+action11(f.goal===id?'Это моя цель':'Копить на этот бонус',`goalFamily22('${id}')`)+action11('Мои семейные бонусы',"open11('family-history')")+'<p class="how11">За завершённое задание дня +2 кристалла один раз. За квест +5. За мини-игру +5. Кристаллы общие с декором — выбирай, на что копить.</p>';
+  return card11(title,how+' После запроса договоритесь с родителем о дне и времени.',admin62?'Тест · без списания':`${gems} / ${cost} кристаллов · ${gems>=cost?'хватает!':'осталось '+(cost-gems)}`,waiting?"open11('family-history')":admin62||gems>=cost?`requestFamily22('${id}')`:"open11('tasks')",waiting?'Посмотреть мой запрос':admin62||gems>=cost?(admin62?'Проверить обмен':'Обменять кристаллы'):'К полезным делам')+pager11(i,items.length,"open11('family',")+action11(f.goal===id?'Это моя цель':'Копить на этот бонус',`goalFamily22('${id}')`)+action11('Мои семейные бонусы',"open11('family-history')")+'<p class="how11">За завершённое задание дня +2 кристалла один раз. За квест +5. За мини-игру +5. Кристаллы общие с декором — выбирай, на что копить.</p>';
  }
  if(focus11==='family-history')return card11('Мои семейные бонусы','Запрос резервирует кристаллы. Родитель подтвердит договорённость; при отмене они вернутся.','','','',f.requests.length?f.requests.map(r=>'<section><b>'+esc(r.title)+'</b><p>'+esc(familyStatus22[r.status])+' · '+r.cost+' крист.'+(r.date?' · '+esc(r.date):'')+'</p></section>').join(''):'<p>Пока нет запросов.</p>')+action11('Выбрать бонус',"open11('family')");
  let html=contentBefore22();

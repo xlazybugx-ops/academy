@@ -92,7 +92,7 @@ function daily8(){
 const renderOld8=render;
 render=function(){
  const v=document.getElementById('view');
- let daily=!admin62&&(room62==='home'||room62==='wardrobe');
+ let daily=(room62==='home'||room62==='wardrobe');
  document.body.classList.toggle('simple8',daily);
  if(daily){if(room62==='wardrobe')page8='wear';daily8();dressPage10(v);return}
  v.classList.remove('daily8');renderOld8();dressPage10(v);

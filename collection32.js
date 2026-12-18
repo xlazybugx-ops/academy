@@ -76,7 +76,7 @@ function turn32(step){
 }
 function credit32(x){return x.k==='skin'&&colorCredit15()}
 function blocked32(x){
- if(!x.price||credit32(x))return '';
+ if(admin62||!x.price||credit32(x))return '';
  if(purchases26()>=2)return 'Уже две покупки за неделю. Новые — с понедельника.';
  const gems=x.currency==='gem',missing=x.price-(gems?room9().gems:balance());
  return missing>0?'Не хватает '+missing+(gems?' ♦':' мон.'):''
@@ -85,18 +85,24 @@ function buy32(key){
  if(!active32()||!shelf32.shop||(!shelf32.room&&!age63()))return;
  const x=current32();if(!x||x.key!==key||blocked32(x))return;
  const {k,i,price}=x,m=room9(),p=db.pet6,credit=credit32(x);
+ if(!admin62){
  if(credit)credit.skinRedeemed15=i;
  else if(x.currency==='gem'){
   m.gems-=price;economy26().purchases.push({id:k==='chain'?'necklace':i,date:today})
  }else if(price&&!spend6(k==='extra'?i:k+'-'+i,price))return;
+ }
+ own41(x);
+ shelf32.receipt=x;save();render()
+}
+function own41({k,i},room=shelf32.room){
+ const m=room9(),p=db.pet6;
  if(k==='finish')roomDesign24().owned[i]=true;
  else if(k==='extra')p.owned[i]=true;
- else if(shelf32.room)m.bought[i]=true;
+ else if(room)m.bought[i]=true;
  else if(k==='premium')premium23().owned[i]=true;
  else if(k==='skin')(m.skins12??={})[i]=true;
  else if(k==='chain')m.jewel=true;
  else (p.owned63??={})[k+i]=true;
- shelf32.receipt=x;save();render()
 }
 // Apply a selection only to the supplied appearance. Store previews use a copy.
 function place32(x,p,d,pr,remove){
@@ -189,7 +195,7 @@ content11=function(){
  if(s.shop){
   const block=blocked32(x),price=x.price+(x.currency==='gem'?' ♦':' мон.');
   info=block||(x.k==='showcase'?'Вместо растения или полки. Отделка под цвет комнаты.':s.room?'Покупка попадёт в «Мою комнату».':'Покупка попадёт в примерочную.');
-  const label=credit32(x)?'Забрать оплаченный цвет':!x.price?'Забрать бесплатно':'Купить за '+price;
+  const label=admin62?'Взять бесплатно':credit32(x)?'Забрать оплаченный цвет':!x.price?'Забрать бесплатно':'Купить за '+price;
   action=block?'<button disabled>'+label+'</button>':button(label,"buy32('"+x.key+"')",'main32');
  }else{
   const fixed=['finish','skin'].includes(x.k);
