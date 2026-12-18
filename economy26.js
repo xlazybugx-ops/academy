@@ -9,10 +9,10 @@ function used26(asset,dayOnly=false){return Object.values(economy26().receipts).
 function limit26(asset,dayOnly=false){return asset==='gems'?(dayOnly?20:gemCap26()):asset==='coins'?(dayOnly?5:25):(dayOnly?10:50)}
 function remaining26(asset){return Math.max(0,Math.min(limit26(asset,true)-used26(asset,true),limit26(asset)-used26(asset)))}
 function record26(source,asset,amount){if(!currentDay26())return null;const e=economy26(),key=today+':'+asset+':'+source;if(e.receipts[key])return null;const actual=Math.max(0,Math.min(amount,remaining26(asset)));e.receipts[key]={source,asset,amount:actual,date:today};return actual}
-function grant26(source,amount){if(date!==today)return 0;const actual=record26(source,'gems',amount);if(actual==null)return 0;room9().gems+=actual;return actual}
+function grant26(source,amount){if(date!==today)return 0;const actual=record26(source,'gems',amount);if(actual==null)return 0;room9().gems+=actual;collect37("gem",actual);return actual}
 const awardBefore26=award62;
 award62=function(id,x,c,t=0){const stamped=id.match(/\d{4}-\d{2}-\d{2}/)?.[0];if(stamped&&stamped!==today)return false;if(journal62().entries[id])return false;
- const coins=record26(id,'coins',Math.max(0,c))??0,xp=record26(id,'xp',Math.max(0,x))??0;return awardBefore26(id,xp,coins,t)};
+ const coins=record26(id,'coins',Math.max(0,c))??0,xp=record26(id,'xp',Math.max(0,x))??0;const ok=awardBefore26(id,xp,coins,t);if(ok)collect37("coin",coins);return ok};
 function usefulToday26(){const d=db.days[today];return !!(d?.checks?.some(Boolean)||d?.routines8?.some(a=>a.some(Boolean)))}
 awardTrial7=function(){const m=room9();m.won++;if(!usefulToday26()||date!==today){save();return 'Тренировка завершена. Кристаллы доступны после полезного дела сегодня.'}const n=grant26('game',5);save();return n?'+'+n+' кристаллов!':'Тренировка завершена. Награда за игру уже получена или достигнут лимит.'};
 questDone11=function(i){const before=room9().gems;prize9(i);const n=room9().gems-before;if(n>0)win11('Квест выполнен!','+'+n+' кристаллов','quests')};

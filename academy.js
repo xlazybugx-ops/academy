@@ -15,7 +15,7 @@ function icon10(k){
  return '<svg aria-hidden="true" class="mark10 '+k+'10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+emblems10[k]+'"/></svg>'
 }
 function money10(){
- return '<span class="wallet10"><span aria-label="Монеты">'+icon10('coin')+balance()+'</span><span aria-label="Кристаллы">'+icon10('gem')+room9().gems+'</span></span>'
+ return '<span class="wallet10"><span aria-label="Монеты">'+'<img class="mark10 coin10" width="18" height="18" alt="" src="coin37.svg">'+balance()+'</span><span aria-label="Кристаллы">'+'<img class="mark10 gem10" width="18" height="18" alt="" src="gem37.svg">'+room9().gems+'</span></span>'
 }
 function dressPage10(v){
  const hud=v.querySelector('.hud7');
