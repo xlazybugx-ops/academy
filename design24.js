@@ -3,8 +3,8 @@ const variantNames24={bed:['Лодочка с подушкой','Кровать 
 function slot24(id){return id.split('24_')[0]}
 for(const [kind,names] of Object.entries(variantNames24))names.forEach((name,i)=>furniture9[kind+'24_'+i]=[name,kind==='bed'?20:10]);
 function roomDesign24(){return db.roomDesign24??={theme:-1,owned:{}}}
-function chooseRoom24(i){if(!Number.isInteger(i)||i< -1||i>3)return;const m=roomDesign24();if(i>=0&&!m.owned[i]){if(!spend6('room24-'+i,50))return;m.owned[i]=true}m.theme=i;save();render()}
-const roomNames24=['Лесная мастерская','Полярный зал','Звёздная обсерватория','Солнечная мансарда'];
+function chooseRoom24(i){if(!Number.isInteger(i)||i< -1||i>=roomNames24.length)return;const m=roomDesign24();if(i>=0&&!m.owned[i]){if(!spend6('room24-'+i,50))return;m.owned[i]=true}m.theme=i;save();render()}
+const roomNames24=['Лесная мастерская','Полярный зал','Звёздная обсерватория','Солнечная мансарда','Лунная крепость','Эльфийская роща','Медная башня','Ледяной дворец','Атлас созвездий'];
 // One item per physical zone. Inventory stays intact when an item is replaced.
 const zones24={rug:'floor',bed:'large',lamp:'light',plant:'left',picture:'wall',shelf:'left',fountain:'large',ball:'accent',crystals:'accent'};
 function layout24(placed,equipped){
@@ -87,7 +87,7 @@ dragon8=function(type,wear=true,preview={}){let html=dragonBefore24(type,wear,pr
  ][n];return html.replace('</svg>',`<defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs><g data-design24="wing" class="detailGlow24" clip-path="url(#${id})" stroke="${color}" fill="none" stroke-width=".8">${art}</g></svg>`)};
 const contentBefore24=content11;
 content11=function(){
- if(focus11==='room24'){const i=cursor11-1,m=roomDesign24(),owned=i<0||m.owned[i];return card11(i<0?'Родная мансарда':roomNames24[i],'Меняются отделка стен и пола. Окно, форма комнаты и места предметов сохраняются.',owned?'Отделка доступна':'50 монет',!owned&&balance()<50?"open11('tasks')":`chooseRoom24(${i})`,!owned&&balance()<50?'К полезным делам':m.theme===i?'Выбрано':owned?'Применить':'Купить и применить')+pager11(cursor11,5,"open11('room24',")+action11('Мебель',"open11('furniture')")}
+ if(focus11==='room24'){const i=cursor11-1,m=roomDesign24(),owned=i<0||m.owned[i];return card11(i<0?'Родная мансарда':roomNames24[i],'Меняются отделка стен и пола. Окно, форма комнаты и места предметов сохраняются.',owned?'Отделка доступна':'50 монет',!owned&&balance()<50?"open11('tasks')":`chooseRoom24(${i})`,!owned&&balance()<50?'К полезным делам':m.theme===i?'Выбрано':owned?'Применить':'Купить и применить')+pager11(cursor11,roomNames24.length+1,"open11('room24',")+action11('Мебель',"open11('furniture')")}
  let html=contentBefore24();
  if(focus11==='closet'){const first={cape:10,vest:8,mantle:8,hat:7,horn:7,wing:7}[kind11],n=cursor11-first,names={cape:['Шарф с застёжкой','Двойной шейный платок','Шарф с листовидными концами'],vest:['Жилет путешественника с карманами','Стёганый жилет','Жилет с накладным воротником'],mantle:['Походный плащ','Плащ с фестонами','Звёздная мантия'],hat:['Корона с лепестками','Башенная корона','Корона с кристальным гребнем'],horn:['Руническая гравировка','Ледяные насечки','Звёздная инкрустация'],wing:['Листовые прожилки','Мозаичные перепонки','Крылья созвездий']};if(n>=0&&n<3)html=html.replace(/(<h1>).*?(<\/h1>)/,'$1'+names[kind11][n]+'$2')}
  return html;
