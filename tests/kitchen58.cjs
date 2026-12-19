@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const server=require('child_process').spawn('python',['-m','http.server','8858'],{stdio:'ignore'});
 (async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROME||'/tmp/chromium',args:['--no-sandbox']});
+ const b=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--no-sandbox']});
  try{
  const p=await b.newPage({hasTouch:true,reducedMotion:"no-preference",viewport:{width:390,height:844}}),errors=[];
  p.setDefaultTimeout(3000);
@@ -27,7 +27,12 @@ const server=require('child_process').spawn('python',['-m','http.server','8858']
  const r=await p.locator('.bowl58').boundingBox();
  const touch=(type,t)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:r.x+r.width*(.5+.25*Math.cos(t)),y:r.y+r.height*(.4+.2*Math.sin(t)),id:1}]});
  await touch('touchStart',0);
- for(let i=1;i<=86;i++)await touch('touchMove',i*.24);
+ for(let i=1;i<=15;i++)await touch('touchMove',i*.24);
+ const forward=await p.locator('.bowl58').evaluate(e=>parseFloat(e.style.getPropertyValue('--spin')));
+ for(let i=14;i>=0;i--)await touch('touchMove',i*.24);
+ const reverse=await p.locator('.bowl58').evaluate(e=>parseFloat(e.style.getPropertyValue('--spin')));
+ assert(reverse<forward,'spoon must reverse with finger');
+ for(let i=1;i<=86&&await p.locator('.bowl58').count();i++)await touch('touchMove',i*.24);
  await touch('touchEnd',0);
  await p.waitForFunction(()=>{const e=document.querySelector('.timing58 i');return e&&Math.abs(parseFloat(e.style.left)-50)<9});
  await click('.go58');
