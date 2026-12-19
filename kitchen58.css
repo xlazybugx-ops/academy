@@ -123,3 +123,8 @@
 #view .kitchen58 .go58{flex-shrink:0}
 @media(max-width:350px){#view .kitchen58 .top58{gap:4px;padding-right:6px}#view .kitchen58 .top58 button{width:72px}#view .meter58{flex-wrap:wrap}#view .meter58 meter{min-width:55px}}
 @media(prefers-reduced-motion:reduce){#view .kitchen58 *{transition:none!important;animation:none!important}}
+
+/* v60: separate illustrated rooms; retain existing controls and responsive layout. */
+#view .kitchen58{--room60:url(assets/kitchen/kitchen60.png);background-image:linear-gradient(180deg,#30142555,transparent 35%,transparent 67%,#30142577),var(--room60);background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+#view .kitchen58[data-scene=shop]{--room60:url(assets/kitchen/shop60.png)}
+@media(orientation:landscape){#view .kitchen58{background-position:center 35%}}
