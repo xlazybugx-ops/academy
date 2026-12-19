@@ -46,7 +46,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8884']
    const frozen=JSON.stringify(db);
    for(const x of catalog32(room).filter(x=>!x.owned)){
     pickShelf32(x.k,x.key);const {scene}=scene32();
-    if(!scene.includes('space9')||frozen!==JSON.stringify(db))throw Error('preview '+x.key);
+    if(!scene.includes(sports54[x.k]?'preview54':'space9')||frozen!==JSON.stringify(db))throw Error('preview '+x.key);
     tested++
    }
   }

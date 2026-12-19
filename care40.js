@@ -1,3 +1,22 @@
+const sports54={
+ court:[['Солнечный двор',0],['Лунный сад',20],['Ледяной дворец',25]],
+ orb:[['Пламя дракона',0],['Звёздная ночь',10],['Первый снег',15]]
+};
+function selected54(k){
+ const m=room9(),i=m[k+'54'];
+ return sports54[k][i]&&m.sports54?.[k+'-'+i]?i:0
+}
+function shop54(k){
+ open11('furniture');shelf32.shop=true;pickShelf32(k);render()
+}
+function play54(k,i){
+ if(k&&sports54[k]?.[i]&&room9().sports54?.[k+'-'+i]){room9()[k+'54']=i;save()}
+ open11('care');document.querySelector('.play54')?.click()
+}
+function preview54(x){
+ const img=k=>'assets/court/'+k+(x.k===k?x.i:selected54(k))+'.webp';
+ return {scene:'<div class="preview54" style="background-image:url('+img('court')+')"><img alt="" src="assets/court/hoop.webp"><img alt="" src="'+img('orb')+'"></div>'}
+}
 const baths46=[['Дубовая купель',0],['Морская ракушка',10],['Пруд с кувшинками',15],['Ледяной дворец',20],['Драконья корона',25]];
 function tub46(i){
  const img='<img draggable="false" alt="" src="assets/bath/'+i+'.webp">';
@@ -124,7 +143,7 @@ function openBath46(i){
    },full()?'Сыт':'Еда · Покормить');
    button(4,'Душ',bath,'Душ').className='shower46';
    button(6,'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
-   button(7,'Мяч',play,'Мяч');
+   button(7,'Мяч',play,'Мяч').className='play54';
    const active=layout24(room9().placed,pet.equipped),bed=beds29.some(id=>active[id]);
    const sleep=button(8,'Уложить спать',()=>{
     if(bed)return sleep9();
@@ -311,56 +330,100 @@ function openBath46(i){
   function play(){
    stage('play','');
    const arena=document.createElement('div');arena.className='arena46';
-   arena.innerHTML='<div class="hoop46"></div><div class="lane46"></div><button class="shot46" aria-label="Бросить мяч"></button>';
+   arena.innerHTML='<div class="hoop46"></div><div class="lane46"></div><button class="shot46" aria-label="Бросить мяч"></button><div class="rim54"></div><div class="stars54" aria-hidden="true"></div>';
    space.append(arena);
-   const ball=arena.querySelector('button'),lane=arena.querySelector('.lane46');
+   const ball=arena.querySelector('button'),lane=arena.querySelector('.lane46'),stars=arena.querySelector('.stars54');
    const shoot=button(null,'Бросить',throwBall);
-   let pos=-1,dir=1,frame,prev=performance.now(),flight=0,count=0,tries=0,hit=false;
+   let pos=-1,dir=1,frame,prev=performance.now(),flight=0,count=0,tries=0,hit=false,drag=null,streak=0;
    const say=msg=>hint.textContent=msg+' · '+count+'/3';
-   say(reduced?'Стрелками поставь мяч в зелёную зону и брось':'Когда мяч в зелёной зоне, нажми «Бросить»');
+   say(reduced?'Стрелками в зелёную зону, затем «Бросить»':'Отпусти мяч в зелёной зоне или нажми «Бросить».');
    model.setAttribute('aria-label','Дракон болеет за тебя');
+   const target=()=>reduced?0:[.14,.47,-.04][count];
+   const center=()=>50+target()*38;
    function draw(){
-    const x=50+pos*38;
-    ball.style.left=x+'%';lane.classList.toggle('ready46',Math.abs(pos)<=.29);
-    ball.style.top='80%';
+    arena.style.setProperty('--aim',center()+'%');
+    ball.style.left=(50+pos*38)+'%';ball.style.top='80%';
+    ball.style.transform=reduced?'none':'rotate('+(pos*155)+'deg)';
+    lane.classList.toggle('ready46',Math.abs(pos-target())<=.29);
+    stars.textContent='★'.repeat(count)+'☆'.repeat(3-count)
    }
    function throwBall(){
-    if(flight||mode!=='play')return;
-    tries++;flight=performance.now();hit=Math.abs(pos)<=.29;
+    if(flight||mode!=='play'||drag!==null||!panel.hidden)return;
+    tries++;flight=performance.now();hit=Math.abs(pos-target())<=.29;
     shoot.disabled=true;ball.disabled=true;
    }
    ball.onclick=throwBall;
+   function move(e){
+    const r=lane.getBoundingClientRect();
+    pos=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)/.38));draw()
+   }
+   ball.onpointerdown=e=>{
+    if(!e.isPrimary||flight||!panel.hidden)return;
+    drag=e.pointerId;ball.setPointerCapture(drag)
+   };
+   ball.onpointermove=e=>{if(e.pointerId===drag)move(e)};
+   ball.onpointerup=e=>{if(e.pointerId===drag){drag=null;throwBall()}};
+   ball.onlostpointercapture=ball.onpointercancel=()=>{drag=null};
    if(reduced){
     for(const delta of [-1,1])button(null,delta<0?'←':'→',()=>{if(!flight){pos=Math.max(-1,Math.min(1,pos+delta*.25));draw()}},delta<0?'Влево':'Вправо');
     pos=-.75
    }
+   const equipment=button(null,'Выбор',()=>{
+    if(flight)return;
+    panel.hidden=!panel.hidden;
+    equipment.setAttribute('aria-expanded',String(!panel.hidden));
+   },'Площадки и мячи');
+   const panel=document.createElement('div');panel.className='kits54';panel.hidden=true;v.append(panel);
+   function outfit(){
+    space.style.setProperty('--court','url(assets/court/court'+selected54('court')+'.webp)');
+    ball.style.setProperty('--ball','url(assets/court/orb'+selected54('orb')+'.webp)');
+    panel.replaceChildren();
+    for(const [k,items] of Object.entries(sports54)){
+     const row=document.createElement('div');panel.append(row);
+     items.forEach(([name,price],i)=>{
+      const b=document.createElement('button'),owned=!i||room9().sports54?.[k+'-'+i];
+      b.innerHTML='<img alt="" src="assets/court/'+k+i+'.webp">'+name+(owned?'':' · '+price+' мон.');
+      b.setAttribute('aria-pressed',String(selected54(k)===i));
+      b.onclick=()=>{
+       if(!owned){shop54(k);pickShelf32(k,k+'-'+i);render();return}
+       room9()[k+'54']=i;save();outfit()
+      };
+      row.append(b)
+     })
+    }
+    const done=document.createElement('button');done.textContent='Играть';done.onclick=()=>equipment.click();panel.append(done)
+   }
+   outfit();
    function tick(now){
     if(mode!=='play'||!arena.isConnected)return;
     const dt=Math.min(40,now-prev);prev=now;
     if(flight){
-     const t=Math.min(1,(now-flight)/(reduced?150:680));
+     const t=Math.max(0,Math.min(1,(now-flight)/(reduced?150:750)));
      if(!reduced){
-      ball.style.top=(80-57*t-29*Math.sin(Math.PI*t))+'%';
-      const landing=hit?50:50+Math.sign(pos)*Math.max(23,Math.abs(pos)*38);
-      ball.style.left=((50+pos*38)*(1-t)+landing*t)+'%'
+      const landing=hit?center():Math.max(9,Math.min(91,center()+Math.sign(pos-target())*30));
+      ball.style.top=(80-45*t-35*Math.sin(Math.PI*t))+'%';
+      ball.style.left=((50+pos*38)*(1-t)+landing*t)+'%';
+      ball.style.transform='scale('+(1-.38*t)+') rotate('+(pos*155+330*t)+'deg)';
+      ball.style.zIndex=hit&&t>.82?'2':'4';
      }
      if(t>=1){
-      flight=0;ball.disabled=shoot.disabled=false;
+      flight=0;ball.disabled=shoot.disabled=false;ball.style.zIndex='4';
       if(hit){
-       count++;effect(6);
+       count++;streak++;
        if(count===3){state.play=true;save();main(line('win')+' Бросков: '+tries);return}
-       say(line('hit')+' Ещё раз')
-      }else say(line('miss')+' Целься в зелёную зону');
+       if(!reduced)model.querySelector('svg')?.animate([{transform:'translateY(0)'},{transform:'translateY(-11%)'},{transform:'translateY(0)'}],{duration:420});
+       say(streak>1?'Два подряд! Ещё один!':line('hit')+' Ещё раз')
+      }else{streak=0;say(line('miss')+' Целься в зелёную зону')}
       dir=tries%2?-1:1;pos=-dir*(reduced?.75:1);draw()
      }
-    }else if(!reduced&&!document.hidden){
-     pos+=dir*dt/(1250-count*175);
+    }else if(!reduced&&!document.hidden&&!drag&&panel.hidden){
+     pos+=dir*dt/(1450-count*160);
      if(Math.abs(pos)>=1){pos=Math.sign(pos);dir*=-1}
      draw()
     }
     frame=requestAnimationFrame(tick)
    }
-   cleanup=()=>{cancelAnimationFrame(frame);arena.remove()};
+   cleanup=()=>{cancelAnimationFrame(frame);arena.remove();panel.remove();space.style.removeProperty('--court')};
    draw();frame=requestAnimationFrame(tick)
   }
   main()
