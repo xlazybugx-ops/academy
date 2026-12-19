@@ -147,8 +147,7 @@ function openBath46(i){
   home.nextElementSibling.after(home);
   const dressed=model.innerHTML,src=i=>'assets/care/'+i+'.webp';
   const state=pet.care40?.day===today?pet.care40:(pet.care40={day:today,bites:0});
-  const full=()=>pet.meal8===today;
-  const favorite=(Number(today.slice(-2))+pet.type)%3;
+  const kitchen=kitchen58(pet,state),full=kitchen.full;
   const names=['Яблоко','Ягоды','Булочка','Губка','Душ','Полотенце','Ласка','Мяч','Сон'];
   const hint=document.createElement('div');
   hint.className='hint40';hint.role='status';v.append(hint);
@@ -173,7 +172,19 @@ function openBath46(i){
   const space=model.closest('.space9');
   space.replaceChildren(model);space.removeAttribute('data-bed');
   let mode,step,selected,ignoreRelease=false,cleanup=()=>{};
-  dispose=()=>cleanup();
+  // Refresh open meal controls when a meal boundary passes, without resetting a recipe.
+  let lastMeal=kitchen.data.slot;
+  const refreshMeal=()=>{
+   if(!v.contains(model)||document.hidden||!currentDay26())return;
+   kitchen.sync();
+   if(lastMeal===kitchen.data.slot)return;
+   lastMeal=kitchen.data.slot;save();
+   if(mode==='main')main();
+   if(mode==='eat'&&!v.querySelector('.kitchen58'))food()
+  };
+  const mealClock=setInterval(refreshMeal,30000);
+  document.addEventListener('visibilitychange',refreshMeal);
+  dispose=()=>{clearInterval(mealClock);document.removeEventListener('visibilitychange',refreshMeal);cleanup()};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function button(i,label,action,aria=label){
    const b=document.createElement('button');
@@ -200,11 +211,15 @@ function openBath46(i){
    button(0,full()?'Сыт':'Еда',()=>{
     if(!full())return food();
     if(topic!=='full'){lastTarget='';topic='full';}
-    if(!burst('full'))hint.textContent=line('full')
+    if(burst('full'))return;
+    hint.textContent=line('full');
+    const prep=document.createElement('button');prep.className='prep58';prep.textContent='Кухня и лавка';
+    prep.onclick=e=>{e.stopPropagation();food()};hint.append(prep)
    },full()?'Сыт':'Еда · Покормить');
    button(4,'Душ',bath,'Душ').className='shower46';
    button(6,'Ласка',love);
    button(7,'Мяч',play,'Мяч').className='play54';
+   list.querySelector('.careDock49 button').dataset.satiety=kitchen.sync()+'%';
    const active=layout24(room9().placed,pet.equipped),bed=beds29.some(id=>active[id]);
    const sleep=button(8,'Уложить спать',()=>{
     if(bed)return sleep9();
@@ -219,22 +234,19 @@ function openBath46(i){
     if(done){icons[i].classList.add('done49');icons[i].setAttribute('aria-description','Готово')}
    })
   }
-  function effect(i){
+  function effect(i,asset=src(i)){
    const fx=document.createElement('div');fx.className='fx40 item'+i;
-   fx.innerHTML='<img src="'+src(i)+'" alt="">'+Array.from({length:7},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
+   fx.innerHTML='<img src="'+asset+'" alt="">'+Array.from({length:7},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
    model.append(fx);setTimeout(()=>fx.remove(),850);
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     model.animate([{scale:'1'},{scale:i===6?'1.05':'1.04 .94',offset:.45},{scale:'1'}],{duration:380});
   }
   function apply(i){
-   if(mode==='eat'&&!full()&&i<3){
-    state.bites++;effect(i);
-    if(state.bites>=3){
-     pet.meal8=today;pet.fed++;save();
-     main(line('fed'));return
-    }
-    save();hint.textContent=line(i===favorite?'fav':'bite')+' '+state.bites+' из 3 · Выбери ещё';
-   }
+   if(mode!=='eat'||!kitchen.eat(i))return;
+   const reply=line(kitchen.liked(i)?'fav':full()?'fed':'bite');
+   if(full())main(reply+' Следующий раз '+kitchen.next()+'.');
+   else food(reply);
+   effect(0,kitchen.src(i))
   }
   // Stroke time belongs to this visit. Only the daily completion flag is saved.
   const phrases55=[
@@ -340,19 +352,23 @@ function openBath46(i){
   model.onpointerup=model.onpointercancel=model.onlostpointercapture=e=>{
    if(stroke?.id===e.pointerId)stroke=null
   };
-  function tool(i){
+  function tool(i,rack){
    let dragged=false;
-   const b=button(i,names[i],event=>{
+   const b=document.createElement('button');
+   b.setAttribute('aria-description','Сытость +'+kitchen.value(i)+'%, в запасе '+kitchen.data.stock[i]);
+   b.innerHTML=kitchen.image(i)+(kitchen.liked(i)?'<i aria-hidden="true">♥</i>':'')+'<span>'+kitchen.names[i]+'</span><small aria-hidden="true">+'+kitchen.value(i)+'% · ×'+kitchen.data.stock[i]+'</small>';
+   rack.append(b);
+   b.onclick=event=>{
     if(dragged&&event.detail)return;
     topic='';delete hint.dataset.topic;selected=i;
     list.querySelectorAll('button').forEach(x=>x.classList.toggle('chosen40',x===b));
-    hint.textContent=names[i]+' · Теперь коснись дракончика';
-    model.setAttribute('aria-label','Применить · '+names[i])
-   });
+    hint.textContent=kitchen.names[i]+' · Теперь коснись дракончика';
+    model.setAttribute('aria-label','Угостить · '+kitchen.names[i])
+   };
    b.onpointerdown=e=>{
     if(!e.isPrimary)return;dragged=false;
     b.setPointerCapture(e.pointerId);
-    const ghost=new Image();ghost.src=src(i);ghost.className='ghost40';
+    const ghost=new Image();ghost.src=kitchen.src(i);ghost.className='ghost40';
     b.onpointermove=a=>{
      if(!ghost.isConnected&&Math.hypot(a.clientX-e.clientX,a.clientY-e.clientY)<8)return;
      v.append(ghost);ghost.style.left=a.clientX+'px';ghost.style.top=a.clientY+'px'
@@ -368,9 +384,29 @@ function openBath46(i){
     }
    }
   }
-  function food(){
-   stage('eat','Перетащи еду ко мне или нажми на неё · '+state.bites+' из 3');
-   [0,1,2].forEach(tool)
+  function food(message){
+   const k=kitchen;
+   stage('eat',message||(full()?'Я сыт! Можно приготовить на потом.':'Люблю '+['яблоки','ягоды','хлопья','молоко','мёд','тыкву'][k.fav]+'! Перетащи еду ко мне.'));
+   cleanup=k.clear;
+   list.className='list8 pantry58';
+   const back=list.querySelector('button');
+   const rack=document.createElement('div');rack.className='rack58';
+   list.insertAdjacentHTML('afterbegin',k.meter());
+   list.insertBefore(rack,back);
+   const stock=[6,7,8,9,10,11,0,1,12,3,4,5,2].filter(i=>k.data.stock[i]);
+   let page=0;
+   function show(){
+    rack.replaceChildren();
+    for(const i of stock.slice(page,page+3))tool(i,rack);
+    if(stock.length>3){
+     const more=document.createElement('button');more.textContent='›';more.setAttribute('aria-label','Ещё еда');
+     more.onclick=()=>{page=page+3>=stock.length?0:page+3;selected=null;model.setAttribute('aria-label','Выбери еду');hint.textContent='Выбери угощение и перетащи ко мне.';show()};rack.append(more)
+    }
+   }
+   if(!full())show();else rack.remove();
+   model.setAttribute('aria-label',full()?'Дракон сыт':'Выбери еду');
+   button(null,'Кухня',()=>k.cook(v,()=>food(),i=>{food();apply(i)}));
+   button(null,'Лавка',()=>k.shop(v,()=>food()))
   }
   function bath(){
    stage('bath','');
@@ -563,7 +599,7 @@ function openBath46(i){
       flight=0;ball.disabled=shoot.disabled=false;ball.style.zIndex='4';
       if(hit){
        count++;streak++;
-       if(count===3){state.play=true;save();main(line('win')+' Бросков: '+tries);return}
+       if(count===3){state.play=true;kitchen.sync();save();main(line('win')+' Бросков: '+tries);return}
        if(!reduced)model.querySelector('svg')?.animate([{transform:'translateY(0)'},{transform:'translateY(-11%)'},{transform:'translateY(0)'}],{duration:420});
        say(streak>1?'Два подряд! Ещё один!':line('hit')+' Ещё раз')
       }else{streak=0;say(line('miss')+' Целься в зелёную зону')}
