@@ -92,3 +92,13 @@
 #view .mixing58 img:not(:first-child){left:calc(38% + 15% * cos(var(--spin,0rad)));top:calc(24% + 9% * sin(var(--spin,0rad)))}
 #view .mixing58 img:nth-child(4){left:calc(38% - 15% * cos(var(--spin,0rad)));top:calc(24% - 9% * sin(var(--spin,0rad)))}
 #view .kitchen58 .needs58 button{display:grid!important;grid-template-columns:1fr;justify-items:center;gap:3px}
+
+/* Wooden stirring spoon, anchored at bowl center; direction follows signed spin. */
+#view .mixing58 i{transform:rotate(var(--spin,0rad));transform-origin:50% 50%;pointer-events:none}
+#view .mixing58 i:after{top:50%;left:50%;width:9%;height:90%;border:1px solid #6e4028;border-radius:45% 45% 35% 35%;background:linear-gradient(90deg,#9b6036,#e8ba79 45%,#ad7443);transform:translate(-50%,-92%) rotate(25deg);transform-origin:50% 92%;box-shadow:1px 2px 3px #44291870}
+#view .mixing58 i:before{content:'';position:absolute;left:46%;top:-31%;width:17%;height:29%;border-radius:50%;background:radial-gradient(ellipse at 42% 35%,#eac58b,#9b6036);border:1px solid #6e4028;transform:rotate(25deg)}
+@media(orientation:landscape) and (max-height:540px){
+ #view .kitchen58:has(.bowl58) .needs58{grid-area:3/2/4/3;align-self:center}
+ #view .kitchen58:has(.bowl58) progress{grid-area:4/2/5/3;align-self:center}
+ #view .kitchen58:has(.bowl58) .bowl58{align-self:center;max-height:55dvh}
+}
