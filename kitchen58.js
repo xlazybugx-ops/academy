@@ -70,23 +70,23 @@ function kitchen58(pet,state){
   function mix(){
    screen(v,'Кухня',book,'<p role="status">1 / 3 · Добавь продукты в миску</p><div class="needs58">'+pair.map(i=>'<button aria-label="'+names[i]+'">'+image(i)+names[i]+'</button>').join('')+'</div><button class="bowl58" aria-label="Размешать"><img draggable="false" alt="" src="assets/kitchen/bowl.webp"><i></i></button><progress max="1" value="0" aria-label="Замешивание"></progress>');
    const bowl=root.querySelector('.bowl58'),status=root.querySelector('p'),bar=root.querySelector('progress');
-   let added=0,last=null,turn=0;
+   let added=0,last=null,turn=0,rotation=0;
    for(const btn of root.querySelectorAll('.needs58 button'))btn.onclick=()=>{
     btn.disabled=true;added++;bowl.append(btn.querySelector('img'));
     if(added===2){status.textContent='2 / 3 · Помешай по кругу три раза';bowl.classList.add('mixing58');bowl.focus({preventScroll:true})}
    };
    function stir(angle){
     if(added!==2)return;
-    turn+=angle;bar.value=turn/(6*Math.PI);
-    bowl.style.setProperty('--spin',turn+'rad');
-    if(bar.value===1){added=3;finish()}
+    turn+=Math.abs(angle);rotation+=angle;bar.value=Math.min(1,turn/(6*Math.PI));
+    bowl.style.setProperty('--spin',rotation+'rad');
+    if(turn>=6*Math.PI){added=3;finish()}
    }
    const angle=e=>{const r=bowl.getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height*.4,e.clientX-r.x-r.width/2)};
    bowl.onpointerdown=e=>{if(added===2&&e.isPrimary){bowl.setPointerCapture(e.pointerId);last=angle(e)}};
    bowl.onpointermove=e=>{
     if(last===null||!bowl.hasPointerCapture(e.pointerId))return;
     const a=angle(e),diff=a-last;last=a;
-    stir(Math.min(.65,Math.abs(Math.atan2(Math.sin(diff),Math.cos(diff)))))
+    stir(Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(diff),Math.cos(diff)))))
    };
    bowl.onlostpointercapture=()=>last=null;
    bowl.onclick=e=>{if(!e.detail)stir(Math.PI/2)}
