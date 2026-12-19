@@ -16,7 +16,7 @@ function kitchen58(pet,state){
   if(data.day!==today||slot>data.slot){
    const morning=data.day!==today;
    // Overnight the last meal lasts until breakfast. Missed meals never stack penalties.
-   if(slot!==0||data.slot!==3)data.level=Math.max(25,data.level-60);
+   if(slot!==0||data.slot!==3||!morning||data.day!==shift(today,-1))data.level=Math.max(25,data.level-60);
    if(morning)data.played=false;
    data.slot=slot;data.day=today;
    for(const i of [0,1,12])data.stock[i]=Math.max(1,data.stock[i]);
@@ -36,7 +36,7 @@ function kitchen58(pet,state){
  }
  function meter(){
   const n=sync();
-  return '<div class="meter58"><strong>'+label()+' · Сытость '+n+'%</strong><meter min="0" max="100" low="40" high="85" optimum="100" value="'+n+'" aria-label="Сытость"></meter><span>'+(full()?'Снова '+next():'До сытости +'+(85-n))+'</span></div>'
+  return '<div class="meter58"><strong>'+label()+' · Сытость '+n+'%</strong><meter min="0" max="100" low="40" high="85" optimum="100" value="'+n+'" aria-label="Сытость"></meter><span>'+(full()?'Снова '+next():'Ещё '+(85-n)+'%')+'</span></div>'
  }
  const root=document.createElement('div');
  root.className='kitchen58';
@@ -47,6 +47,7 @@ function kitchen58(pet,state){
   clear();
   root.dataset.scene=heading==='Лавка'?'shop':body.includes('bowl58')?'mix':body.includes('timing58')?'finish':heading==='Готово!'?'ready':'book';
   root.setAttribute('aria-label',heading);
+  root.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();back()}};
   root.innerHTML='<div class="top58"><button>‹ Назад</button><strong>'+heading+'</strong><span><img src="coin37.svg" alt="Монеты">'+(admin62?'∞':balance())+'</span></div>'+body;
   for(const e of v.children)if(!e.inert){e.inert=true;e.dataset.hidden58=''} v.append(root);root.querySelector('button').onclick=back;
   root.querySelector('button').focus({preventScroll:true})
@@ -55,11 +56,12 @@ function kitchen58(pet,state){
   sync();
   screen(v,'Лавка',back,'<div class="shop58">'+[fav,...[0,1,2,3,4,5].filter(i=>i!==fav)].map(i=>
    '<button data-buy="'+i+'">'+image(i)+'<b>'+title(i)+'</b><small>'+('+'+value(i)+'%')+' · Есть '+data.stock[i]+'</small><span>2 шт. за 1 <img src="coin37.svg" alt="монету"></span></button>').join('')+'</div><p role="status">'+msg+'</p>');
+  root.querySelector('p').setAttribute('role','status');
   for(const b of root.querySelectorAll('[data-buy]'))b.onclick=()=>{
    if(!currentDay26())return;
    const i=+b.dataset.buy;
    if(!spend6('food',1)){root.querySelector('p').textContent='Нужна монетка. За дела дают монеты!';return}
-   data.stock[i]+=2;save();shop(v,back,names[i]+' × 2 уже в запасах!')
+   data.stock[i]+=2;save();shop(v,back,names[i]+' × 2 уже в запасах!');root.querySelector('[data-buy="'+i+'"]').focus({preventScroll:true})
   }
  }
  function cook(v,back,serve){

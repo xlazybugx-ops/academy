@@ -125,6 +125,17 @@
 @media(prefers-reduced-motion:reduce){#view .kitchen58 *{transition:none!important;animation:none!important}}
 
 /* v60: separate illustrated rooms; retain existing controls and responsive layout. */
-#view .kitchen58{--room60:url(assets/kitchen/kitchen60.png);background-image:linear-gradient(180deg,#30142555,transparent 35%,transparent 67%,#30142577),var(--room60);background-position:center 42%;background-size:cover;background-repeat:no-repeat}
-#view .kitchen58[data-scene=shop]{--room60:url(assets/kitchen/shop60.png)}
+#view .kitchen58{--room60:url(assets/kitchen/kitchen60.webp);background-image:linear-gradient(180deg,#30142555,transparent 35%,transparent 67%,#30142577),var(--room60);background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+#view .kitchen58[data-scene=shop]{--room60:url(assets/kitchen/shop60.webp)}
 @media(orientation:landscape){#view .kitchen58{background-position:center 35%}}
+
+/* v61 — keep the same kitchen when serving food. */
+#view.home11[data-page=care] .space9[data-activity=eat]:before{
+ background:linear-gradient(#34182e55,transparent 35%,#34182e40),url(assets/kitchen/kitchen60.webp) center 52%/cover no-repeat!important
+}
+#view .kitchen58 button:focus-visible,#view.home11 .rack58 button:focus-visible{outline:3px solid #fff4bd!important;outline-offset:2px;box-shadow:0 0 0 6px #164c4a!important}
+#view .kitchen58[data-scene=shop] .shop58{max-height:min(65dvh,570px);margin:auto}
+#view .kitchen58[data-scene=shop] .shop58 button{background:linear-gradient(#fff4dbeF,#f4c27aee)!important;border:2px solid #edbc74!important}
+@media(orientation:landscape),(max-height:680px){
+ #view .kitchen58[data-scene=shop] .shop58{max-height:none;margin:0}
+}

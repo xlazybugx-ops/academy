@@ -13,6 +13,11 @@ const server=require('child_process').spawn('python',['-m','http.server','8858']
  const click=sel=>p.locator(sel).click();
  const saved=()=>p.evaluate(()=>JSON.parse(JSON.stringify(db.pet6.kitchen58)));
  await tap('Забота');await tap('Еда · Покормить');
+ assert.match(await p.locator('.space9').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/kitchen60\.webp/);
+ await tap('Лавка');
+ assert.match(await p.locator('.kitchen58').evaluate(el=>getComputedStyle(el).backgroundImage),/shop60\.webp/);
+ await p.keyboard.press('Escape');
+ assert.equal(await p.locator('.kitchen58').count(),0);
  const before=await saved();
  await tap('Лавка');
  await click('[data-buy="5"]');
