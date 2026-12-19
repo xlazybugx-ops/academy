@@ -142,7 +142,7 @@ function openBath46(i){
     if(!burst('full'))hint.textContent=line('full')
    },full()?'Сыт':'Еда · Покормить');
    button(4,'Душ',bath,'Душ').className='shower46';
-   button(6,'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
+   button(6,'Ласка',love);
    button(7,'Мяч',play,'Мяч').className='play54';
    const active=layout24(room9().placed,pet.equipped),bed=beds29.some(id=>active[id]);
    const sleep=button(8,'Уложить спать',()=>{
@@ -173,19 +173,91 @@ function openBath46(i){
      main(line('fed'));return
     }
     save();hint.textContent=line(i===favorite?'fav':'bite')+' '+state.bites+' из 3 · Выбери ещё';
-   }else if(mode==='love'||mode==='main'){
-    if(mode==='main')stage('love','');
-    if(++step===3){state.love=true;save();main(line('love'))}
-    else hint.textContent='Ещё немного! '+step+' из 3';
-    effect(6)
    }
   }
-  model.onclick=e=>{if(mode==='bath'||(ignoreRelease&&e.detail))return;if((mode==='main'||mode==='love')&&burst('pet'))return;if(selected!==null||mode==='love'||mode==='main')apply(selected)};
-  model.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();model.click()}};
-  let start;
-  model.onpointerdown=e=>{ignoreRelease=mode==='bath';if(ignoreRelease)return;start=e.clientX;model.setPointerCapture(e.pointerId)};
+  // Stroke time belongs to this visit. Only the daily completion flag is saved.
+  const phrases55=[
+   [350,['М-м-м…','Мур-р-р…','Вот так…']],
+   [3000,['Ой, как хорошо!','Да-да, вот тут!','Почеши ещё за ушком…']],
+   [7000,['Хорошо-о-о… Ещё чуточку!','Слышишь, как я мурчу?','У меня аж хвост завилял!']],
+   [11000,['Сейчас растаю…','Ой, какие тёплые ладошки!','Я уже почти котёнок!']],
+   [15000,['Спасибо! Мне так хорошо.','Спасибо, спасибо! Обнимаю хвостиком!','Мур-р! Спасибо за ласку!']],
+   [20000,['Глаза сами закрываются…','Ещё чуть-чуть, и я усну…','Я сейчас замурчу во сне…']],
+   [25000,['Хи-хи… Ты нашла мою щекотку!','Ой! У меня чешуйки хихикают!','Хи-хи! Это место боится щекотки!']],
+   [30000,['Ой, щекотно! Давай потише.','Ха-ха! Нежнее, я весь щекотный!','Ой, лапки сами дёргаются!']],
+   [36000,['Фух, мне уже почти хватит.','Щекотка добралась до хвоста!','Давай скоро передохнём…']],
+   [41000,['Последний разок и отдыхать!','Ещё капельку, и отпускай меня.','Уже наобнимались почти на неделю!']],
+   [45000,['Всё-всё, отпусти меня! Дай отдышаться.','Хватит, щекотно! Я на перерыв.','Всё, спасибо! Теперь лапки на отдых.']]
+  ];
+  let elapsed=0,phase=0,stroke=null,moved=false,lastHeart=0,restUntil=0;
+  function love(){
+   if(Date.now()<restUntil){hint.textContent='Дай мне ещё немного отдохнуть.';return false}
+   stage('love','Погладь меня пальцем по голове или спинке.');
+   topic='love';
+   model.setAttribute('aria-label','Погладь меня пальцем или клавишами со стрелками');
+   cleanup=()=>{stroke=null;model.querySelectorAll('.heart55').forEach(n=>n.remove())};
+   return true
+  }
+  function petFor(ms,x,y){
+   if(mode!=='love'||document.hidden||ms<=0)return;
+   elapsed+=ms;
+   if(!reduced&&elapsed>=lastHeart){
+    lastHeart=elapsed+480;
+    const heart=document.createElement('span');
+    heart.className='heart55';heart.textContent='♥';heart.setAttribute('aria-hidden','true');
+    heart.style.left=x*100+'%';heart.style.top=y*100+'%';model.append(heart);
+    heart.animate([{opacity:0,transform:'translate(-50%,-70%) scale(.6)'},{opacity:1,offset:.24},{opacity:0,transform:'translate(-30%,-220%) scale(1.15)'}],{duration:860}).onfinish=()=>heart.remove()
+   }
+   if(elapsed<phrases55[phase][0])return;
+   const [at,words]=phrases55[phase++];
+   const phrase=words[Math.floor(Math.random()*words.length)];
+   if(at===15000){
+    if(!state.love&&currentDay26()){state.love=true;save()}
+    const done=list.querySelector('button');done.textContent='Готово ✓';done.removeAttribute('aria-label');
+    effect(6)
+   }
+   if(at===45000){
+    elapsed=phase=lastHeart=0;restUntil=Date.now()+30000;
+    ignoreRelease=true;main(phrase);return
+   }
+   hint.textContent=phrase
+  }
+  model.onclick=e=>{
+   if(mode==='bath'||(ignoreRelease&&e.detail))return;
+   if(mode==='main'||mode==='love'){
+    if(moved&&e.detail)return;
+    if(mode==='main'&&!love())return;
+    if(!burst('pet')&&!phase)hint.textContent='Веди пальцем по мне, вот так — туда и обратно!';
+   }else if(selected!==null)apply(selected)
+  };
+  model.onkeydown=e=>{
+   if(['Enter',' '].includes(e.key)){e.preventDefault();model.click()}
+   if(mode==='love'&&e.key.startsWith('Arrow')){e.preventDefault();petFor(e.repeat?40:140,.43,.48)}
+  };
+  function spot(e){
+   const r=model.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   const inside=((x-.35)/.27)**2+((y-.37)/.26)**2<=1||
+    ((x-.44)/.31)**2+((y-.68)/.25)**2<=1||((x-.74)/.2)**2+((y-.74)/.17)**2<=1;
+   return {x,y,inside,t:e.timeStamp,id:e.pointerId}
+  }
+  model.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   moved=false;ignoreRelease=mode==='bath';
+   if(mode!=='main'&&mode!=='love')return;
+   stroke=spot(e);model.setPointerCapture(e.pointerId)
+  };
   model.onpointermove=e=>{
-   if(e.buttons&&mode==='love'&&Math.abs(start-e.clientX)>35&&step<2){start=e.clientX;apply(6)}
+   if(!stroke||stroke.id!==e.pointerId)return;
+   const a=stroke,b=spot(e),dt=b.t-a.t;
+   stroke=b;
+   if(!a.inside||!b.inside||dt<=0||dt>140)return;
+   const distance=Math.hypot(b.x-a.x,b.y-a.y);
+   if(distance<.002)return;
+   if(mode==='main'&&!love())return;
+   moved=true;petFor(Math.min(dt,distance*3800),b.x,b.y)
+  };
+  model.onpointerup=model.onpointercancel=model.onlostpointercapture=e=>{
+   if(stroke?.id===e.pointerId)stroke=null
   };
   function tool(i){
    let dragged=false;

@@ -127,3 +127,4 @@
 @media(orientation:portrait){
  #view.home11[data-page=care] .space9[data-activity=play] .model8{width:min(55cqw,39cqh)!important;height:min(55cqw,39cqh)!important;bottom:32%!important;left:26%!important}
 }
+.heart55{position:absolute;pointer-events:none;color:#ff557c;font:800 clamp(22px,6vw,36px)/1 system-ui;text-shadow:0 1px 3px #671534,0 0 7px #ffdf87;-webkit-text-stroke:1px #fff3cc;z-index:15}

@@ -24,7 +24,8 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
  for(const name of ['Губка','Душ','Полотенце'])await require('./stroke47.cjs')(p,name,true,name==='Душ');
  await p.locator('.tub46').waitFor({state:'detached'});
  assert.equal(await p.locator('.brush46,.suds46,.rain46,.ghost40').count(),0);
- await tap('Ласка');for(let i=0;i<3;i++)await dragon.click();
+ await tap('Ласка');for(let i=0;i<3;i++)await dragon.click();assert(!await p.evaluate(()=>db.pet6.care40.love));
+ await dragon.evaluate(e=>{for(let i=0;i<110;i++)e.dispatchEvent(new KeyboardEvent('keydown',{key:i%2?'ArrowLeft':'ArrowRight'}))});await tap('Готово ✓');
  await tap('Мяч');await shot(2);for(const side of ['Вправо','Влево','Вправо']){
   await tap(side);await tap(side);await tap('Бросить');await p.waitForTimeout(250)
  }
