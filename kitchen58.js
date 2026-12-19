@@ -30,8 +30,8 @@ function kitchen58(pet,state){
  const title=i=>(liked(i)?'♥ ':'')+names[i];
  function eat(i){
   if(!currentDay26()||full()||!data.stock[i])return false;
-  data.stock[i]--;data.level=Math.min(100,data.level+value(i));state.bites++;
-  if(full()&&pet.meal8!==today){pet.meal8=today;pet.fed++}
+  data.stock[i]--;data.level=Math.min(100,data.level+value(i));state.bites=(state.bites||0)+1;
+  if(full()&&pet.meal8!==today){pet.meal8=today;pet.fed=(pet.fed||0)+1}
   save();return true
  }
  function meter(){
@@ -40,10 +40,13 @@ function kitchen58(pet,state){
  }
  const root=document.createElement('div');
  root.className='kitchen58';
+ root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
  let stop=()=>{},recipe=special;
  function clear(){if(root.parentElement)for(const e of root.parentElement.querySelectorAll('[data-hidden58]')){e.inert=false;delete e.dataset.hidden58}stop();stop=()=>{};root.remove()}
  function screen(v,heading,back,body){
   clear();
+  root.dataset.scene=heading==='Лавка'?'shop':body.includes('bowl58')?'mix':body.includes('timing58')?'finish':heading==='Готово!'?'ready':'book';
+  root.setAttribute('aria-label',heading);
   root.innerHTML='<div class="top58"><button>‹ Назад</button><strong>'+heading+'</strong><span><img src="coin37.svg" alt="Монеты">'+(admin62?'∞':balance())+'</span></div>'+body;
   for(const e of v.children)if(!e.inert){e.inert=true;e.dataset.hidden58=''} v.append(root);root.querySelector('button').onclick=back;
   root.querySelector('button').focus({preventScroll:true})
@@ -88,7 +91,8 @@ function kitchen58(pet,state){
     const a=angle(e),diff=a-last;last=a;
     stir(Math.max(-.65,Math.min(.65,Math.atan2(Math.sin(diff),Math.cos(diff)))))
    };
-   bowl.onlostpointercapture=()=>last=null;
+   bowl.onlostpointercapture=bowl.onpointercancel=bowl.onpointerup=()=>last=null;
+   bowl.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stir(e.key==='ArrowLeft'?-Math.PI/2:Math.PI/2)}};
    bowl.onclick=e=>{if(!e.detail)stir(Math.PI/2)}
   }
   function finish(){
@@ -97,6 +101,7 @@ function kitchen58(pet,state){
    const marker=root.querySelector('.timing58 i'),start=performance.now();
    let pos=0,frame;
    function tick(t){
+    if(!marker.isConnected)return;
     pos=Math.abs(((t-start)/1800)%2-1);
     marker.style.left=pos*100+'%';frame=requestAnimationFrame(tick)
    }
