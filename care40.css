@@ -128,3 +128,32 @@
  #view.home11[data-page=care] .space9[data-activity=play] .model8{width:min(55cqw,39cqh)!important;height:min(55cqw,39cqh)!important;bottom:32%!important;left:26%!important}
 }
 .heart55{position:absolute;pointer-events:none;color:#ff557c;font:800 clamp(22px,6vw,36px)/1 system-ui;text-shadow:0 1px 3px #671534,0 0 7px #ffdf87;-webkit-text-stroke:1px #fff3cc;z-index:15}
+
+.model8 .bite56 {
+ position:absolute;z-index:90;pointer-events:none;transform:translate(-50%,-50%) rotate(-9deg);
+ font:1000 clamp(22px,6vmin,38px)/1 system-ui;color:#fff4bb;
+ text-shadow:0 2px 0 #803945,0 0 5px #57233c;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .bite56::before,.bite56::after {
+  content:"";position:absolute;inset:-.24em 0 auto;height:.48em;
+  background:linear-gradient(#ffca77,#fff7df 40%);filter:drop-shadow(0 1px 2px #73324c);
+  clip-path:polygon(0 0,100% 0,86% 100%,74% 32%,62% 83%,50% 32%,38% 83%,26% 32%,14% 100%);
+  animation:jaw56 .52s both;
+ }
+ .bite56::after {top:auto;bottom:-.24em;rotate:180deg}
+ .model8 .bite56 {animation:snap56 1.08s both}
+}
+@keyframes jaw56 {
+ 0%,32% {transform:translateY(-95%)}
+ 54%,68% {opacity:1;transform:translateY(103%)}
+ 100% {transform:translateY(-50%);opacity:0}
+}
+@keyframes snap56 {
+ 0% {opacity:0;color:transparent;text-shadow:none}
+ 23% {opacity:1}
+ 31% {color:transparent;text-shadow:none;scale:1}
+ 46% {scale:1.16;color:#fff4bb;text-shadow:0 2px 0 #803945,0 0 5px #57233c}
+ 62%,80% {scale:1;opacity:1;color:#fff4bb;text-shadow:0 2px 0 #803945,0 0 5px #57233c}
+ 100% {opacity:0}
+}
