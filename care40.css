@@ -86,13 +86,13 @@
 #view.home11[data-page=care]:has([data-activity=main]) .hint40{top:auto!important;bottom:min(calc(20% + min(94vw,56dvh)),calc(100% - 139px))!important}
 @media(orientation:landscape){
  #view.home11[data-page=care]:has([data-activity=main]) .hint40{top:max(60px,calc(env(safe-area-inset-top) + 60px))!important;bottom:auto!important;left:32%!important;max-width:60%!important}
- #view.home11[data-page=care] .space9[data-activity=main] .model8{left:30%!important;bottom:2%!important;width:min(56vw,68dvh)!important;height:min(56vw,68dvh)!important}
+ #view.home11[data-page=care] .space9:is([data-activity=main],[data-activity=love]) .model8{left:30%!important;bottom:5%!important;width:min(56vw,68dvh)!important;height:min(56vw,68dvh)!important}
 }
 #view.home11 .list8 .sleep49.next27{flex-direction:row!important;gap:6px;min-height:54px;font-size:15px}
 .sleep49 img{width:30px;height:30px}
 @media(orientation:portrait){
- #view.home11[data-page=care] .space9[data-activity=main] .model8{bottom:max(28%,calc(152px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
- #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(28% + min(87vw,48dvh)),calc(100% - 135px))!important}
+ #view.home11[data-page=care] .space9:is([data-activity=main],[data-activity=love]) .model8{bottom:max(20%,calc(139px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
+ #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(max(20%,calc(139px + env(safe-area-inset-bottom))) + min(87vw,48dvh)),calc(100% - 135px))!important}
 }
 #view.home11[data-page=care] .hint40[data-topic]{pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
 /* Basketball court, foreground rim and touch lane */
@@ -156,4 +156,10 @@
  46% {scale:1.16;color:#fff4bb;text-shadow:0 2px 0 #803945,0 0 5px #57233c}
  62%,80% {scale:1;opacity:1;color:#fff4bb;text-shadow:0 2px 0 #803945,0 0 5px #57233c}
  100% {opacity:0}
+}
+/* Contact shadow under the front paws and haunches, inside the sprite margin. */
+#view.home11[data-page=care] .space9:is([data-activity=main],[data-activity=love]) .model8::before {
+ content:"";position:absolute;inset:85% 12% 2% 5%;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 38% 55%,#451b17a8,transparent 46%),
+            radial-gradient(ellipse,#51251480,transparent 70%);
 }
