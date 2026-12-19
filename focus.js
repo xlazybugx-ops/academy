@@ -201,7 +201,7 @@ function content11(){
  if(focus11==='necklace')return card11('Ожерелье','Украшение надевается на шею питомца.',room9().jewel?'Уже куплено':'Стоимость 5 кристаллов',"necklace9()",room9().chain?'Снять':room9().jewel?'Надеть':'Купить и надеть',preview11(dragon8(db.pet6.type)));
  if(focus11==='menu')return card11('Выбери занятие','К чему хочешь перейти?','','','',[
  ['Мои дела',"open11('tasks')"],['Игры',"go62('games')"],['Одежда',"open11('wardrobe-menu')"],['Комната',"open11('furniture')"],['Квесты',"open11('quests')"],['Родителям',"go62('parents')"]].map(([t,a])=>action11(t,a)).join(''));
- if(focus11==='tasks')return card11('Мои дела','Выбери, чем займёшься сейчас.','','','',action11('Утренние дела',"open11('morning')")+action11('Уроки',"open11('lesson')")+action11('Вечерние дела',"open11('evening')"));
+ if(focus11==='tasks')return card11('Мои дела','Выбери, чем займёшься сейчас.','','','',action11('Дневник','diary52.enter()')+action11('Утренние дела',"open11('morning')")+action11('Уроки',"open11('lesson')")+action11('Вечерние дела',"open11('evening')"));
  return card11('Привет, '+esc(db.pet6.name||'хранитель дракона')+'!',age63()?'Выполняй дела и получай награды для своего питомца.':'Выполни первое дело, чтобы дракон вылупился.', 'За выполненные дела ты получишь монеты.',"open11('"+next11()+"')",'Продолжить дела')+action11('Позаботиться о драконе',"open11('care')")
 }
 daily8=function(){

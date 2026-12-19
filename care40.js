@@ -121,7 +121,7 @@ function openBath46(i){
     if(!full())return food();
     if(topic!=='full'){lastTarget='';topic='full';}
     if(!burst('full'))hint.textContent=line('full')
-   },full()?'Сыт':'Покормить');
+   },full()?'Сыт':'Еда · Покормить');
    button(4,'Душ',bath,'Душ').className='shower46';
    button(6,'Ласка',()=>stage('love','Проведи пальцем по мне или коснись трижды'));
    button(7,'Мяч',play,'Мяч');

@@ -15,7 +15,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8840']
  const dragon=p.locator('.model8');
  const shot=async n=>{await p.waitForTimeout(300);await p.screenshot({path:'/tmp/care'+n+'.png'})};
  await shot(0);
- await tap('Покормить');await shot(3);
+ await tap('Еда · Покормить');await shot(3);
  await p.getByText('Яблоко',{exact:true}).dragTo(dragon);
  assert.equal(await p.evaluate(()=>db.pet6.care40.bites),1);
  for(const item of ['Ягоды','Булочка']){await tap(item);await dragon.click()}

@@ -1,0 +1,42 @@
+#view.diary52{height:100dvh;width:100%;display:grid;grid-template-rows:auto minmax(0,42fr) minmax(0,58fr);background:linear-gradient(#2c132865,#2c132811),url(assets/rooms/world7-main.webp) center/cover;color:#432439;font:600 16px/1.26 system-ui;overflow:hidden;padding:0}
+#view.diary52 .hud7{position:static;display:flex;justify-content:space-between;align-items:center;text-align:center;padding:max(6px,env(safe-area-inset-top)) 10px 6px;background:#301c32e8;color:#fff4d9;font-size:14px}
+#view.diary52 button{margin:0;min-height:44px;width:100%;font:700 15px/1.2 system-ui;letter-spacing:normal;color:#482437;border-radius:16px;border:1px solid #cf9758;background:#ffedc7;padding:8px;box-shadow:0 2px 0 #b37a46;text-shadow:none}
+#view.diary52 .hud7 button{width:auto;min-width:76px;background:#48273a;color:#fff4d9}
+#view.diary52 button:active{translate:0 2px}
+#view.diary52 .gold52{color:#fff;background:linear-gradient(#19786e,#104947);border-color:#e4af57}
+#view.diary52 .quiet52{background:transparent;border:0;box-shadow:none;text-decoration:underline}
+.talk52{margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;width:min(96%,540px);min-height:0}
+.speech52{padding:10px 14px;position:relative;text-align:center;text-wrap:balance;border-radius:22px;border:2px solid #e8ba74;background:#fff2d6;box-shadow:0 4px 10px #30162844}
+.speech52 strong{display:block;color:#126057;margin-bottom:3px}
+.speech52:after{content:'';position:absolute;top:100%;left:40%;border:10px solid transparent;border-top:14px solid #fff2d6;border-left-width:2px}
+.pet52{min-height:0;flex:1;width:100%;filter:drop-shadow(0 6px 5px #36172169)}
+.pet52 svg[data-model]{display:block;width:100%;height:100%}
+.answers52{align-self:stretch;width:min(100%,560px);margin:0 auto;background:#fff5e3f7;border-radius:24px 24px 0 0;padding:14px 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;overflow:auto;box-shadow:0 -4px 12px #37172342;text-align:center}
+.answers52>*{flex:none}
+.answers52 :is(h2,p){margin:0;color:#482437}
+.answers52 h2{font-size:20px}
+.answers52 small,.future52 small{display:block;font:600 14px/1.35 system-ui}
+.commands52,.marks52,.subjects52{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.commands52{grid-template-columns:minmax(0,1fr) auto}
+.commands52>:only-child{grid-column:1/-1}
+.commands52:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+.marks52{grid-template-columns:repeat(4,1fr)}
+#view.diary52 .marks52 button{font-size:26px;min-height:56px}
+#view.diary52 .subjects52 button{overflow-wrap:anywhere;font-size:14px}
+.future52{padding:8px}
+.order52{font-size:14px;max-height:70px;overflow:auto}
+.review52{background:#ffefd1;color:#422739;padding:10px;border-radius:14px}
+@media(orientation:landscape){
+ #view.diary52{grid-template-columns:44% 56%;grid-template-rows:auto minmax(0,1fr)}
+ #view.diary52 .hud7{grid-column:1/-1}
+ .answers52{border-radius:22px 0 0 0}
+ .speech52{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pet52.yay{animation:hop52 .55s ease-out}
+ .pet52.hug{animation:lean52 .8s ease-in-out}
+ .pet52.nod{animation:lean52 .42s ease-in-out}
+ @keyframes hop52{45%{transform:translateY(-8%) rotate(-5deg)}75%{transform:scale(1.04,.94)}}
+ @keyframes lean52{50%{transform:rotate(-7deg) scale(1.04)}}
+}
+#view.parents41 .row41:after{content:'›' / ''}

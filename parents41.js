@@ -80,7 +80,8 @@
    const grid=document.createElement('div');grid.className='grid42';
    groups.forEach(([name,art],i)=>{
     const b=button(name,()=>go(i,i===5?name:''),'tile42');
-    b.setAttribute('aria-label',name);b.innerHTML='<img alt="" src="assets/v6/'+art+'.webp"><b>'+name+'</b><small>'+descriptions[i]+'</small>';
+    b.innerHTML='<img alt="" src="assets/v6/'+art+'.webp"><b>'+name+'</b><small>'+descriptions[i]+'</small>';
+    b.setAttribute('aria-description',descriptions[i]);b.querySelector('small').setAttribute('aria-hidden','true');
     if(!i&&pending)b.classList.add('waiting42');
     grid.append(b)
    });
@@ -100,7 +101,7 @@
    groups[group].slice(2).forEach(name=>{
     if(admin62&&name==='Резервная копия')return;
     const i=titles.indexOf(name),b=button(labels[i],()=>go(group,name),'row41');
-    b.setAttribute('aria-label',labels[i]);b.insertAdjacentHTML('beforeend','<small>'+hints[i]+'</small>');page.append(b)
+    b.insertAdjacentHTML('beforeend','<small aria-hidden="true">'+hints[i]+'</small>');b.setAttribute('aria-description',hints[i]);page.append(b)
    })
   }else{
    const s=find(section),idx=titles.indexOf(section);
@@ -129,6 +130,7 @@
     const d=get('input[type=date]');d.max=today;d.onchange=()=>{if(d.value&&d.value<=today){date=d.value;render()}else d.value=date};
     label('input[type=date]','День нужной недели');label('#grades','Оценки через пробел');
     get('#errors').previousElementSibling.remove();label('#errors','Сколько ошибок исправлено самостоятельно');
+    diary52.verify(s);
    }
    if(idx===3){
     const limit=idealWeek25(monday(date))?90:60;

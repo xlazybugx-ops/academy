@@ -15,7 +15,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8849']
  await p.evaluate(()=>{const m=room9();m.gems=80;m.placed={bed:true,picture:true,showcase:true,rug:true,lamp:true};db.pet6.style63={vest:2,cape:4,wing:4,hat:0};save();open11('care')});
  const shot=async n=>{await p.waitForTimeout(150);await p.screenshot({path:'/tmp/b46-'+n+'.png'})};
  const noRoom=async()=>assert.equal(await p.locator('.case31,.bed9,.rug9,.picture9,.extra10,.lamp9,.tree9').count(),0);
- await tap('Покормить');await noRoom();await shot('food');
+ await tap('Еда · Покормить');await noRoom();await shot('food');
  assert.equal(await p.locator('.model8 [data-layer]').count(),5);
  await tap('‹ Назад');await tap('Душ');await noRoom();
  await tap('Магазин ванн');await shot('shop');

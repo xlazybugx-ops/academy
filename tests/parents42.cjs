@@ -39,7 +39,7 @@ const server=require('child_process').spawn('python',['-m','http.server','8842']
   let n=0;
   for(const name of await p.locator('.tile42 b').allTextContents()){
    await tap(name);await check('group'+n);
-   for(const item of await p.locator('.row41').evaluateAll(bs=>bs.map(b=>b.ariaLabel))){
+   for(const item of await p.locator('.row41').evaluateAll(bs=>bs.map(b=>b.firstChild.textContent))){
     await tap(item);await check('form'+n++);await tap('‹ Назад')
    }
    await tap('‹ Назад')
