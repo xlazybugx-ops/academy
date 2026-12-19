@@ -73,10 +73,10 @@ function goals9(){
  ['Знаток','Закончи все пять этапов уроков',route6.every(r=>d.checks[r.i])],
  ['Сладкие сны','Уложи дракона в кроватку',m.rest===today]]
 }
-function prize9(i){
+function prize9(i,afterSave){
  const m=room9(),key=today+'-'+i;
  if(!goals9()[i]?.[2]||m.prizes[key])return;
- if(date!==today)return;const n=grant26('quest:'+i,5);m.prizes[key]=true;save();show8('goals',n?'+'+n+' кристаллов!':'Квест выполнен. Лимит наград уже достигнут.')
+ if(date!==today)return;const n=grant26('quest:'+i,5);m.prizes[key]=true;save();if(afterSave)return afterSave();show8('goals',n?'+'+n+' кристаллов!':'Квест выполнен. Лимит наград уже достигнут.')
 }
 function quests9(){
  const m=room9();

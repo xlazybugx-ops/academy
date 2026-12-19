@@ -113,7 +113,7 @@ function routine8(i){
  const checks=day(today).routines8?.[i]||[];
  return '<h2>'+routines8[i][0]+'</h2>'+routines8[i].slice(1).map((text,j)=>btn8('<b>'+(checks[j]?'✓':'')+'</b>'+text,'tick8('+i+','+j+')','task8 '+(checks[j]?'checked8':''))).join('')+btn8('Все дела',"show8('day')",'link8')
 }
-function tick8(i,j){
+function tick8(i,j,afterSave){
  if(!routines8[i]?.[j+1]||j<0)return;
  const d=day(today),egg=!age63();
  d.routines8??=[[],[]];
@@ -121,5 +121,5 @@ function tick8(i,j){
  d.routines8[i][j]=true;
  const paid=award62('routine:'+today+':'+i+':'+j,0,1);
  note8=(egg?'Я вылупился! ':'')+(paid?'+1 мон.':'');
- update()
+ update(afterSave)
 }

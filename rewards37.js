@@ -10,6 +10,7 @@ const collect37=(()=>{
   const batch=pending;pending={};frame=0;
   if(document.hidden)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const taskCard=!!document.querySelector("#view.task11 .card11");
   for(const [kind,{amount,point}] of Object.entries(batch)){
    const icon=document.querySelector('.wallet10 .'+kind+'10');
    if(!icon||!icon.getClientRects().length)continue;
@@ -37,7 +38,9 @@ const collect37=(()=>{
     const keys=[];
     for(let k=0;k<=24;k++){
      const t=k/24,u=Math.max(0,(t-.18)/.82),a=u*u*(3-2*u),arc=Math.sin(Math.PI*t);
-     const px=sx+(x-sx)*a+arc*(spread+side*35);
+     // On task cards, move toward the wallet side before crossing the next instruction.
+     const tx=taskCard?1-Math.pow(1-t,5):a;
+     const px=sx+(x-sx)*tx+arc*(spread+(taskCard?0:side*35));
      const py=sy+(y-sy)*a-arc*(39+j*4);
      const scale=Math.min(1,t*7)*(1-.48*a);
      keys.push({transform:`translate(${px}px,${py}px) rotate(${side*arc*22}deg) scale(${scale*(gold?.25+.75*Math.abs(Math.cos(t*Math.PI*2)):1)},${scale})`,opacity:k===24?0:1})

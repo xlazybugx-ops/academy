@@ -23,9 +23,31 @@ function routinePage11(i){
  const text=routines8[i][j+1];
  return '<p class="eyebrow11">'+(i?'Вечер':'Утро')+' · '+(j+1)+' из 3</p>'+card11(text,hints11[text],remaining26('coins')?'За это дело +1 монета':'Все доступные монеты уже собраны','routineDone11('+i+','+j+')')
 }
+// Keep the panel, wallet and screen in place while the reward travels.
+function refreshTask53(hatched=false){
+ const v=document.getElementById('view'),list=v.querySelector('.list8');
+ note8='';
+ if(!list)return render();
+ const keyboard=list.contains(document.activeElement);
+ list.innerHTML=content11();
+ const heading=list.querySelector('h1');
+ if(heading)heading.setAttribute('aria-live','polite');
+ if(hatched)list.querySelector('.eyebrow11')?.prepend('Я вылупился! · ');
+ const wallet=v.querySelector('.wallet10');
+ if(wallet&&!admin62){
+  wallet.querySelector('.coin10').parentNode.lastChild.textContent=balance();
+  wallet.querySelector('.gem10').parentNode.lastChild.textContent=room9().gems
+ }
+ if(keyboard)list.querySelector('.primary11')?.focus({preventScroll:true});
+ list.scrollTop=0;helper51.sync()
+}
 function routineDone11(i,j){
- if(day(today).routines8?.[i]?.[j])return;const before=balance(),egg=!age63();tick8(i,j);
- win11(egg?'Дракон вылупился!':'Дело сделано!', balance()>before?'+1 монета':'Дело засчитано. Лимит монет достигнут.',i?'evening':'morning')
+ if(focus11!==(i?'evening':'morning')||day(today).routines8?.[i]?.[j])return;
+ const egg=!age63();
+ tick8(i,j,()=>{
+  if(routines8[i].slice(1).every((_,k)=>day(today).routines8[i][k]))open11('home');
+  else refreshTask53(egg&&!!age63())
+ })
 }
 // Indexed by subjects6. Each subject is completed before the next one opens.
 const study38=[
@@ -167,9 +189,12 @@ function setsPage11(){
 function questPage11(){
  const i=cursor11%4,[title,how,ok]=goals9()[i],got=room9().prizes[today+'-'+i];
  const paths=['morning','care','lesson','care'];
- return card11(title,how,got?'Награда уже получена':'Награда +5 кристаллов',got?"open11('home')":ok?'questDone11('+i+')':"open11('"+paths[i]+"')",got?'К дракону':ok?'Забрать награду':'К заданию')+pager11(i,4,"open11('quests',")
+ const amount=Math.min(5,remaining26('gems'));
+ const receipt=economy26().receipts[today+':gems:quest:'+i];
+ const bonus=got?(receipt?.amount===0?'Квест выполнен. Лимит кристаллов достигнут.':'Награда уже получена'):amount?'Награда +'+amount+' ♦':'Лимит кристаллов достигнут';
+ return card11(title,how,bonus,got?"open11('home')":ok?'questDone11('+i+')':"open11('"+paths[i]+"')",got?'К дракону':ok?(amount?'Забрать награду':'Отметить выполнение'):'К заданию')+pager11(i,4,"open11('quests',")
 }
-function questDone11(i){const before=room9().gems;prize9(i);if(room9().gems>before)win11('Квест выполнен!','+5 кристаллов','quests')}
+function questDone11(i){prize9(i,()=>refreshTask53())}
 function category11(k){kind11=k;open11('closet')}
 function carePage11(){
  const m=room9(),alive=age63()&&db.pet6.type!=null;
@@ -208,7 +233,7 @@ daily8=function(){
  date=today;const v=document.getElementById('view'),home=focus11==='home'&&db.pet6.type!==null,alive=db.pet6.type!=null&&age63()>0;
  v.className='daily8 focus11 '+(home?'home11':'task11');v.dataset.room=room62;v.style.backgroundImage='';document.getElementById('nav').hidden=true;
  v.innerHTML=(home?'<div class="pet8">'+scene9(alive)+'</div>':'')+'<div class="paper8"><div class="hud7">'+action11('Домой',"open11('home')")+action11('Меню',"open11('menu')")+money10()+'</div><div class="list8" tabindex="-1">'+(note8?'<p role="status" class="notice11 '+(focus11==='furniture'?'quiet11':'')+'">'+esc(note8)+'</p>':'')+content11()+'</div></div>';
- v.querySelectorAll('.actions9').forEach(e=>e.remove());if(['morning','evening','subjects','reward','tasks'].includes(focus11))v.querySelector('.wallet10')?.remove();
+ v.querySelectorAll('.actions9').forEach(e=>e.remove());if(['subjects','reward','tasks'].includes(focus11))v.querySelector('.wallet10')?.remove();
  v.querySelector('.list8').scrollTop=0
 };
 // Keep the game itself in the existing tested module, with a clear reward caption.
