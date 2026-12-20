@@ -14,7 +14,22 @@ const Rig64=(()=>{
   uv.push(i/N,j/N);let k=j*S+i;
   if(i<N&&j<N)idx.push(k,k+1,k+S,k+S,k+1,k+S+1)
  }
+ // The seated three-quarter pose exposes two forelegs and one hind leg.
+ function leg(x,y,mx,my,px,py){
+  const upper=Math.hypot(mx-x,my-y),lower=Math.hypot(px-mx,py-my);
+  const sign=Math.sign((px-x)*(my-y)-(py-y)*(mx-x))||1;
+  return {x,y,mx,my,px,py,upper,lower,solve(breath,lift){
+   const X=x,Y=y+breath,tx=px-6*lift,ty=py-5*lift;
+   const d=Math.hypot(tx-X,ty-Y),ux=(tx-X)/d,uy=(ty-Y)/d;
+   const along=(d*d+upper*upper-lower*lower)/(2*d);
+   const h=Math.sqrt(Math.max(0,upper*upper-along*along))*sign;
+   this.pose=[X,Y,X+along*ux-h*uy,Y+along*uy+h*ux,tx,ty];
+   this.ax=this.pose[2]-mx;this.ay=this.pose[3]-my
+  }}
+ }
  function geometry(type,jaw,ax,ay){
+  const offset=[0,3,2,1,-1,1][type],floor=[0,1,1,3,0,1][type];
+  const legs=[leg(125,179,122,225,91+offset,266+floor),leg(84,186,60,217,47+offset,259+floor),leg(162,212,176,242,150+offset,264+floor)];
   const previous=new Float32Array(uv.length),areas=new Float32Array(idx.length/3);
   const chain=tails[type],points=[],xy=new Float32Array(uv.length),joints=[];
   for(let k=0;k<uv.length;k+=2){
@@ -30,7 +45,9 @@ const Rig64=(()=>{
    const tail=smooth((x-178)/57)*smooth((y-142)/52);
    const foot=smooth((y-210)/45)*smooth((x-55)/28)*smooth((143-x)/31);
    const ear=type===1?0:smooth((x-ax+8)/38)*head;
-   points.push({x,y,head,tail,foot,ear,bone,u,chest:(1-head)*(1-tail)*(1-smooth((y-187)/50))*smooth((162-x)/50)})
+   const joint=x<81?1:x>146?2:0,L=legs[joint];
+   const bend=(1-smooth(Math.abs(x-L.mx)/24))*(1-smooth(Math.abs(y-L.my)/(joint===2?18:26)));
+   points.push({x,y,joint,bend,head,tail,foot,ear,bone,u,chest:(1-head)*(1-tail)*(1-smooth((y-187)/50))*smooth((162-x)/50)})
   }
   function solve({a=0,dx=0,dy=0,s=0,b=0,l=0,e=0,time=0,edit=[]}={}){
    let angle=0;
@@ -44,11 +61,13 @@ const Rig64=(()=>{
     angle+=Math.max(-3,Math.min(3,wave+(edit[n]||0)))*rad;
     joints[n]={X,Y,x,y,c:Math.cos(angle),s:Math.sin(angle)}
    }
+   legs[0].solve(b*.5,l);legs[1].solve(b*.32,0);legs[2].solve(b*.16,0);
    let i=0;
    for(const p of points){
     const {x,y,head,tail,foot,ear,bone,u,chest}=p;
     const hx=Math.max(-65,Math.min(68,x-106));let X=x+head*(dx+(co-1)*hx-si*(y-pivot))-ear*e*rad*(y-ay)-foot*l*6,
         Y=y+head*(dy+(co-1)*(y-pivot)+si*hx)+ear*e*rad*Math.min(50,x-ax)-foot*l*5+chest*b;
+    if(p.bend){X+=legs[p.joint].ax*p.bend;Y+=legs[p.joint].ay*p.bend}
     if(tail){
      const m=joints[bone],n=joints[bone+1];
      X+=tail*((1-u)*(m.X-m.x+(m.c-1)*(x-m.x)-m.s*(y-m.y))+u*(n.X-n.x+(n.c-1)*(x-n.x)-n.s*(y-n.y)));
@@ -70,7 +89,7 @@ const Rig64=(()=>{
    }
    xy.set(previous);return false
   }
-  solve();return {solve,xy,joints,points,areas}
+  solve();return {solve,xy,joints,points,areas,legs}
  }
  let shared;
  function renderer(){
