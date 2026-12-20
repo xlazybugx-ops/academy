@@ -36,7 +36,7 @@ const sound62=(()=>{
    if(source)source.stop();
    const s=ctx.createBufferSource(),gain=ctx.createGain();
    source=s;s.buffer=buffer;
-   if(['hello','yum','purr','sleep'].includes(name))
+   if(/^(hello|yum|purr|sleep|peep|giggle|grumble|sneeze|sigh|nip)/.test(name))
     s.playbackRate.value=[1,.94,1.08,1.12,.88,.98][db.pet6.type]||1;
    gain.gain.value=.42;s.connect(gain);gain.connect(ctx.destination);
    s.onended=()=>{s.disconnect();gain.disconnect();if(source===s)source=null};
@@ -59,5 +59,5 @@ const sound62=(()=>{
   };
   paint();hud.insertBefore(b,hud.querySelector('.wallet10'))
  }
- return {menu,play}
+ return {menu,play,stop}
 })();

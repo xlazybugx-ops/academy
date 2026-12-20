@@ -163,3 +163,11 @@
  background:radial-gradient(ellipse at 38% 55%,#451b17a8,transparent 46%),
             radial-gradient(ellipse,#51251480,transparent 70%);
 }
+@media(orientation:landscape){
+ #view.home11[data-page=care]:has([data-activity=love]) :is(.hint40,.tools40){
+  left:76%!important;width:42%!important;max-width:380px!important
+ }
+ #view.home11[data-page=care]:has([data-activity=love]) .hint40{top:32%!important}
+ #view.home11[data-page=care]:has([data-activity=love]) .tools40{bottom:12%!important}
+ #view.home11[data-page=care] .space9[data-activity=love] .model8{left:27%!important;width:min(51vw,71dvh)!important;height:min(51vw,71dvh)!important}
+}

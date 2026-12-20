@@ -269,36 +269,21 @@ function openBath46(i){
    [120000,'snap56']
   ];
   let elapsed=0,phase=0,stroke=null,moved=false,lastHeart=0;
-  function bite56(x,y){
-   const bite=document.createElement('span');
-   bite.className='bite56';bite.setAttribute('aria-hidden','true');
-   bite.textContent='Кусь!';
-   bite.style.left=(21+(x-.32)*15)+'%';
-   bite.style.top=(45+(y-.45)*15)+'%';
-   model.append(bite);
-   if(!reduced){
-    model.querySelector('svg')?.animate([
-     {transform:'none'},{transform:'scale(.96)',offset:.24},
-     {transform:'translate('+(x-.32)*15+'%,'+(y-.45)*15+'%) scale(1.055)',offset:.48},
-     {transform:'none'}
-    ],{duration:570,easing:'ease-in-out'})
-   }
-   setTimeout(()=>bite.remove(),1100)
-  }
+  let rig=null;
   function love(){
    if(Date.now()<restUntil){if(!model.querySelector('.bite56'))hint.textContent='Дай мне ещё немного отдохнуть.';return false}
    stage('love','Погладь меня пальцем по голове или спинке.');
-   topic='love';
+   topic='love';rig=affection63(model,pet.type,hint,reduced);
    model.setAttribute('aria-label','Погладь меня пальцем или клавишами со стрелками');
-   cleanup=()=>{stroke=null;model.querySelectorAll('.heart55').forEach(n=>n.remove())};
+   cleanup=()=>{if(elapsed>=120000)elapsed=phase=lastHeart=0;rig?.destroy();rig=null;stroke=null;model.querySelectorAll('.heart55').forEach(n=>n.remove())};
    return true
   }
-  function petFor(ms,x,y){
+  function petFor(ms,x,y,area="head"){
    if(mode!=='love'||document.hidden||ms<=0)return;
-   if(elapsed<260&&elapsed+ms>=260)sound62.play('purr');
-   elapsed+=ms;
+   if(elapsed>=120000||!rig)return;
+   elapsed+=ms;rig.move(elapsed,x,y,area);
    if(!reduced&&elapsed>=lastHeart){
-    lastHeart=elapsed+480;
+    lastHeart=elapsed+1450;
     const heart=document.createElement('span');
     heart.className='heart55';heart.textContent='♥';heart.setAttribute('aria-hidden','true');
     heart.style.left=x*100+'%';heart.style.top=y*100+'%';model.append(heart);
@@ -310,11 +295,12 @@ function openBath46(i){
    if(at===15000){
     if(!state.love&&currentDay26()){state.love=true;save()}
     const done=list.querySelector('button');done.textContent='Готово ✓';done.removeAttribute('aria-label');
-    effect(6)
+    if(!reduced)hint.animate([{opacity:.7},{opacity:1}],{duration:350})
    }
    if(at===120000){
-    elapsed=phase=lastHeart=0;restUntil=Date.now()+30000;
-    ignoreRelease=true;stroke=null;topic="";main(phrase);bite56(x,y);return
+    restUntil=Date.now()+30000;
+    ignoreRelease=true;stroke=null;topic="";hint.textContent=phrase;
+    rig.finish(()=>main(phrase));return
    }
    hint.textContent=phrase
   }
@@ -331,6 +317,7 @@ function openBath46(i){
    if(mode==='love'&&e.key.startsWith('Arrow')){e.preventDefault();petFor(e.repeat?40:140,.43,.48)}
   };
   function spot(e){
+   if(rig)return rig.point(e);
    const r=model.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    const inside=((x-.35)/.27)**2+((y-.37)/.26)**2<=1||
     ((x-.44)/.31)**2+((y-.68)/.25)**2<=1||((x-.74)/.2)**2+((y-.74)/.17)**2<=1;
@@ -349,8 +336,8 @@ function openBath46(i){
    if(!a.inside||!b.inside||dt<=0||dt>140)return;
    const distance=Math.hypot(b.x-a.x,b.y-a.y);
    if(distance<.002)return;
-   if(mode==='main'&&!love())return;
-   moved=true;petFor(Math.min(dt,distance*3800),b.x,b.y)
+   if(mode==='main'){if(!love())return;stroke=spot(e);if(!stroke.inside)return}
+   moved=true;petFor(Math.min(dt,distance*3800),stroke.x,stroke.y,stroke.area)
   };
   model.onpointerup=model.onpointercancel=model.onlostpointercapture=e=>{
    if(stroke?.id===e.pointerId)stroke=null
