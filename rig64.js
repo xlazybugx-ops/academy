@@ -15,6 +15,7 @@ const Rig64=(()=>{
   if(i<N&&j<N)idx.push(k,k+1,k+S,k+S,k+1,k+S+1)
  }
  function geometry(type,jaw,ax,ay){
+  const previous=new Float32Array(uv.length),areas=new Float32Array(idx.length/3);
   const chain=tails[type],points=[],xy=new Float32Array(uv.length),joints=[];
   for(let k=0;k<uv.length;k+=2){
    const x=uv[k]*300,y=uv[k+1]*300;
@@ -32,8 +33,9 @@ const Rig64=(()=>{
    points.push({x,y,head,tail,foot,ear,bone,u,chest:(1-head)*(1-tail)*(1-smooth((y-187)/50))*smooth((162-x)/50)})
   }
   function solve({a=0,dx=0,dy=0,s=0,b=0,l=0,e=0,time=0,edit=[]}={}){
-   const co=Math.cos(a*rad),si=Math.sin(a*rad),pivot=jaw-4;
    let angle=0;
+   a=Math.max(-16,Math.min(16,a));dx=Math.max(-14,Math.min(14,dx));dy=Math.max(-12,Math.min(12,dy));
+   const co=Math.cos(a*rad),si=Math.sin(a*rad),pivot=jaw-4;
    for(let n=0;n<8;n++){
     const [x,y]=chain[n],p=joints[n-1];
     let X=x,Y=y;
@@ -54,17 +56,21 @@ const Rig64=(()=>{
     }
     xy[i++]=X;xy[i++]=Y
    }
-   // Reject inversions even under unusual combinations of manual joint controls.
-   for(let i=0;i<idx.length;i+=3){
-    const a=idx[i]*2,b=idx[i+1]*2,c=idx[i+2]*2;
-    if((xy[b]-xy[a])*(xy[c+1]-xy[a+1])-(xy[c]-xy[a])*(xy[b+1]-xy[a+1])<2){
-     for(let q=0;q<xy.length;q++)xy[q]=uv[q]*300;
-     return false
+   // Backtrack toward the last valid frame. All neighbouring triangles share their vertices.
+   for(let pass=0;pass<8;pass++){
+    let valid=true;
+    for(let i=0;i<idx.length;i+=3){
+     const a=idx[i]*2,b=idx[i+1]*2,c=idx[i+2]*2;
+     const area=((xy[b]-xy[a])*(xy[c+1]-xy[a+1])-(xy[c]-xy[a])*(xy[b+1]-xy[a+1]))/25;
+     areas[i/3]=area;
+     if(!(area>.12)){valid=false;break}
     }
+    if(valid){previous.set(xy);return true}
+    for(let q=0;q<xy.length;q++)xy[q]=.5*(xy[q]+previous[q])
    }
-   return true
+   xy.set(previous);return false
   }
-  solve();return {solve,xy,joints,points}
+  solve();return {solve,xy,joints,points,areas}
  }
  let shared;
  function renderer(){
