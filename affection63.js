@@ -28,15 +28,7 @@ function affection63(model,type,hint,reduced,options={}){
  for(const [k,v] of Object.entries({cx:85,cy:180,rx:75,ry:7,fill:'#37142e',opacity:.21}))shadow.setAttribute(k,v);
  svg.prepend(shadow);
  const ref=body.querySelector('image').getAttribute('href');
- const eye=(id,x,y,far)=>`<g transform="translate(${x} ${y}) scale(${far?.33:1} ${far?.79:1})">
- <clipPath id="${uid+id}iris"><ellipse rx="14" ry="10.6"/></clipPath>
- <g clip-path="url(#${uid+id}iris)"><g data-gaze=""><use href="#${uid}art" transform="scale(${far?1/.33:1} ${far?1/.79:1}) translate(${-x} ${-y})"/></g></g>
- <clipPath id="${uid+id}shut"><rect data-shutter="" x="-24" y="-20" width="54" height="0"/></clipPath>
- <g data-lid="" clip-path="url(#${uid+id}shut)">
- <path d="M-19 6Q-14 -20 17 -11L26 -6Q21 3 16 9Q4 18 -19 6" fill="url(#${uid}lid)"/>
- <path d="M-16 3Q-3 13 16 2l4 -2" stroke="#432131" stroke-width="2.3" stroke-linecap="round" fill="none"/>
- <path d="M-12 7Q0 14 12 7" fill="none" stroke="${light}" stroke-width="1.6"/>
- </g></g>`;
+ const eye=(...args)=>Eyes701.markup(uid,type,...args);
  body.innerHTML=`<g transform="scale(.66666667)">
  <defs><image id="${uid}art" width="300" height="300" href="${ref}"/>
  <linearGradient id="${uid}lid" x2="0" y2="1"><stop stop-color="${dark}"/><stop offset=".62" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
@@ -54,7 +46,7 @@ function affection63(model,type,hint,reduced,options={}){
  const driver=Rig64.mount(body,type,ref,jaw,ax,ay);
  const joint=k=>body.querySelector('[data-joint="'+k+'"]');
  const neck=joint('head'),tip=joint('tail'),fin=joint('ear'),leg=joint('paw'),chest=joint('chest'),mouth=joint('mouth');
- const lids=body.querySelectorAll('[data-shutter]'),gaze=body.querySelectorAll('[data-gaze]'),tongue=body.querySelector('[data-tongue]');
+ const eyes=Eyes701.bind(body),tongue=body.querySelector('[data-tongue]');
  const magic=document.createElementNS(ns,'g');
  magic.setAttribute('aria-hidden','true');svg.append(magic);
  const spark=['M0 -7Q6 0 0 5Q-5 2 0 -7','M-5 0H5M0 -5V5M-4 -4L4 4M-4 4L4 -4','M0 5Q-8 -1 4 -6Q7 2 0 5','M0 -6L1 -1L6 0L1 1L0 6L-1 1L-6 0L-1 -1Z','M2 -6L-4 1H0L-2 6L4 -1H1Z','M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M0 -5v-2M0 5v2M-5 0h-2M5 0h2'][type];
@@ -121,8 +113,8 @@ function affection63(model,type,hint,reduced,options={}){
    action=choose(pool.filter(i=>i!==previous));previous=action;micro=now;next=now+3500+Math.random()*4900;
    if(action===11&&petting&&total<45000)voice('sneeze')
   }
-  if(now>blink+260)blink=now+2100+Math.random()*3200;
-  const blinkNow=sin(pi*clamp((now-blink)/260)),a=sin(pi*clamp((now-micro)/1050));
+  if(now>blink+299)blink=now+2100+Math.random()*3200;
+  const blinkNow=delay=>{const u=clamp((now-blink-delay)/255);return Math.sin(pi*.5*Math.min(1,u/.36,(1-u)/.52))},a=sin(pi*clamp((now-micro)/1050));
   const m=i=>action===i&&!reduced&&!ending?a:0;
   const snap=(now-rest)/1000,hit=ending?sin(pi*clamp((snap-.38)/.52)):0;
   const state=ending?'bite':!petting?(reach||now-hover<1400?'curious':'idle'):
@@ -142,7 +134,7 @@ function affection63(model,type,hint,reduced,options={}){
   dx=smooth(dx,intensity*(ending?-4+hit*dir*13:petting?dir*5:reach?-4:0),f);
   dy=smooth(dy,intensity*(ending?-2+hit*up*9:is('sleepy')?6+breath:is('touch')?-4:petting?up*3+2*laugh+(is('nuzzle')?3*sin(3*t):0):breath*.7)+m(11)*3,f);
   const shut=is('sleepy')?.99:ending&&snap>1?.84:is('purr')||is('ear')||is('nuzzle')||is('tickle')||is('enjoy')?.99+.01*breath:0;
-  closed=smooth(closed,Math.max(shut,blinkNow,m(5),m(11)),f);
+  closed=smooth(closed,Math.max(shut,m(5),m(11)),f);
   smile=smooth(smile,Math.max(hit,is('tickle')?.75+.24*laugh:is('happy')?.8:is('touch')?.5:0,m(3),m(9)),f);
   lift=smooth(lift,intensity*Math.max(m(7),reach?.9:zone==='paw'&&petting?.8:is('tickle')?.6+.3*laugh:is('ear')?.35+.28*wiggle:0),f);
   flap=smooth(flap,intensity*(is('happy')||petting&&zone==='wing'?-7-4*wiggle:is('sleepy')?4:-5*m(6)+breath),f);
@@ -177,9 +169,8 @@ function affection63(model,type,hint,reduced,options={}){
   set(wing,`rotate(${round(flap)} 90 125)`);
   set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
   set(mouth,'scale(1 '+round(smile)+')');tongue.setAttribute('opacity',round(m(2)));
-  lids.forEach((l,i)=>l.setAttribute('height',round(36*Math.max(closed,i?m(0):0))));
   const tracking=petting||is('curious')||ending;
-  gaze.forEach((g,i)=>set(g,`translate(${round(scene?.kind==='play'?scene.ball*2:tracking?dir*(i?1:2.6):m(10)*2)} ${round(tracking?up*1.8:0)})`));
+  eyes(Math.max(closed,blinkNow(0)),scene?.kind==='play'?scene.ball:tracking?dir:m(10),tracking?up:0,Math.max(closed,m(0),blinkNow(18+type*5)));
   if(scene)[angle,dx,dy,closed,smile,lift,flap,swish]=basePose;
   const magicOn=!reduced&&petting&&!ending&&(is('happy')||zone==='nose'||is('nuzzle'));
   if(magicOn||!magic.hasAttribute('display')){
@@ -192,7 +183,8 @@ function affection63(model,type,hint,reduced,options={}){
   }
  }
  if(!options.preview)frame=requestAnimationFrame(draw);
- return {driver,point,move,preview(time,c){
+ return {driver,point,move,preview(time,c,face={}){
+  eyes(face.closed||0,face.x||0,face.y||0);
   const a=c[0],l=c[2]/8;
   const ok=driver.paint({time,s:10*sin(time*2.4),edit:[0,...c.slice(3)],a,b:sin(time*2),l});
   set(neck,'rotate('+a+' 106 '+(jaw-4)+')');
