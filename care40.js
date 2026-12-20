@@ -239,12 +239,12 @@ function openBath46(i){
    const fx=document.createElement('div');fx.className='fx40 item'+i;
    fx.innerHTML='<img src="'+asset+'" alt="">'+Array.from({length:7},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
    model.append(fx);setTimeout(()=>fx.remove(),850);
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   if(i!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
     model.animate([{scale:'1'},{scale:i===6?'1.05':'1.04 .94',offset:.45},{scale:'1'}],{duration:380});
   }
   function apply(i){
    if(mode!=='eat'||!kitchen.eat(i))return;
-   sound62.play('yum');
+   sound62.play('yum');Life65.pulse('chew',1280,kitchen.liked(i));
    const reply=line(kitchen.liked(i)?'fav':full()?'fed':'bite');
    if(full())main(reply+' Следующий раз '+kitchen.next()+'.');
    else food(reply);
@@ -269,10 +269,10 @@ function openBath46(i){
    [120000,'snap56']
   ];
   let elapsed=0,phase=0,stroke=null,moved=false,lastHeart=0;
-  let rig=null;
+  let rig=null;const bond=Memory70.start(pet);
   function love(){
    if(Date.now()<restUntil){if(!model.querySelector('.bite56'))hint.textContent='Дай мне ещё немного отдохнуть.';return false}
-   stage('love','Погладь меня пальцем по голове или спинке.');
+   stage('love',bond.intro);
    topic='love';rig=affection63(model,pet.type,hint,reduced);
    model.setAttribute('aria-label','Погладь меня пальцем или клавишами со стрелками');
    cleanup=()=>{if(elapsed>=120000)elapsed=phase=lastHeart=0;rig?.destroy();rig=null;stroke=null;model.querySelectorAll('.heart55').forEach(n=>n.remove())};
@@ -281,7 +281,7 @@ function openBath46(i){
   function petFor(ms,x,y,area="head"){
    if(mode!=='love'||document.hidden||ms<=0)return;
    if(elapsed>=120000||!rig)return;
-   elapsed+=ms;rig.move(elapsed,x,y,area);
+   bond.add(area,ms);elapsed+=ms;rig.move(elapsed,x,y,area);
    if(!reduced&&elapsed>=lastHeart){
     lastHeart=elapsed+1450;
     const heart=document.createElement('span');
@@ -293,7 +293,7 @@ function openBath46(i){
    const [at,words]=phrases55[phase++];
    const phrase=typeof words==="string"?draw49(words,quips56):words[Math.floor(Math.random()*words.length)];
    if(at===15000){
-    if(!state.love&&currentDay26()){state.love=true;save()}
+    if(!state.love&&currentDay26()){state.love=true;bond.remember();save()}
     const done=list.querySelector('button');done.textContent='Готово ✓';done.removeAttribute('aria-label');
     if(!reduced)hint.animate([{opacity:.7},{opacity:1}],{duration:350})
    }
@@ -302,7 +302,7 @@ function openBath46(i){
     ignoreRelease=true;stroke=null;topic="";hint.textContent=phrase;
     rig.finish(()=>main(phrase));return
    }
-   hint.textContent=phrase
+   hint.textContent=at===11000?Memory70.traits[pet.type][2]:phrase
   }
   model.onclick=e=>{
    if(mode==='bath'||(ignoreRelease&&e.detail))return;
@@ -350,7 +350,7 @@ function openBath46(i){
    rack.append(b);
    b.onclick=event=>{
     if(dragged&&event.detail)return;
-    topic='';delete hint.dataset.topic;selected=i;
+    topic='';delete hint.dataset.topic;selected=i;Life65.pulse('taste',650);
     list.querySelectorAll('button').forEach(x=>x.classList.toggle('chosen40',x===b));
     hint.textContent=kitchen.names[i]+' · Теперь коснись дракончика';
     model.setAttribute('aria-label','Угостить · '+kitchen.names[i])
@@ -471,12 +471,15 @@ function openBath46(i){
     if(anchor){
      const dt=stamp-last,distance=Math.hypot(p.x-anchor.x,p.y-anchor.y);
      if(distance<.002)return;
-     if(dt>0&&dt<=100)time+=Math.min(dt,distance*4500)
+     if(dt>0&&dt<=100){
+      time+=Math.min(dt,distance*4500);
+      Life65.pulse(['soap','rinse','dry'][step],420,p.x)
+     }
     }
     last=stamp;drawAt(p);
     if(time>=duration[step]){
      stop();time=0;
-     if(++step===3){state.clean=true;save();sound62.play('splash');main(line('clean'))}
+     if(++step===3){state.clean=true;save();sound62.play('splash');Life65.pulse('fresh',1400);main(line('clean'))}
      else guide()
     }
    }
@@ -520,7 +523,7 @@ function openBath46(i){
    const target=()=>reduced?0:[.14,.47,-.04][count];
    const center=()=>50+target()*38;
    function draw(){
-    arena.style.setProperty('--aim',center()+'%');
+    Life65.aim(pos);arena.style.setProperty('--aim',center()+'%');
     ball.style.left=(50+pos*38)+'%';ball.style.top='80%';
     ball.style.transform=reduced?'none':'rotate('+(pos*155)+'deg)';
     lane.classList.toggle('ready46',Math.abs(pos-target())<=.29);
@@ -528,7 +531,7 @@ function openBath46(i){
    }
    function throwBall(){
     if(flight||mode!=='play'||drag!==null||!panel.hidden)return;
-    tries++;flight=performance.now();hit=Math.abs(pos-target())<=.29;
+    tries++;Life65.pulse('flight',750,pos);flight=performance.now();hit=Math.abs(pos-target())<=.29;
     shoot.disabled=true;ball.disabled=true;
    }
    ball.onclick=throwBall;
@@ -589,10 +592,11 @@ function openBath46(i){
       flight=0;ball.disabled=shoot.disabled=false;ball.style.zIndex='4';
       if(hit){
        count++;streak++;
-       if(count===3){state.play=true;sound62.play('win');kitchen.sync();save();main(line('win')+' Бросков: '+tries);return}
-       if(!reduced)model.querySelector('svg')?.animate([{transform:'translateY(0)'},{transform:'translateY(-11%)'},{transform:'translateY(0)'}],{duration:420});
+       if(count===3){state.play=true;sound62.play('win');Life65.pulse('win',1400);kitchen.sync();save();main(line('win')+' Бросков: '+tries);return}
+       Life65.pulse('basket',760);
+       if(!reduced)model.querySelector('svg')?.animate([{transform:'translateY(0)'},{transform:'translateY(-10%)',offset:.46},{transform:'translateY(0)'}],{duration:560,easing:'ease-in-out'});
        say(streak>1?'Два подряд! Ещё один!':line('hit')+' Ещё раз')
-      }else{streak=0;say(line('miss')+' Целься в зелёную зону')}
+      }else{streak=0;Life65.pulse('miss',900);say(line('miss')+' Целься в зелёную зону')}
       dir=tries%2?-1:1;pos=-dir*(reduced?.75:1);draw()
      }
     }else if(!reduced&&!document.hidden&&!drag&&panel.hidden){

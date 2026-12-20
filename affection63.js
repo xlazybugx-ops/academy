@@ -9,9 +9,9 @@ const portraits63=[
  [92,96,51,89,61,113,128,129,99,185,225,'#ffe68b','#ee9c24']
 ];
 let serial63Love=0;
-function affection63(model,type,hint,reduced){
+function affection63(model,type,hint,reduced,options={}){
  const svg=model.querySelector('svg[data-model]'),body=svg.querySelector('[data-layer=body]');
- svg.dataset.emotion='idle';
+ if(!options.scene)svg.dataset.emotion='idle';
  const uid='pet63-'+(++serial63Love)+'-',ns=svg.namespaceURI;
  const [ex,ey,fx,fy,mx,my,jaw,ax,ay,tx,ty,light,dark]=portraits63[type];
  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(n,b)),sin=Math.sin,pi=Math.PI;
@@ -28,17 +28,11 @@ function affection63(model,type,hint,reduced){
  for(const [k,v] of Object.entries({cx:85,cy:180,rx:75,ry:7,fill:'#37142e',opacity:.21}))shadow.setAttribute(k,v);
  svg.prepend(shadow);
  const ref=body.querySelector('image').getAttribute('href');
- // Independent, overlapping joints. Keep the unmodified colour filter on the parent.
- const head='M0 0H212V'+(jaw+23)+'H'+(ax+9)+'L'+(ax-8)+' '+(jaw-5)+'Q94 '+(jaw+6)+' 65 '+(jaw-1)+'H0Z';
- const tail='M'+tx+' '+ty+' Q'+(tx+21)+' '+(ty+8)+' '+(tx+4)+' 300H300V122H219Z';
- const ear='M'+ax+' '+ay+'l-5 -'+(ay-67)+'L193 40V154L'+(ax+6)+' '+(ay+27)+'Z';
- const paw='M103 211 Q101 236 69 255L61 290H119L124 252Q122 241 140 217Z';
- const clip=(id,d)=>'<clipPath id="'+uid+id+'"><path d="'+d+'"/></clipPath>';
- const part=(id,c)=>'<g data-joint="'+id+'"><use href="#'+uid+'art" clip-path="url(#'+uid+c+')"/></g>';
  const eye=(id,x,y,far)=>`<g transform="translate(${x} ${y}) scale(${far?.33:1} ${far?.79:1})">
  <clipPath id="${uid+id}iris"><ellipse rx="14" ry="10.6"/></clipPath>
  <g clip-path="url(#${uid+id}iris)"><g data-gaze=""><use href="#${uid}art" transform="scale(${far?1/.33:1} ${far?1/.79:1}) translate(${-x} ${-y})"/></g></g>
- <g data-lid="" opacity="0">
+ <clipPath id="${uid+id}shut"><rect data-shutter="" x="-24" y="-20" width="54" height="0"/></clipPath>
+ <g data-lid="" clip-path="url(#${uid+id}shut)">
  <path d="M-19 6Q-14 -20 17 -11L26 -6Q21 3 16 9Q4 18 -19 6" fill="url(#${uid}lid)"/>
  <path d="M-16 3Q-3 13 16 2l4 -2" stroke="#432131" stroke-width="2.3" stroke-linecap="round" fill="none"/>
  <path d="M-12 7Q0 14 12 7" fill="none" stroke="${light}" stroke-width="1.6"/>
@@ -46,25 +40,21 @@ function affection63(model,type,hint,reduced){
  body.innerHTML=`<g transform="scale(.66666667)">
  <defs><image id="${uid}art" width="300" height="300" href="${ref}"/>
  <linearGradient id="${uid}lid" x2="0" y2="1"><stop stop-color="${dark}"/><stop offset=".62" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
- ${clip('face',head)}${clip('tail',tail)}${clip('ear',ear)}${clip('paw',paw)}
- ${clip('torso',`M0 ${jaw+10} H79V${jaw+2}H${ax-11}L${ax-5} ${jaw+26}H207V${ty-3}H${tx+3}Q${tx+24} ${ty+8} ${tx+7} 300H117L120 262Q112 259 87 252L69 272V300H0Z`)}
- ${clip('chest','M65 154Q88 129 125 142L143 193L113 227Q85 237 60 196Z')}
- ${clip('throat',`M80 ${jaw+4}h${ax-92}v21H80Z`)}
  </defs>
- ${part('tail','tail')}${part('torso','torso')}
- <g transform="translate(0 -8)"><use href="#${uid}art" clip-path="url(#${uid}throat)"/></g>
- ${part('chest','chest')}${part('paw','paw')}
- <g data-joint="head"><use href="#${uid}art" clip-path="url(#${uid}face)"/>
- ${type===1?'':part('ear','ear')}
+ <image data-fallback="" href="${ref}" width="300" height="300"/>
+ <foreignObject width="300" height="300" pointer-events="none"></foreignObject>
+ <g data-joint="tail"/><g data-joint="paw"/>
+ <g data-joint="head">
  ${eye('near',ex,ey,false)}${eye('far',fx,fy,true)}
  <g transform="translate(${mx} ${my})"><g data-joint="mouth">
  <path fill="#763042" d="M-13 1Q-6 -1 0 0T13 -2Q1 13 -13 1"/>
  <path fill="#f58983" d="M-7 4Q0 0 7 3Q1 9 -7 4"/></g>
  <path data-tongue="" fill="#ff948b" d="M-6 2Q-8 -10 0 -7Q6 -4 3 2Z" opacity="0"/>
  </g></g></g>`;
+ const driver=Rig64.mount(body,type,ref,jaw,ax,ay);
  const joint=k=>body.querySelector('[data-joint="'+k+'"]');
  const neck=joint('head'),tip=joint('tail'),fin=joint('ear'),leg=joint('paw'),chest=joint('chest'),mouth=joint('mouth');
- const lids=body.querySelectorAll('[data-lid]'),gaze=body.querySelectorAll('[data-gaze]'),tongue=body.querySelector('[data-tongue]');
+ const lids=body.querySelectorAll('[data-shutter]'),gaze=body.querySelectorAll('[data-gaze]'),tongue=body.querySelector('[data-tongue]');
  const magic=document.createElementNS(ns,'g');
  magic.setAttribute('aria-hidden','true');svg.append(magic);
  const spark=['M0 -7Q6 0 0 5Q-5 2 0 -7','M-5 0H5M0 -5V5M-4 -4L4 4M-4 4L4 -4','M0 5Q-8 -1 4 -6Q7 2 0 5','M0 -6L1 -1L6 0L1 1L0 6L-1 1L-6 0L-1 -1Z','M2 -6L-4 1H0L-2 6L4 -1H1Z','M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M0 -5v-2M0 5v2M-5 0h-2M5 0h2'][type];
@@ -121,7 +111,7 @@ function affection63(model,type,hint,reduced){
  function draw(now){
   if(!active||!model.isConnected)return;
   frame=requestAnimationFrame(draw);
-  if(document.hidden||now-last<(reduced?80:15))return;
+  if(document.hidden||now-last<(reduced?80:options.scene?32:15))return;
   const dt=Math.min(100,now-last),f=1-Math.exp(-dt/86),t=(now-start)/1000;
   last=now;
   const pause=now-touch,petting=pause<430,reach=total>15000&&pause>1100&&pause<2750&&total<90000;
@@ -139,9 +129,12 @@ function affection63(model,type,hint,reduced){
    total>=90000?'enough':total>=60000?'sleepy':now-since<850&&total<850?'touch':
    zone==='belly'?'tickle':zone==='ear'?'ear':total>=45000?'nuzzle':total>=30000?'happy':
    total>=15000?'purr':total>=3000?'enjoy':'curious';
-  if(svg.dataset.emotion!==state)svg.dataset.emotion=state;
+  const scene=options.scene?.(now);
+  if(scene){if(svg.dataset.life!==scene.name)svg.dataset.life=scene.name}
+  else if(svg.dataset.emotion!==state)svg.dataset.emotion=state;
   const is=s=>state===s,dir=clamp((px-91)/68,-1,1),up=clamp((py-108)/70,-1,1);
-  const breath=sin(t*1.65),wiggle=sin(t*4.6),laugh=is('tickle')?sin(t*12):0;
+  const [pace,energy]=Memory70.traits[type];
+  const breath=sin(t*1.65*pace),wiggle=sin(t*4.6*pace),laugh=is('tickle')?sin(t*12):0;
   const intensity=reduced?0:1;
   const tilt=is('ear')?12+2*wiggle:is('enough')?(total>=110000?10:6):is('sleepy')?-6+1.5*breath:is('nuzzle')?6*sin(t*3):
     ending?(snap>1?10:6-11*hit):zone==='chin'&&petting?7:zone==='tail'&&petting?8:(petting||is('curious'))?dir*4-up*3:0;
@@ -153,20 +146,41 @@ function affection63(model,type,hint,reduced){
   smile=smooth(smile,Math.max(hit,is('tickle')?.75+.24*laugh:is('happy')?.8:is('touch')?.5:0,m(3),m(9)),f);
   lift=smooth(lift,intensity*Math.max(m(7),reach?.9:zone==='paw'&&petting?.8:is('tickle')?.6+.3*laugh:is('ear')?.35+.28*wiggle:0),f);
   flap=smooth(flap,intensity*(is('happy')||petting&&zone==='wing'?-7-4*wiggle:is('sleepy')?4:-5*m(6)+breath),f);
-  swish=smooth(swish,intensity*(is('enough')?9*sin(6*t):petting&&zone==='tail'?-10+3*wiggle:2*sin(t*2.2)-6*m(8)),f);
+  swish=smooth(swish,intensity*(is('enough')?9*sin(6*t):petting&&zone==='tail'?-10+3*wiggle:2*energy*sin(t*2.2*pace)-6*m(8)),f);
+  const basePose=scene&&[angle,dx,dy,closed,smile,lift,flap,swish];
+  if(scene){
+   const {name,phase:u,value}=scene,arc=sin(u*pi);
+   if(name==='wake'){closed=1-u;smile=arc;angle=6*arc;flap=-9*arc;lift=.7*arc;dy=-4*arc}
+   if(name==='play')angle=4*scene.ball;
+   if(name==='flight'){angle=4*value+6*arc;dy=-4*arc;lift=arc}
+   if(name==='basket'||name==='win'){flap=-9*arc;smile=arc;lift=arc;swish=8*arc}
+   if(name==='miss'){angle=-5*arc;closed=.85*arc;dy=3*arc}
+   if(name==='soap'){angle=6*(value-.5);smile=.6;closed=.65}
+   if(name==='rinse'){angle=3;closed=1;dy=2}
+   if(name==='dry'){angle=5*sin(14*t);closed=.88;smile=.5}
+   if(name==='fresh'){angle=arc*7*sin(17*t);swish=8*arc;smile=arc}
+   if(name==='taste'){angle=6*arc;dy=-2*arc;smile=.4*arc}
+   if(name==='chew'){
+    const chew=(1-Math.cos(6*pi*u))/2;
+    smile=arc*(.2+.8*chew);dy=arc*(4*chew-2);angle=arc*(3-5*chew);
+    closed=Math.max(closed,arc*(value?.98:.56));swish+=arc*(value?7:3)
+   }
+   if(name==='greet'){angle+=4*arc;smile=Math.max(smile,.52*arc);swish+=5*arc*energy;lift=.7*arc*energy}
+  }
   const pose=(scale)=>`translate(${round(dx*scale)} ${round(dy*scale)}) rotate(${round(angle)} ${106*scale} ${(jaw-4)*scale})`;
-  set(neck,pose(1));for(const g of hats)set(g,pose(2/3));
-  set(fin,`rotate(${round(intensity*(m(1)*7+wiggle*(is('ear')?4:1)))} ${ax} ${ay})`);
-  set(tip,`rotate(${round(swish)} ${tx} ${ty})`);
   const chestY=intensity*(breath*1.5+(is('purr')?.48*sin(61*t):0)+laugh);
-  set(chest,`translate(0 ${round(chestY)})`);
+  const ok=driver.paint({a:angle,dx,dy,s:swish,time:t,e:intensity*(m(1)*7+wiggle*(is('ear')?4:1)),b:chestY,l:lift});
+  if(!ok)angle=dx=dy=lift=0;
+  set(neck,pose(1));for(const g of hats)set(g,pose(2/3));
+  set(tip,`rotate(${round(swish*.45)} ${tx} ${ty})`);
   clothes.forEach((g,i)=>set(g,`translate(0 ${round(chestY*.55)}) rotate(${round(angle*(i===1?.36:.09))} 68 98)`));
   set(wing,`rotate(${round(flap)} 90 125)`);
-  set(leg,`rotate(${round(lift*12)} 114 218)`);set(boot,`rotate(${round(lift*12)} 76 145.33)`);
+  set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
   set(mouth,'scale(1 '+round(smile)+')');tongue.setAttribute('opacity',round(m(2)));
-  lids.forEach((l,i)=>l.setAttribute('opacity',round(Math.max(closed,i?m(0):0))));
+  lids.forEach((l,i)=>l.setAttribute('height',round(36*Math.max(closed,i?m(0):0))));
   const tracking=petting||is('curious')||ending;
-  gaze.forEach((g,i)=>set(g,`translate(${round(tracking?dir*(i?1:2.6):m(10)*2)} ${round(tracking?up*1.8:0)})`));
+  gaze.forEach((g,i)=>set(g,`translate(${round(scene?.kind==='play'?scene.ball*2:tracking?dir*(i?1:2.6):m(10)*2)} ${round(tracking?up*1.8:0)})`));
+  if(scene)[angle,dx,dy,closed,smile,lift,flap,swish]=basePose;
   const magicOn=!reduced&&petting&&!ending&&(is('happy')||zone==='nose'||is('nuzzle'));
   if(magicOn||!magic.hasAttribute('display')){
    magic.setAttribute('display',magicOn?'inline':'none');
@@ -177,12 +191,19 @@ function affection63(model,type,hint,reduced){
    })
   }
  }
- frame=requestAnimationFrame(draw);
- return {point,move,finish(done){
+ if(!options.preview)frame=requestAnimationFrame(draw);
+ return {driver,point,move,preview(time,c){
+  const a=c[0],l=c[2]/8;
+  const ok=driver.paint({time,s:10*sin(time*2.4),edit:[0,...c.slice(3)],a,b:sin(time*2),l});
+  set(neck,'rotate('+a+' 106 '+(jaw-4)+')');
+  hats.forEach(g=>set(g,'rotate('+a+' 70.666 '+(jaw-4)*2/3+')'));
+  set(wing,'rotate('+c[1]+' 90 125)');set(boot,'translate('+(-4*l)+' '+(-10*l/3)+')');
+  return ok
+ },finish(done){
   ending=true;rest=performance.now();timer=setTimeout(()=>voice('nip',true),510);
   const end=setTimeout(done,1650);this.cancel=()=>clearTimeout(end)
  },destroy(){
   active=false;this.cancel?.();clearTimeout(timer);cancelAnimationFrame(frame);
-  model.removeEventListener('pointermove',look);sound62.stop()
+  model.removeEventListener('pointermove',look);if(!options.scene&&!options.preview)sound62.stop()
  }}
 }

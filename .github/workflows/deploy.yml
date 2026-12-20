@@ -31,6 +31,9 @@ jobs:
       - run: node tests/kitchen58.cjs
       - run: node tests/sound62.cjs
       - run: node tests/affection63.cjs
+      - run: node tests/mesh64.cjs
+      - run: node tests/life70.cjs
+      - run: node tests/silhouette70.cjs
       - name: Prepare static site
         run: |
           mkdir /tmp/academy-site

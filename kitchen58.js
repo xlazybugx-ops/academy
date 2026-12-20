@@ -118,6 +118,7 @@ function kitchen58(pet,state){
     for(const i of pair)data.stock[i]--;
     data.stock[recipe]++;save();sound62.play('ready');
     screen(v,'Готово!',back,titleBar()+'<div class="platter58">'+image(recipe)+'</div><button class="go58">'+(full()?'В запасы':'Угостить дракона')+'</button>');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.querySelector('.platter58 img')?.animate([{transform:'translateY(14px) rotate(-6deg)',opacity:.35},{transform:'translateY(-4px) rotate(2deg)',offset:.7},{transform:'none',opacity:1}],{duration:420});
     root.querySelector('.go58').onclick=()=>full()?back():serve(recipe)
    }
   }
