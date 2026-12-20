@@ -1,6 +1,6 @@
 // Only the visible pet owns the mesh. Preview cards remain static.
 const Life65=(()=>{
- let ball=0,active=null,kind='',current=null,react=null;
+ let suspended=false,ball=0,active=null,kind='',current=null,react=null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const allowed=new Set(['home','main','eat','bath','play']);
  function pulse(name,duration=1100,value=1){
@@ -12,6 +12,7 @@ const Life65=(()=>{
   return {kind,ball,name:react?.name||kind,phase:react?Math.max(0,u):0,value:react?.value||0}
  }
  function sync(){
+  if(suspended)return;
   const v=document.getElementById('view');
   const box=v?.querySelector('.space9 .model8'),svg=box?.querySelector('svg[data-model]');
   const next=box?.closest('.space9').dataset.activity||(v?.dataset.page==='home'?'home':'');
@@ -36,5 +37,5 @@ const Life65=(()=>{
   reduced.addEventListener('change',()=>{current=null;sync()});sync()
  }
  window.addEventListener('DOMContentLoaded',start,{once:true});
- return {pulse,sample,allowed,aim(x){ball=x}}
+ return {pulse,sample,allowed,suspend(){suspended=true;active?.destroy();active=current=null},resume(){suspended=false;sync()},aim(x){ball=x}}
 })();
