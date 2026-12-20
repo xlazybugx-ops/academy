@@ -11,6 +11,7 @@ const portraits63=[
 let serial63Love=0;
 function affection63(model,type,hint,reduced,options={}){
  const svg=model.querySelector('svg[data-model]'),body=svg.querySelector('[data-layer=body]');
+ const original=options.scene?svg.innerHTML:null;
  if(!options.scene)svg.dataset.emotion='idle';
  const uid='pet63-'+(++serial63Love)+'-',ns=svg.namespaceURI;
  const [ex,ey,fx,fy,mx,my,jaw,ax,ay,tx,ty,light,dark]=portraits63[type];
@@ -31,7 +32,7 @@ function affection63(model,type,hint,reduced,options={}){
  const eye=(...args)=>Eyes701.markup(uid,type,...args);
  body.innerHTML=`<g transform="scale(.66666667)">
  <defs><image id="${uid}art" width="300" height="300" href="${ref}"/>
- <linearGradient id="${uid}lid" x2="0" y2="1"><stop stop-color="${dark}"/><stop offset=".62" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+ <linearGradient id="${uid}lid" gradientUnits="userSpaceOnUse" x1="0" y1="-17" x2="0" y2="16"><stop stop-color="${dark}"/><stop offset=".62" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
  </defs>
  <image data-fallback="" href="${ref}" width="300" height="300"/>
  <foreignObject width="300" height="300" pointer-events="none"></foreignObject>
@@ -156,16 +157,16 @@ function affection63(model,type,hint,reduced,options={}){
    const {name,phase:u,value}=scene,arc=sin(u*pi);
    if(name==='wake'){closed=1-u;smile=arc;angle=6*arc;flap=-9*arc;lift=.7*arc;dy=-4*arc}
    if(name==='play')angle=4*scene.ball;
-   if(name==='flight'){angle=4*value+6*arc;dy=-4*arc;lift=arc}
+   if(name==='flight'){angle=4*value+6*arc;dy=-4*arc;lift=arc;swish+=energy*5*arc;flap=-6*arc}
    if(name==='basket'||name==='win'){flap=-9*arc;smile=arc;lift=arc;swish=8*arc}
    if(name==='miss'){angle=-5*arc;closed=.85*arc;dy=3*arc}
-   if(name==='soap'){angle=6*(value-.5);smile=.6;closed=.65}
+   if(name==='soap'){angle=6*(value-.5);smile=.6;closed=.65;lift=.25+.2*wiggle}
    if(name==='rinse'){angle=3;closed=1;dy=2}
-   if(name==='dry'){angle=5*sin(14*t);closed=.88;smile=.5}
+   if(name==='dry'){angle=5*sin(14*t);closed=.88;smile=.5;swish=5*sin(14*t-.85)}
    if(name==='fresh'){angle=arc*7*sin(17*t);swish=8*arc;smile=arc}
    if(name==='taste'){angle=6*arc;dy=-2*arc;smile=.4*arc}
    if(name==='chew'){
-    const chew=(1-Math.cos(6*pi*u))/2;
+    const chew=(1-Math.cos(6*pi*clamp((u-.22)/.78)))/2;
     smile=arc*(.2+.8*chew);dy=arc*(4*chew-2);angle=arc*(3-5*chew);
     closed=Math.max(closed,arc*(value?.98:.56));swish+=arc*(value?7:3)
    }
@@ -174,7 +175,7 @@ function affection63(model,type,hint,reduced,options={}){
   const pose=(scale)=>`translate(${round(dx*scale)} ${round(dy*scale)}) rotate(${round(angle)} ${106*scale} ${(jaw-4)*scale})`;
   const chestY=intensity*(breath*1.5+(is('purr')?.48*sin(61*t):0)+laugh);
   const ok=driver.paint({a:angle,dx,dy,s:swish,time:t,e:intensity*(m(1)*7+wiggle*(is('ear')?4:1)),b:chestY,l:lift});
-  if(!ok)angle=dx=dy=lift=0;
+  if(!ok){if(body.querySelector('[data-fallback]').style.display==='none')return;angle=dx=dy=lift=0}
   set(neck,pose(1));for(const g of hats)set(g,pose(2/3));
   set(tip,`rotate(${round(swish*.45)} ${tx} ${ty})`);
   lag=smooth(lag,angle,1-Math.exp(-dt/(delay+35)));sway=smooth(sway,lag,1-Math.exp(-dt/190));
@@ -183,7 +184,7 @@ function affection63(model,type,hint,reduced,options={}){
   set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
   set(mouth,'scale(1 '+round(smile)+')');tongue.setAttribute('opacity',round(m(2)));
   const tracking=petting||is('curious')||ending;
-  eyes(Math.max(closed,blinkNow(0)),scene?.kind==='play'?scene.ball:tracking?dir:m(10),tracking?up:0,Math.max(closed,m(0),blinkNow(18+type*5)));
+  eyes(Math.max(closed,blinkNow(0)),scene?.kind==='play'?scene.ball:tracking?dir:m(10),scene?.name==='flight'?-sin(pi*scene.phase):scene?.name==='taste'?.8:tracking?up:0,Math.max(closed,m(0),blinkNow(18+type*5)));
   if(scene)[angle,dx,dy,closed,smile,lift,flap,swish]=basePose;
   const magicOn=!reduced&&petting&&!ending&&(is('happy')||zone==='nose'||is('nuzzle'));
   if(magicOn||!magic.hasAttribute('display')){
@@ -202,6 +203,7 @@ function affection63(model,type,hint,reduced,options={}){
  },preview(time,c,face={}){
   eyes(face.closed||0,face.x||0,face.y||0);
   const a=c[0],l=c[2]/8;
+  set(mouth,'scale(1 '+(face.smile||0)+')');
   const ok=driver.paint({time,s:10*sin(time*2.4),edit:[0,...c.slice(3)],a,b:sin(time*2),l});
   set(neck,'rotate('+a+' 106 '+(jaw-4)+')');
   hats.forEach(g=>set(g,'rotate('+a+' 70.666 '+(jaw-4)*2/3+')'));
@@ -211,6 +213,7 @@ function affection63(model,type,hint,reduced,options={}){
   ending=true;rest=performance.now();timer=setTimeout(()=>voice('nip',true),510);
   const end=setTimeout(done,1650);this.cancel=()=>clearTimeout(end)
  },destroy(){
+  if(active&&original&&svg.isConnected){svg.innerHTML=original;delete svg.dataset.life}
   active=false;this.cancel?.();clearTimeout(timer);cancelAnimationFrame(frame);
   model.removeEventListener('pointermove',look);if(!options.scene&&!options.preview)sound62.stop()
  }}

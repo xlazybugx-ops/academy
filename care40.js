@@ -239,6 +239,14 @@ function openBath46(i){
    const fx=document.createElement('div');fx.className='fx40 item'+i;
    fx.innerHTML='<img src="'+asset+'" alt="">'+Array.from({length:7},(_,k)=>'<i style="--k:'+k+'"></i>').join('');
    model.append(fx);setTimeout(()=>fx.remove(),850);
+   if(i===0&&!reduced){
+    const food=fx.firstChild,svg=model.querySelector('svg[data-model]'),r=model.getBoundingClientRect();
+    const [x,y]=portraits63[pet.type].slice(4,6);
+    const target=new DOMPoint(x*2/3,y*2/3).matrixTransform(svg.getScreenCTM());
+    const end='translate('+(target.x-r.left-r.width/2)+'px,'+(target.y-r.top-r.height*.53)+'px)';
+    food.style.animation='none';
+    food.animate([{transform:'translate(18%,55%) scale(.94)'},{transform:end+' scale(.44)',offset:.8},{transform:end+' scale(.08)',opacity:0}],{duration:380,fill:'forwards'})
+   }
    if(i!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
     model.animate([{scale:'1'},{scale:i===6?'1.05':'1.04 .94',offset:.45},{scale:'1'}],{duration:380});
   }

@@ -144,9 +144,10 @@ const Rig64=(()=>{
   const draw=t=>{
    if(!live||!img.isConnected||canvas.parentNode!==img.parentNode)return;
    frame=requestAnimationFrame(draw);
-   if(document.hidden||t-prev<45)return;
+   if(r.g.isContextLost()){img.style.visibility='';canvas.remove();return}
+   if(document.hidden||t-prev<32)return;
    prev=t;
-   const wave=(1-Math.cos(t/760))*.5;
+   const wave=(1-Math.cos(t/760))*.5*(.92+.08*Math.sin(t/1900));
    for(let i=0;i<uv.length;i+=2){
     const x=uv[i],y=uv[i+1];
     const quilt=Math.exp(-((x-.61)**2*24+(y-.45)**2*5));

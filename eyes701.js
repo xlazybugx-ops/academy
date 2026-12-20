@@ -19,9 +19,9 @@ const Eyes701=(()=>{
    if(u<.005)return;
    const [upper,lower,line]=lid.children;
    const edge='M-17 8Q-4 '+(15-44*v)+' 18 2';
-   upper.setAttribute('d',edge+'L33 -7Q24 -6 19 -12Q-10 -25 -17 8Z');
-   lower.setAttribute('d','M-17 8Q-4 '+(15+9*v)+' 18 2Q5 23 -17 8Z');
-   line.setAttribute('d',edge+'l5 -3');
+   upper.setAttribute('d',edge+'L33 -8Q24 -6 19 -13C3 -24 -14 -16 -17 8Z');
+   lower.setAttribute('d','M-17 8Q-4 '+(15+13*v)+' 18 2L27 -5C21 12 7 22 -17 8Z');
+   line.setAttribute('d',edge+'q5 -3 9 -5');
    lid.setAttribute('opacity',Math.min(1,u*7))
   })
  }
