@@ -140,7 +140,7 @@ window.Trials7=(()=>{
   const undoButton=r.querySelector('.undo13');if(undoButton){undoButton.hidden=g.done;undoButton.disabled=!g.picked.length}
   const wallet=document.querySelector('.wallet10 [aria-label="Кристаллы"]');if(wallet){const last=wallet.lastChild;if(last?.nodeType===3)last.nodeValue=String(room9().gems)}
  }
- function win(){if(!g||g.done)return;g.done=true;g.msg=awardTrial7();cancel();paint();const badge=root()?.querySelector('.prize13');if(badge){badge.textContent=prize43();badge.setAttribute('aria-label',prize43())}}
+ function win(){if(!g||g.done)return;g.done=true;g.msg=awardTrial7();if(!g.msg.startsWith('+'))sound62.play('win');cancel();paint();const badge=root()?.querySelector('.prize13');if(badge){badge.textContent=prize43();badge.setAttribute('aria-label',prize43())}}
  function later(fn,ms){const id=g.serial;cancel();timer=setTimeout(()=>{if(g&&g.serial===id){timer=0;fn()}},ms)}
  function choose(j){
   if(!Number.isInteger(j)||!g||j<0||j>=count()||g.done||g.failed||g.pending||g.lock)return;

@@ -63,7 +63,7 @@ furniturePage11=function(){
  return card11(name,id==='showcase'?'Для будущих наград. Отделка меняется вместе с комнатой. Заменяет дерево или полку.':'Один предмет в каждой зоне. Новый вариант заменит прежний; все покупки останутся в шкафу.',m.bought[id]?'Предмет уже твой':cost+' кристаллов',short?"go62('games')":`furnish9('${id}')`,short?'Заработать кристаллы':m.placed[id]?'Убрать в шкаф':m.bought[id]?'Поставить':'Купить и поставить · '+cost+' крист.')+pager11(cursor11,rows.length,"open11('furniture',")+action11(beds29.includes(id)?'Другая кровать':'Кровати',"open11('furniture',"+Object.keys(furniture9).indexOf(beds29[(beds29.indexOf(id)+1)%beds29.length])+")")+(id==='showcase'?'':action11('Витрина наград',"open11('furniture',"+Object.keys(furniture9).indexOf('showcase')+")"))+action11('Отделка комнаты',"open11('room24')");
 };
 const sleepBefore24=sleep9;
-sleep9=function(){const m=room9(),active=layout24(m.placed,db.pet6.equipped);if(!Object.keys(active).some(id=>slot24(id)==='bed')||!age63()||db.pet6.type==null)return;m.sleep=!m.sleep;if(m.sleep)m.rest=today;save();show8('day',m.sleep?'Сладких снов…':'Доброе утро!')};
+sleep9=function(){const m=room9(),active=layout24(m.placed,db.pet6.equipped);if(!Object.keys(active).some(id=>slot24(id)==='bed')||!age63()||db.pet6.type==null)return;m.sleep=!m.sleep;sound62.play(m.sleep?'sleep':'hello');if(m.sleep)m.rest=today;save();show8('day',m.sleep?'Сладких снов…':'Доброе утро!')};
 
 const contentBefore24=content11;
 content11=function(){

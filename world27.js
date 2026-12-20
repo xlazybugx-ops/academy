@@ -22,6 +22,7 @@ daily8=function(){
  const pager=list.querySelector('.pager11'),title=list.querySelector('h1');
  if(pager&&title){pager.querySelector('span').replaceChildren(title);list.prepend(pager)}
  }
+ if(focus11==='menu')sound62.menu(v.querySelector('.hud7'));
  if(focus11==='menu'||focus11==='tasks'){
  const card=list.querySelector('.card11');
  if(card){card.classList.add('tiles27');const icons=focus11==='menu'?['book','ball','crown','nest','chest-gold','lantern']:['book','lantern','star','nest'];

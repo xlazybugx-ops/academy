@@ -145,6 +145,7 @@ function openBath46(i){
   const home=v.querySelector('.hud7 button');
   home.hidden=false;
   home.nextElementSibling.after(home);
+  sound62.play('hello');
   const dressed=model.innerHTML,src=i=>'assets/care/'+i+'.webp';
   const state=pet.care40?.day===today?pet.care40:(pet.care40={day:today,bites:0});
   const kitchen=kitchen58(pet,state),full=kitchen.full;
@@ -243,6 +244,7 @@ function openBath46(i){
   }
   function apply(i){
    if(mode!=='eat'||!kitchen.eat(i))return;
+   sound62.play('yum');
    const reply=line(kitchen.liked(i)?'fav':full()?'fed':'bite');
    if(full())main(reply+' Следующий раз '+kitchen.next()+'.');
    else food(reply);
@@ -293,6 +295,7 @@ function openBath46(i){
   }
   function petFor(ms,x,y){
    if(mode!=='love'||document.hidden||ms<=0)return;
+   if(elapsed<260&&elapsed+ms>=260)sound62.play('purr');
    elapsed+=ms;
    if(!reduced&&elapsed>=lastHeart){
     lastHeart=elapsed+480;
@@ -486,7 +489,7 @@ function openBath46(i){
     last=stamp;drawAt(p);
     if(time>=duration[step]){
      stop();time=0;
-     if(++step===3){state.clean=true;save();main(line('clean'))}
+     if(++step===3){state.clean=true;save();sound62.play('splash');main(line('clean'))}
      else guide()
     }
    }
@@ -599,7 +602,7 @@ function openBath46(i){
       flight=0;ball.disabled=shoot.disabled=false;ball.style.zIndex='4';
       if(hit){
        count++;streak++;
-       if(count===3){state.play=true;kitchen.sync();save();main(line('win')+' Бросков: '+tries);return}
+       if(count===3){state.play=true;sound62.play('win');kitchen.sync();save();main(line('win')+' Бросков: '+tries);return}
        if(!reduced)model.querySelector('svg')?.animate([{transform:'translateY(0)'},{transform:'translateY(-11%)'},{transform:'translateY(0)'}],{duration:420});
        say(streak>1?'Два подряд! Ещё один!':line('hit')+' Ещё раз')
       }else{streak=0;say(line('miss')+' Целься в зелёную зону')}

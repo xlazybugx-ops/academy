@@ -29,6 +29,7 @@ jobs:
       - run: python tests/assets.py
       - run: node tests/browser-qa.cjs
       - run: node tests/kitchen58.cjs
+      - run: node tests/sound62.cjs
       - name: Prepare static site
         run: |
           mkdir /tmp/academy-site

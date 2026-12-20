@@ -9,6 +9,7 @@ const collect37=(()=>{
  function show(){
   const batch=pending;pending={};frame=0;
   if(document.hidden)return;
+  if(batch.gem||batch.coin)sound62.play(batch.gem?'gem':'coin');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const taskCard=!!document.querySelector("#view.task11 .card11");
   for(const [kind,{amount,point}] of Object.entries(batch)){

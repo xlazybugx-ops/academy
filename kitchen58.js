@@ -116,7 +116,7 @@ function kitchen58(pet,state){
     if(!currentDay26())return;sync();if(!ready())return;
     btn.disabled=true;
     for(const i of pair)data.stock[i]--;
-    data.stock[recipe]++;save();
+    data.stock[recipe]++;save();sound62.play('ready');
     screen(v,'Готово!',back,titleBar()+'<div class="platter58">'+image(recipe)+'</div><button class="go58">'+(full()?'В запасы':'Угостить дракона')+'</button>');
     root.querySelector('.go58').onclick=()=>full()?back():serve(recipe)
    }
