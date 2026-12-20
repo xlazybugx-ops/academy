@@ -54,6 +54,7 @@ function affection63(model,type,hint,reduced,options={}){
  magic.innerHTML=[0,1,2].map(()=>`<path d="${spark}" fill="${gold}" stroke="#fff4bc" stroke-width=".8" opacity="0"/>`).join('');
  const start=performance.now();
  let last=start,touch=-1e5,hover=-1e5,total=0,zone='',since=start,lastVoice=-1e5,rest=-1e5;
+ let speed=0,turn=0,heading=null;
  let px=95,py=110,angle=0,dx=0,dy=0,closed=0,smile=0,flap=0,lift=0,swish=0;
  let frame,timer,ending=false,active=true,asked=false,previous=-1,action=-1,micro=0,next=start+3500,blink=start+2200;
  const choose=a=>a[Math.floor(Math.random()*a.length)];
@@ -88,6 +89,15 @@ function affection63(model,type,hint,reduced,options={}){
    if(area==='belly')voice('giggle');
    if(area==='ear')voice(choose(['peep1','peep2']))
   }
+  const vx=x*300-px,vy=y*325.5-25.5-py,gap=now-touch;
+  if(gap>250){speed=turn=0;heading=null}
+  else if(Math.hypot(vx,vy)>.8){
+   speed=.72*speed+.28*Math.hypot(vx,vy)/Math.max(8,gap);
+   const phi=Math.atan2(vy,vx);
+   if(heading!==null)turn=.94*turn+Math.sin(phi-heading);
+   heading=phi
+  }
+  svg.dataset.stroke=Math.abs(turn)>2?'circle':speed>.67?'fast':'slow';
   px=x*300;py=y*325.5-25.5;touch=now;total=ms;
   if(ms>=110000){if(now-lastVoice>6000)voice('grumble')}
   else if(ms>=60000){if(now-lastVoice>10000)voice('sigh')}
@@ -102,13 +112,13 @@ function affection63(model,type,hint,reduced,options={}){
  const smooth=(a,b,f)=>a+(b-a)*f,round=n=>+n.toFixed(2);
  function draw(now){
   if(!active||!model.isConnected)return;
-  frame=requestAnimationFrame(draw);
+  if(!options.manual)frame=requestAnimationFrame(draw);
   if(document.hidden||now-last<(reduced?80:options.scene?32:15))return;
   const dt=Math.min(100,now-last),f=1-Math.exp(-dt/86),t=(now-start)/1000;
   last=now;
-  const pause=now-touch,petting=pause<430,reach=total>15000&&pause>1100&&pause<2750&&total<90000;
+  const pause=now-touch,petting=options.state?!["idle","curious"].includes(options.state):pause<430,reach=total>15000&&pause>1100&&pause<2750&&total<90000;
   if(reach&&!asked&&!ending){asked=true;if(Math.random()<.22){hint.textContent='Эй… А кто разрешил останавливаться?';voice('peep1')}}
-  if(now>next&&!ending){
+  if(!options.manual&&now>next&&!ending){
    const pool=total>=60000&&petting?[0,1,3,4,8,10]:[0,1,2,3,4,5,6,7,8,9,10,11];
    action=choose(pool.filter(i=>i!==previous));previous=action;micro=now;next=now+3500+Math.random()*4900;
    if(action===11&&petting&&total<45000)voice('sneeze')
@@ -117,10 +127,10 @@ function affection63(model,type,hint,reduced,options={}){
   const blinkNow=delay=>{const u=clamp((now-blink-delay)/255);return Math.sin(pi*.5*Math.min(1,u/.36,(1-u)/.52))},a=sin(pi*clamp((now-micro)/1050));
   const m=i=>action===i&&!reduced&&!ending?a:0;
   const snap=(now-rest)/1000,hit=ending?sin(pi*clamp((snap-.38)/.52)):0;
-  const state=ending?'bite':!petting?(reach||now-hover<1400?'curious':'idle'):
+  const state=options.state||(ending?'bite':!petting?(reach||now-hover<1400?'curious':'idle'):
    total>=90000?'enough':total>=60000?'sleepy':now-since<850&&total<850?'touch':
    zone==='belly'?'tickle':zone==='ear'?'ear':total>=45000?'nuzzle':total>=30000?'happy':
-   total>=15000?'purr':total>=3000?'enjoy':'curious';
+   total>=15000?'purr':total>=3000?'enjoy':'curious');
   const scene=options.scene?.(now);
   if(scene){if(svg.dataset.life!==scene.name)svg.dataset.life=scene.name}
   else if(svg.dataset.emotion!==state)svg.dataset.emotion=state;
@@ -133,12 +143,13 @@ function affection63(model,type,hint,reduced,options={}){
   angle=smooth(angle,intensity*(tilt+1.6*laugh+3*m(4)+breath*.6),f);
   dx=smooth(dx,intensity*(ending?-4+hit*dir*13:petting?dir*5:reach?-4:0),f);
   dy=smooth(dy,intensity*(ending?-2+hit*up*9:is('sleepy')?6+breath:is('touch')?-4:petting?up*3+2*laugh+(is('nuzzle')?3*sin(3*t):0):breath*.7)+m(11)*3,f);
-  const shut=is('sleepy')?.99:ending&&snap>1?.84:is('purr')||is('ear')||is('nuzzle')||is('tickle')||is('enjoy')?.99+.01*breath:0;
-  closed=smooth(closed,Math.max(shut,m(5),m(11)),f);
-  smile=smooth(smile,Math.max(hit,is('tickle')?.75+.24*laugh:is('happy')?.8:is('touch')?.5:0,m(3),m(9)),f);
+  const circle=petting&&Math.abs(turn)>2,fast=petting&&speed>.67;
+  const shut=is('sleepy')?.99:ending&&snap>1?.84:is('ear')||is('nuzzle')?1:is('tickle')?.84+.16*laugh:is('purr')?.94+.06*breath:is('enjoy')?.74+.08*breath:is('enough')?.46:is('happy')?.28:0;
+  closed=smooth(closed,Math.max(shut,circle?.94:0,m(5),m(11)),f);
+  smile=smooth(smile,Math.max(hit,circle?.46:fast?.32:0,is('tickle')?.75+.24*laugh:is('happy')?.8:is('touch')?.5:0,m(3),m(9)),f);
   lift=smooth(lift,intensity*Math.max(m(7),reach?.9:zone==='paw'&&petting?.8:is('tickle')?.6+.3*laugh:is('ear')?.35+.28*wiggle:0),f);
   flap=smooth(flap,intensity*(is('happy')||petting&&zone==='wing'?-7-4*wiggle:is('sleepy')?4:-5*m(6)+breath),f);
-  swish=smooth(swish,intensity*(is('enough')?9*sin(6*t):petting&&zone==='tail'?-10+3*wiggle:2*energy*sin(t*2.2*pace)-6*m(8)),f);
+  swish=smooth(swish,intensity*(is('enough')?9*sin(6*t):petting&&zone==='tail'?-10+3*wiggle:(fast?5:2)*energy*sin(t*2.2*pace)-6*m(8)),f);
   const basePose=scene&&[angle,dx,dy,closed,smile,lift,flap,swish];
   if(scene){
    const {name,phase:u,value}=scene,arc=sin(u*pi);
@@ -182,8 +193,11 @@ function affection63(model,type,hint,reduced,options={}){
    })
   }
  }
- if(!options.preview)frame=requestAnimationFrame(draw);
- return {driver,point,move,preview(time,c,face={}){
+ if(!options.preview&&!options.manual)frame=requestAnimationFrame(draw);
+ return {driver,point,move,sample(time,state){
+  if(!options.manual)return;
+  options.state=state;ending=state==='bite';rest=start;last=start+time*1000-80;draw(start+time*1000)
+ },preview(time,c,face={}){
   eyes(face.closed||0,face.x||0,face.y||0);
   const a=c[0],l=c[2]/8;
   const ok=driver.paint({time,s:10*sin(time*2.4),edit:[0,...c.slice(3)],a,b:sin(time*2),l});
