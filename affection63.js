@@ -54,7 +54,7 @@ function affection63(model,type,hint,reduced,options={}){
  magic.innerHTML=[0,1,2].map(()=>`<path d="${spark}" fill="${gold}" stroke="#fff4bc" stroke-width=".8" opacity="0"/>`).join('');
  const start=performance.now();
  let last=start,touch=-1e5,hover=-1e5,total=0,zone='',since=start,lastVoice=-1e5,rest=-1e5;
- let speed=0,turn=0,heading=null;
+ let sway=0,lag=0,speed=0,turn=0,heading=null;
  let px=95,py=110,angle=0,dx=0,dy=0,closed=0,smile=0,flap=0,lift=0,swish=0;
  let frame,timer,ending=false,active=true,asked=false,previous=-1,action=-1,micro=0,next=start+3500,blink=start+2200;
  const choose=a=>a[Math.floor(Math.random()*a.length)];
@@ -176,7 +176,8 @@ function affection63(model,type,hint,reduced,options={}){
   if(!ok)angle=dx=dy=lift=0;
   set(neck,pose(1));for(const g of hats)set(g,pose(2/3));
   set(tip,`rotate(${round(swish*.45)} ${tx} ${ty})`);
-  clothes.forEach((g,i)=>set(g,`translate(0 ${round(chestY*.55)}) rotate(${round(angle*(i===1?.36:.09))} 68 98)`));
+  lag=smooth(lag,angle,1-Math.exp(-dt/135));sway=smooth(sway,lag,1-Math.exp(-dt/190));
+  clothes.forEach((g,i)=>set(g,`translate(0 ${round(chestY*.55)}) rotate(${round((i===1?lag*.36:i===2?sway*.24:i===3?sway*.13:angle*.09))} 68 98)`));
   set(wing,`rotate(${round(flap)} 90 125)`);
   set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
   set(mouth,'scale(1 '+round(smile)+')');tongue.setAttribute('opacity',round(m(2)));
