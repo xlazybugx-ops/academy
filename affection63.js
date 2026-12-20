@@ -100,6 +100,8 @@ function affection63(model,type,hint,reduced,options={}){
   }
   svg.dataset.stroke=Math.abs(turn)>2?'circle':speed>.67?'fast':'slow';
   px=x*300;py=y*325.5-25.5;touch=now;total=ms;
+  // Submit the first pose before audio decoding and without starting a second RAF loop.
+  if(gap>430&&!options.manual&&!options.preview)draw(now,true);
   if(ms>=110000){if(now-lastVoice>6000)voice('grumble')}
   else if(ms>=60000){if(now-lastVoice>10000)voice('sigh')}
   else if(now-lastVoice>4400)voice(choose(['purr1','purr2','purr3']))
@@ -111,11 +113,11 @@ function affection63(model,type,hint,reduced,options={}){
  }
  model.addEventListener('pointermove',look);
  const smooth=(a,b,f)=>a+(b-a)*f,round=n=>+n.toFixed(2);
- function draw(now){
+ function draw(now,first=false){
   if(!active||!model.isConnected)return;
-  if(!options.manual)frame=requestAnimationFrame(draw);
-  if(document.hidden||now-last<(reduced?80:options.scene?32:15))return;
-  const dt=Math.min(100,now-last),f=1-Math.exp(-dt/86),t=(now-start)/1000;
+  if(!first&&!options.manual)frame=requestAnimationFrame(draw);
+  if(document.hidden||!first&&now-last<(reduced?80:options.scene?32:15))return;
+  const dt=Math.min(100,Math.max(first?16:0,now-last)),f=1-Math.exp(-dt/86),t=(now-start)/1000;
   last=now;
   const pause=now-touch,petting=options.state?!["idle","curious"].includes(options.state):pause<430,reach=total>15000&&pause>1100&&pause<2750&&total<90000;
   if(reach&&!asked&&!ending){asked=true;if(Math.random()<.22){hint.textContent='Эй… А кто разрешил останавливаться?';voice('peep1')}}

@@ -8,15 +8,16 @@ function studio64(){
  #studio64::backdrop{background:#1b1024cc}
  #studio64 .header64,#studio64 .row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
  #studio64 :is(button,select){border-radius:11px;padding:8px 11px;font:inherit;background:#ffe8ba;color:#46273e;border:0;min-height:38px}
+ #studio64 select{max-width:100%}
  #studio64 small{color:#ebcfa5}#studio64 input[type=range]{width:42%}#studio64 input{accent-color:#f6bf66;vertical-align:middle;max-width:100%}
  #studio64 .main64{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
  #studio64 .main64{height:calc(94dvh - 92px);grid-template-rows:minmax(0,40%) minmax(0,1fr)}
  #studio64 .article64{height:100%!important}
- #studio64 .aside64{overflow:auto;padding-right:4px;display:grid;align-content:start;gap:11px}
+ #studio64 .aside64{grid-template-columns:minmax(0,1fr);overflow:auto;padding-right:4px;display:grid;align-content:start;gap:11px}
  #studio64 .article64{height:40dvh;overflow:auto;background:repeating-conic-gradient(#493652 0 25%,#523e5a 0 50%) 0 0/24px 24px;border-radius:16px}
  #studio64 .figure64{margin:auto;height:100%;width:100%;display:grid;place-items:center}
  #studio64 .figure64>svg{width:100%;height:100%;min-height:0}
- #studio64 label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ #studio64 label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
  @media(orientation:landscape) and (min-width:520px){#studio64 .main64{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(245px,38%)}#studio64 .article64{height:70dvh}}
  </style><div class="header64"><strong>Студия драконов</strong><button id="close64">Закрыть</button></div>
  <div class="main64"><div class="article64"><div class="figure64"></div></div><div class="aside64">

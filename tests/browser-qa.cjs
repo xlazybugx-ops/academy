@@ -2,7 +2,24 @@ const {chromium,webkit}=require('playwright');
 const {spawn}=require('node:child_process');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const server=spawn('python3',['-m','http.server','8765'],{stdio:'ignore'});
+const serve=()=>spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
+let server=serve();
+// WebKit can reject reload before the service worker when Playwright forces offline.
+// Stop the origin itself and require all the same navigation and image assertions.
+async function disconnect(name,context,off){
+ if(name!=='webkit')return context.setOffline(off);
+ if(off){
+  await new Promise(resolve=>{server.once('exit',resolve);server.kill()});
+  await assert.rejects(fetch('http://127.0.0.1:8765/'))
+ }else if(server.killed){
+  server=serve();
+  for(let n=0;n<40;n++){
+   try{if((await fetch('http://127.0.0.1:8765/')).ok)return}catch{}
+   await new Promise(r=>setTimeout(r,50))
+  }
+  throw Error('Origin did not restart')
+ }
+}
 async function verifyRoom(page,room){
  const fitting=['wardrobe','shop'].includes(room);
  assert.equal(await page.locator('#view').getAttribute('data-room'),fitting?'home':room);
@@ -35,7 +52,7 @@ for(const [name,engine] of Object.entries(process.env.CHROME?{chromium}:{chromiu
  try{const pet=await page.evaluate(()=>{let original=db;try{db=JSON.parse(JSON.stringify(db));db.days={};db.ledger62={openingXP:0,openingCoins:100,entries:{},purchaseOffset:db.purchases.length};db.pet6.type=null;db.pet6.fed=0;db.pet6.colors={};db.pet6.activeDaysHigh7=0;pick6(0);let egg=age63();feed6(true);let blocked=db.pet6.fed===0&&balance()===100;db.pet6.activeDaysHigh7=1;let hatch=age63();feed6(false);feed6(true);let fed=db.pet6.fed;let foodCost=100-balance();color62(1);color62(0);color62(1);let colorCost=98-balance();color62(-1);let valid=db.pet6.type===1;return {egg,hatch,blocked,fed,foodCost,colorCost,valid}}finally{db=original;save();home64()}});assert.deepEqual(pet,{egg:0,hatch:1,blocked:true,fed:2,foodCost:2,colorCost:25,valid:true})}catch(e){failures.push(name+' '+width+' pet lifecycle: '+e.message)}
  try{const mission=await page.evaluate(()=>{let original=db,oldDate=date;try{db=JSON.parse(JSON.stringify(db));db.days={};db.ledger62={openingXP:0,openingCoins:0,entries:{},purchaseOffset:db.purchases.length};db.pet6.type=0;db.pet6.activeDaysHigh7=0;date=today;finish6(2);let blocked=balance()===0&&!day(date).checks[2];toggleHome(0,true);route6.find(r=>r.i===2).s.forEach((_,j)=>step6(2,j,true));finishQuest7(2);let first=balance(),hatch=age63(),done=day(date).checks[2];finish6(2);let duplicate=balance()===first;return {blocked,first,hatch,done,duplicate}}finally{db=original;date=oldDate;save();home64()}});assert.deepEqual(mission,{blocked:true,first:3,hatch:1,done:true,duplicate:true})}catch(e){failures.push(name+' '+width+' learning loop: '+e.message)}
  await page.evaluate(()=>home64());assert.equal(await page.locator('#view').getAttribute('data-room'),'home');await page.reload();await page.waitForSelector('.hud7');
- try{await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});await page.context().setOffline(true);await page.reload();await page.waitForSelector('.hud7',{timeout:10000});for(const room of rooms){await page.evaluate(r=>go62(r),room);await verifyRoom(page,room);await page.locator('#view img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())))} }catch(e){failures.push(name+' '+width+' offline: '+e.message)}finally{await page.context().setOffline(false)}
+ try{await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});await disconnect(name,page.context(),true);await page.reload();await page.waitForSelector('.hud7',{timeout:10000});for(const room of rooms){await page.evaluate(r=>go62(r),room);await verifyRoom(page,room);await page.locator('#view img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())))} }catch(e){failures.push(name+' '+width+' offline: '+e.message)}finally{await disconnect(name,page.context(),false)}
  }catch(e){failures.push(name+' '+width+': '+e.message)}finally{failures.push(...errors.map(e=>name+' '+width+': '+e));await page.close()}
  }}finally{await browser.close()}
 }fs.writeFileSync('qa-output/results.json',JSON.stringify({failures},null,2));assert.deepEqual(failures,[]);})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.kill());

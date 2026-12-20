@@ -22,7 +22,7 @@ const server=require('child_process').spawn('python3',['-m','http.server','8863'
  for(let i=0;i<6;i++){await p.waitForTimeout(40);await p.mouse.move(center.x+center.width*(.32+.027*i),center.y+center.height*.34)}
  await p.mouse.up();assert.equal(await rig.getAttribute('data-emotion'),'touch');
  await p.waitForTimeout(630);assert.equal(await rig.getAttribute('data-emotion'),'idle');
- const dims=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1180,820]];
+ const dims=[[320,568],[375,667],[390,844],[393,852],[440,956],[430,932],[768,1024],[1180,820]];
  for(const [w,h] of [...dims,...dims.map(([w,h])=>[h,w])]){
   await p.setViewportSize({width:w,height:h});
   for(let i=0;i<6;i++){
@@ -39,7 +39,7 @@ const server=require('child_process').spawn('python3',['-m','http.server','8863'
    });assert(res.every(Boolean),[w,h,i,res].join('/'))
   }
  }
- console.log('PASS 72 combinations');
+ console.log('PASS 96 combinations');
  await p.setViewportSize({width:390,height:844});
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
