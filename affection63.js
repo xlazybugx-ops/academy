@@ -136,11 +136,12 @@ function affection63(model,type,hint,reduced,options={}){
   else if(svg.dataset.emotion!==state)svg.dataset.emotion=state;
   const is=s=>state===s,dir=clamp((px-91)/68,-1,1),up=clamp((py-108)/70,-1,1);
   const [pace,energy]=Memory70.traits[type];
+  const [nod,flutter,delay]=[[1.18,1,76],[.78,.65,136],[.96,.81,99],[.82,1.1,120],[1.14,1.2,68],[1,1.06,87]][type];
   const breath=sin(t*1.65*pace),wiggle=sin(t*4.6*pace),laugh=is('tickle')?sin(t*12):0;
   const intensity=reduced?0:1;
   const tilt=is('ear')?12+2*wiggle:is('enough')?(total>=110000?10:6):is('sleepy')?-6+1.5*breath:is('nuzzle')?6*sin(t*3):
     ending?(snap>1?10:6-11*hit):zone==='chin'&&petting?7:zone==='tail'&&petting?8:(petting||is('curious'))?dir*4-up*3:0;
-  angle=smooth(angle,intensity*(tilt+1.6*laugh+3*m(4)+breath*.6),f);
+  angle=smooth(angle,intensity*(tilt+nod*(1.6*laugh+3*m(4)+breath*.6)),f);
   dx=smooth(dx,intensity*(ending?-4+hit*dir*13:petting?dir*5:reach?-4:0),f);
   dy=smooth(dy,intensity*(ending?-2+hit*up*9:is('sleepy')?6+breath:is('touch')?-4:petting?up*3+2*laugh+(is('nuzzle')?3*sin(3*t):0):breath*.7)+m(11)*3,f);
   const circle=petting&&Math.abs(turn)>2,fast=petting&&speed>.67;
@@ -148,7 +149,7 @@ function affection63(model,type,hint,reduced,options={}){
   closed=smooth(closed,Math.max(shut,circle?.94:0,m(5),m(11)),f);
   smile=smooth(smile,Math.max(hit,circle?.46:fast?.32:0,is('tickle')?.75+.24*laugh:is('happy')?.8:is('touch')?.5:0,m(3),m(9)),f);
   lift=smooth(lift,intensity*Math.max(m(7),reach?.9:zone==='paw'&&petting?.8:is('tickle')?.6+.3*laugh:is('ear')?.35+.28*wiggle:0),f);
-  flap=smooth(flap,intensity*(is('happy')||petting&&zone==='wing'?-7-4*wiggle:is('sleepy')?4:-5*m(6)+breath),f);
+  flap=smooth(flap,intensity*(is('happy')||petting&&zone==='wing'?-7-4*flutter*wiggle:is('sleepy')?4:-5*m(6)+breath),f);
   swish=smooth(swish,intensity*(is('enough')?9*sin(6*t):petting&&zone==='tail'?-10+3*wiggle:(fast?5:2)*energy*sin(t*2.2*pace)-6*m(8)),f);
   const basePose=scene&&[angle,dx,dy,closed,smile,lift,flap,swish];
   if(scene){
@@ -176,7 +177,7 @@ function affection63(model,type,hint,reduced,options={}){
   if(!ok)angle=dx=dy=lift=0;
   set(neck,pose(1));for(const g of hats)set(g,pose(2/3));
   set(tip,`rotate(${round(swish*.45)} ${tx} ${ty})`);
-  lag=smooth(lag,angle,1-Math.exp(-dt/135));sway=smooth(sway,lag,1-Math.exp(-dt/190));
+  lag=smooth(lag,angle,1-Math.exp(-dt/(delay+35)));sway=smooth(sway,lag,1-Math.exp(-dt/190));
   clothes.forEach((g,i)=>set(g,`translate(0 ${round(chestY*.55)}) rotate(${round((i===1?lag*.36:i===2?sway*.24:i===3?sway*.13:angle*.09))} 68 98)`));
   set(wing,`rotate(${round(flap)} 90 125)`);
   set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
