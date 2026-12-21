@@ -63,13 +63,13 @@ function vest12(t,i){
  const [x,y,w,h]=cut36[t];
  return `<g data-layer="vest" data-cut="${types6[t]}">${art35('vest',i,x,y,w,h)}</g>`
 }
-function mantle12(t,i){
+function mantle12(t,i,wing){
  const [,,,,x,y,w]=cut36[t];
- return `<g data-layer="mantle" transform="translate(${x+w-18} ${y+6}) skewX(9)">${art35('mantle',i,0,0,57,62)}</g>`
+ return `<g data-layer="mantle" transform="translate(${x+w-(wing?21:18)} ${y+(wing?8:6)}) rotate(${wing?15:0}) skewX(9)">${art35('mantle',i,0,0,57,62)}</g>`
 }
 function chain12(t,premium){
  const [,,,,x,y,w]=cut36[t];
- return '<g data-layer="necklace">'+art35(premium==null?'mantle':'scarf',premium==null?11:13+premium,x+2,y+7,w-9,30)+'</g>'
+ return '<g data-layer="necklace">'+art35(premium==null?'mantle':'scarf',premium==null?11:13+premium,x-6,y+7,w-9,30)+'</g>'
 }
 const feet36=[
  [[17,161,39,22],[46,163,40,27],[82,164,43,22]],
@@ -114,7 +114,7 @@ const wings33=[
  ['Цветок сакуры',103,85,10],['Северное сияние',104,83,7]
 ];
 // Shoulder vertices on the 61 x 61 portrait mesh, in 300-unit coordinates.
-const shoulder712=[[125,175],[125,175],[125,175],[120,170],[120,170],[120,170]];
+const shoulder712=[[135,175],[130,175],[130,175],[120,175],[130,170],[125,175]];
 // Local root (fractional), fitted width, source aspect and resting sweep.
 const mount712=[
  [.035,.90,94,486/456,6],[.035,.93,94,490/446,8],
@@ -124,16 +124,27 @@ const mount712=[
  [.035,.89,96,486/421,15],[.035,.89,95,490/422,10],
  [.035,.86,92,486/448,14],[.035,.91,96,493/425,9]
 ];
-function wing33(type,i,uid){
+function wing33(type,i,uid,skinFilter){
  if(!Number.isInteger(i)||!wings33[i])return '';
- const [u,v,w,aspect,sweep]=mount712[i],h=w/aspect;
+ const [u,v,width,aspect,sweep]=mount712[i];
+ // Fit the painted tip at maximum downstroke including the visible upper arm.
+ const w=width*[.932,.91,.89,.85,.88,.83,.85,.875,.82,.89,.87,.88][i],h=w/aspect;
  const [x,y]=shoulder712[type].map(n=>n*2/3);
- const id=uid+'-socket';
+ const id=uid+'-socket',tone=skinFilter?' filter="url(#'+skinFilter+')"':'';
+ const [shine,mid,shade]=[
+  ['#ffd871','#dc601a','#781c18'],['#fffaff','#93c4fa','#3f519b'],
+  ['#eef886','#91ad32','#344e20'],['#ebb6ff','#954bda','#451678'],
+  ['#f5f0ff','#aea6d4','#48456a'],['#fff6b8','#ffb538','#ae4c10']
+ ][type];
+ // The scapular attachment stays on the mesh. The distal joint is outside the silhouette.
  return `<g data-layer="wing" data-wing="${i}" transform="translate(${x} ${y}) rotate(${sweep})">
- <defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="-4" cy="3" r="13">
- <stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".46" stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white"/></radialGradient>
- <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="-10" y="-110" width="125" height="140"><rect x="-10" y="-110" width="125" height="140" fill="url(#${id})"/></mask></defs>
- <image href="assets/wings/${i}.webp" x="${-w*u}" y="${-h*v}" width="${w}" height="${h}" mask="url(#${id}-fade)"/></g>`
+ <defs><linearGradient id="${id}" x1="0" x2=".48" y1="0" y2="1">
+ <stop stop-color="${shine}"/><stop offset=".46" stop-color="${mid}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>
+ <path${tone} d="M-7 4Q-7 -4 5 -10L13 -12L16 -6Q9 -5 5 1Q0 7 -7 4" fill="url(#${id})" stroke="${shade}" stroke-width=".7"/>
+ <g data-elbow="" transform="translate(11 -9)"><image href="assets/wings/${i}.webp" x="${-w*u}" y="${-h*v}" width="${w}" height="${h}"/></g>
+ <g data-shoulder=""${tone}><path d="M-6 1Q-1 -8 8 -11Q14 -13 14 -7Q9 -9 6 -3Q2 3 -6 1" fill="url(#${id})"/>
+ <path d="M-3 -1Q0 -7 8 -10M2 -1Q6 -8 10 -7" fill="none" stroke="${shine}" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g>
+ </g>`
 }
 // Back to front. The shop, wardrobe, room and care share this same stack.
 const layerOrder44=['aura','horn-back','body','wing','necklace','vest','mantle','scarf','paws','head','halo','sparks'];
@@ -148,7 +159,7 @@ dragon8=function(type,wear=true,preview={},effects={}){
  const raw='<image href="'+src+'" width="200" height="200"/>';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
- const seasonal=!!themes9[set],wing=wing33(type,seasonal?[5,1,10,0][set]:w,uid);
+ const seasonal=!!themes9[set],wing=wing33(type,seasonal?[5,1,10,0][set]:w,uid,nativeColor&&colorID);
  const layers={
   ...effects,
   'horn-back':h==null&&horn!=null?horn30(type,horn,uid+'-far',true):'',
@@ -156,7 +167,7 @@ dragon8=function(type,wear=true,preview={},effects={}){
   body:nativeColor+'<g data-layer="body"'+(nativeColor?' filter="url(#'+colorID+')"':'')+'>'+raw+'</g>',
   necklace:effects.necklace||(wear&&p.chain?chain12(type):''),
   vest:seasonal?vest12(type,11+set):v!=null?vest12(type,v):'',
-  mantle:c!=null?mantle12(type,c):'',
+  mantle:c!=null?mantle12(type,c,wing):'',
   scarf:s!=null?scarf12(type,s):'',
   paws:seasonal?paws44(type,set):'',
   head:h!=null?headwear17(type,'hat',h):horn!=null?horn30(type,horn,uid+'-horn',false):'',
