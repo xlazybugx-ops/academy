@@ -79,11 +79,10 @@ function affection63(model,type,hint,reduced,options={}){
   const face=(a,b,w,h)=>ellipse(a,b,w,h,q.x,q.y);
   const local=pt.matrixTransform(tip.getScreenCTM().inverse());
   const toe=pt.matrixTransform(leg.getScreenCTM().inverse());
-  const blade=wing?.querySelector('[data-elbow]');
-  const feather=blade&&pt.matrixTransform(blade.getScreenCTM().inverse());
+  const feather=wing&&pt.matrixTransform(wing.getScreenCTM().inverse());
   let area=face(mx-9,my-8,16,10)?'nose':face(ax+5,ay,24,27)?'ear':face(89,jaw-4,33,12)?'chin':
    face(94,71,41,33)?'head':face(91,100,47,34)?'cheek':
-   ellipse(84,257,64,22,toe.x,toe.y)?'paw':feather&&ellipse(38,-30,42,37,feather.x,feather.y)?'wing':
+   ellipse(84,257,64,22,toe.x,toe.y)?'paw':feather&&ellipse(137,90,44,40,feather.x,feather.y)?'wing':
    ellipse(96,186,35,43)?'belly':ellipse(143,199,50,43)||ellipse(106,149,25,29)?'back':
    ellipse(238,237,50,45,local.x,local.y)?'tail':'';
   return {x:x/300,y:(y+25.5)/325.5,inside:!!area,area,t:e.timeStamp,id:e.pointerId}
