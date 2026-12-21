@@ -41,3 +41,6 @@
 #view .space9.night9:has(.variant24.bed9) .model8{bottom:calc(13% + var(--bed)*.19)}
 #view .space9 .bed9.variant24{filter:brightness(.9) drop-shadow(-2px 4px 3px #24152f66)}
 #view .space9.night9 .bed9.variant24{filter:brightness(.7)}
+
+/* The rig moves the chest while the feet stay on the floor. */
+#view[data-page=home] .space9 .model8:has(> svg[data-model]){animation:none!important}

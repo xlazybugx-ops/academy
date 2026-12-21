@@ -113,11 +113,27 @@ const wings33=[
  ['Лебединый пух',104,85,7],['Лунная ночь',104,85,8],
  ['Цветок сакуры',103,85,10],['Северное сияние',104,83,7]
 ];
-function wing33(type,i){
+// Shoulder vertices on the 61 x 61 portrait mesh, in 300-unit coordinates.
+const shoulder712=[[125,175],[125,175],[125,175],[120,170],[120,170],[120,170]];
+// Local root (fractional), fitted width, source aspect and resting sweep.
+const mount712=[
+ [.035,.90,94,486/456,6],[.035,.93,94,490/446,8],
+ [.035,.89,92,484/466,8],[.035,.93,95,499/440,12],
+ [.035,.88,92,481/468,9],[.035,.91,94,491/449,13],
+ [.035,.90,95,487/434,12],[.035,.91,95,489/427,9],
+ [.035,.89,96,486/421,15],[.035,.89,95,490/422,10],
+ [.035,.86,92,486/448,14],[.035,.91,96,493/425,9]
+];
+function wing33(type,i,uid){
  if(!Number.isInteger(i)||!wings33[i])return '';
- const [,width,height,inset]=wings33[i];
- const [x,y]=[[86,119],[83,120],[84,120],[80,121],[82,120],[80,120]][type];
- return `<g data-layer="wing" data-wing="${i}"><image href="assets/wings/${i}.webp" x="${x}" y="${y+inset-height}" width="${width}" height="${height}" preserveAspectRatio="none"/></g>`
+ const [u,v,w,aspect,sweep]=mount712[i],h=w/aspect;
+ const [x,y]=shoulder712[type].map(n=>n*2/3);
+ const id=uid+'-socket';
+ return `<g data-layer="wing" data-wing="${i}" transform="translate(${x} ${y}) rotate(${sweep})">
+ <defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="-4" cy="3" r="13">
+ <stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".46" stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white"/></radialGradient>
+ <mask id="${id}-fade" maskUnits="userSpaceOnUse" x="-10" y="-110" width="125" height="140"><rect x="-10" y="-110" width="125" height="140" fill="url(#${id})"/></mask></defs>
+ <image href="assets/wings/${i}.webp" x="${-w*u}" y="${-h*v}" width="${w}" height="${h}" mask="url(#${id}-fade)"/></g>`
 }
 // Back to front. The shop, wardrobe, room and care share this same stack.
 const layerOrder44=['aura','horn-back','body','wing','necklace','vest','mantle','scarf','paws','head','halo','sparks'];
@@ -132,7 +148,7 @@ dragon8=function(type,wear=true,preview={},effects={}){
  const raw='<image href="'+src+'" width="200" height="200"/>';
  let html='<svg viewBox="0 -17 200 217" role="img" data-model="'+type+'" aria-label="'+typeNames6[type]+' дракон" xmlns="http://www.w3.org/2000/svg">';
 
- const seasonal=!!themes9[set],wing=wing33(type,seasonal?[5,1,10,0][set]:w);
+ const seasonal=!!themes9[set],wing=wing33(type,seasonal?[5,1,10,0][set]:w,uid);
  const layers={
   ...effects,
   'horn-back':h==null&&horn!=null?horn30(type,horn,uid+'-far',true):'',

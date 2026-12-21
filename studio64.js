@@ -133,7 +133,7 @@ function studio64(){
   }
   const [ex,ey,fx,fy,mx,my,jaw,ax,ay]=portraits63[index()];
   if(map===4){
-   for(const [x,y] of [[106,jaw-4],[135,187],[102,147],[m.joints[0].X,m.joints[0].Y],...m.legs.map(l=>l.pose.slice(4))])
+   for(const [x,y] of [[106,jaw-4],shoulder712[index()],[102,147],[m.joints[0].X,m.joints[0].Y],...m.legs.map(l=>l.pose.slice(4))])
     lines+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="gold" stroke="#432131"/>'
   }
   if(map===5){

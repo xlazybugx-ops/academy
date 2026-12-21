@@ -45,6 +45,13 @@ function affection63(model,type,hint,reduced,options={}){
  <path data-tongue="" fill="#ff948b" d="M-6 2Q-8 -10 0 -7Q6 -4 3 2Z" opacity="0"/>
  </g></g></g>`;
  const driver=Rig64.mount(body,type,ref,jaw,ax,ay);
+ const [sx,sy]=shoulder712[type],socket=(sy/5*61+sx/5)*2;
+ function pinWing(degrees,ready){
+  if(!wing)return;
+  const xy=driver.mesh.xy;
+  const x=ready?xy[socket]:sx,y=ready?xy[socket+1]:sy;
+  set(wing,`translate(${round((x-sx)*2/3)} ${round((y-sy)*2/3)}) rotate(${round(degrees)} ${sx*2/3} ${sy*2/3})`)
+ }
  const joint=k=>body.querySelector('[data-joint="'+k+'"]');
  const neck=joint('head'),tip=joint('tail'),fin=joint('ear'),leg=joint('paw'),chest=joint('chest'),mouth=joint('mouth');
  const eyes=Eyes701.bind(body),tongue=body.querySelector('[data-tongue]');
@@ -182,7 +189,7 @@ function affection63(model,type,hint,reduced,options={}){
   set(tip,`rotate(${round(swish*.45)} ${tx} ${ty})`);
   lag=smooth(lag,angle,1-Math.exp(-dt/(delay+35)));sway=smooth(sway,lag,1-Math.exp(-dt/190));
   clothes.forEach((g,i)=>set(g,`translate(0 ${round(chestY*.55)}) rotate(${round((i===1?lag*.36:i===2?sway*.24:i===3?sway*.13:angle*.09))} 68 98)`));
-  set(wing,`rotate(${round(flap)} 90 125)`);
+  pinWing(flap,ok);
   set(leg,`translate(${-6*lift} ${-5*lift})`);set(boot,`translate(${-4*lift} ${-10*lift/3})`);
   set(mouth,'scale(1 '+round(smile)+')');tongue.setAttribute('opacity',round(m(2)));
   const tracking=petting||is('curious')||ending;
@@ -209,7 +216,7 @@ function affection63(model,type,hint,reduced,options={}){
   const ok=driver.paint({time,s:10*sin(time*2.4),edit:[0,...c.slice(3)],a,b:sin(time*2),l});
   set(neck,'rotate('+a+' 106 '+(jaw-4)+')');
   hats.forEach(g=>set(g,'rotate('+a+' 70.666 '+(jaw-4)*2/3+')'));
-  set(wing,'rotate('+c[1]+' 90 125)');set(boot,'translate('+(-4*l)+' '+(-10*l/3)+')');
+  pinWing(c[1],ok);set(boot,'translate('+(-4*l)+' '+(-10*l/3)+')');
   return ok
  },finish(done){
   ending=true;rest=performance.now();timer=setTimeout(()=>voice('nip',true),510);
