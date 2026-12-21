@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 let p=await b.newPage({viewport:{width:390,height:844},hasTouch:true});
 await p.goto('http://127.0.0.1:8901');await p.evaluate(()=>{pick6(2);tick8(0,0);db.pet6.style63={hat:0,cape:1};room9().outfit=0;open11('care');document.querySelector('[aria-label="Ласка"]').click()});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
-await p.waitForSelector('[data-emotion] canvas');
+await p.waitForSelector('[data-portrait] canvas');
 await p.evaluate(()=>{
  const gl=WebGLRenderingContext.prototype,draw=gl.drawElements;
  window.stats={start:performance.now(),frames:0,loss:0};

@@ -26,7 +26,7 @@ function affection63(model,type,hint,reduced,options={}){
  const boot=wrap(layer('paws')?.children[2]),wing=wrap(layer('wing'));
  const set=(e,v)=>{if(e&&e.getAttribute('transform')!==v)e.setAttribute('transform',v)};
  const shadow=document.createElementNS(ns,'ellipse');
- for(const [k,v] of Object.entries({cx:85,cy:180,rx:75,ry:7,fill:'#37142e',opacity:.21}))shadow.setAttribute(k,v);
+ for(const [k,v] of Object.entries({cx:85,cy:boot?185:180,rx:75,ry:boot?9:7,fill:'#37142e',opacity:.21}))shadow.setAttribute(k,v);
  svg.prepend(shadow);
  const ref=body.querySelector('image').getAttribute('href');
  const eye=(...args)=>Eyes701.markup(uid,type,...args);
@@ -215,6 +215,7 @@ function affection63(model,type,hint,reduced,options={}){
   ending=true;rest=performance.now();timer=setTimeout(()=>voice('nip',true),510);
   const end=setTimeout(done,1650);this.cancel=()=>clearTimeout(end)
  },destroy(){
+  driver.dispose();
   if(active&&original&&svg.isConnected){svg.innerHTML=original;delete svg.dataset.life}
   active=false;this.cancel?.();clearTimeout(timer);cancelAnimationFrame(frame);
   model.removeEventListener('pointermove',look);if(!options.scene&&!options.preview)sound62.stop()

@@ -14,7 +14,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   new MutationObserver(()=>states.add(el.dataset.emotion)).observe(el,{attributes:true,attributeFilter:['data-emotion']});
   return [balance(),room9().gems]
  });
- await p.waitForSelector('[data-emotion] canvas');
+ await p.waitForSelector('[data-portrait] canvas');
  const r=await p.locator('[data-emotion]').boundingBox();
  const tick=Date.now();let next=15000;
  await p.mouse.move(r.x+r.width*.32,r.y+r.height*.30);await p.mouse.down();

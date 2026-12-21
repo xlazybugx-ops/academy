@@ -121,16 +121,58 @@ const Rig64=(()=>{
  function mount(root,type,src,jaw,ax,ay){
   if(!shared||shared.g.isContextLost())shared=renderer();
   const r=shared,mesh=geometry(type,jaw,ax,ay);
-  const fallback=root.querySelector('[data-fallback]'),slot=root.querySelector('foreignObject');
+  const fallback=root.querySelector('[data-fallback]'),svg=root.ownerSVGElement;
+  let slot=root.querySelector('foreignObject'),under=null;
+  // WebKit composites GPU canvases inside foreignObject outside the SVG transform.
+  // Keep the body on an HTML plane mapped to the square portrait in the 200 x 217 viewBox.
+  const care=svg.parentElement.matches('.model8')&&svg.closest('.space9[data-activity]');
+  if(r&&care){
+   under=document.createElementNS(svg.namespaceURI,'svg');
+   under.setAttribute('viewBox',svg.getAttribute('viewBox'));
+   under.setAttribute('aria-hidden','true');
+   under.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+   for(const node of [...svg.children]){
+    if(node===root)break;
+    if(node.localName!=='defs')under.append(node)
+   }
+   slot.remove();slot=document.createElement('div');
+   slot.dataset.portrait='';slot.style.cssText='position:absolute;inset:0;pointer-events:none';
+   svg.before(under,slot)
+  }
   let ready=false;
   if(r){
-   slot.append(r.canvas);r.canvas.style.cssText='display:block;width:300px;height:300px;pointer-events:none';
-   const image=new Image();image.onload=()=>{
+   slot.append(r.canvas);
+   r.canvas.style.cssText=care?
+    'position:absolute;display:block;left:'+850/217+'%;top:'+1700/217+'%;width:'+20000/217+'%;height:'+20000/217+'%;pointer-events:none':
+    'display:block;width:300px;height:300px;pointer-events:none';
+   if(care&&root.hasAttribute('filter'))r.canvas.style.filter=root.getAttribute('filter');
+   const image=new Image();
+   let attempts=0;
+   async function upload(){
     if(!slot.isConnected||r.canvas.parentNode!==slot)return;
-    try{r.load(image);r.paint(mesh.xy);ready=true;fallback.style.display='none'}catch{}
-   };image.src=src
+    try{
+     if(!attempts)r.load(image);
+     else{
+      // Decode a fresh copy from the service worker cache, bypassing WebKit's
+      // cached HTMLImageElement surface on a transparent texture upload.
+      const source=await createImageBitmap(await (await fetch(src)).blob());
+      if(!slot.isConnected||r.canvas.parentNode!==slot){source.close();return}
+      try{r.load(source)}finally{source.close()}
+     }
+     r.paint(mesh.xy);
+     // A successfully loaded WebP can yield a transparent first upload in WebKit.
+     // Keep the SVG visible until the opaque chest pixel reaches the framebuffer.
+     const gl=r.g,pixel=new Uint8Array(4);
+     gl.readPixels(210,250,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+     if(pixel[3]){
+      ready=true;fallback.style.display='none';return
+     }
+    }catch{}
+    if(++attempts<4)setTimeout(upload,32*attempts)
+   }
+   image.src=src;image.decode().then(upload,upload)
   }
-  return {mesh,paint(p){
+  return {mesh,dispose(){if(under){under.remove();slot.remove()}},paint(p){
    if(!ready||r.canvas.parentNode!==slot||r.g.isContextLost()){fallback.style.display='';return false}
    const ok=mesh.solve(p);r.paint(mesh.xy);return ok
   }}

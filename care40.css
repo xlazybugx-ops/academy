@@ -91,8 +91,8 @@
 #view.home11 .list8 .sleep49.next27{flex-direction:row!important;gap:6px;min-height:54px;font-size:15px}
 .sleep49 img{width:30px;height:30px}
 @media(orientation:portrait){
- #view.home11[data-page=care] .space9:is([data-activity=main],[data-activity=love]) .model8{bottom:max(20%,calc(139px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
- #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(max(20%,calc(139px + env(safe-area-inset-bottom))) + min(87vw,48dvh)),calc(100% - 135px))!important}
+ #view.home11[data-page=care] .space9:is([data-activity=main],[data-activity=love]) .model8{bottom:max(20%,calc(151px + env(safe-area-inset-bottom)))!important;width:min(87vw,48dvh)!important;height:min(87vw,48dvh)!important}
+ #view.home11[data-page=care]:has([data-activity=main]) .hint40{bottom:min(calc(max(20%,calc(151px + env(safe-area-inset-bottom))) + min(87vw,48dvh)),calc(100% - 135px))!important}
 }
 #view.home11[data-page=care] .hint40[data-topic]{pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
 /* Basketball court, foreground rim and touch lane */
