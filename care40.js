@@ -20,7 +20,7 @@ function preview54(x){
 const baths46=[['Дубовая купель',0],['Морская ракушка',10],['Пруд с кувшинками',15],['Ледяной дворец',20],['Драконья корона',25]];
 function tub46(i){
  const img='<img draggable="false" alt="" src="assets/bath/'+i+'.webp">';
- return '<div class="tub46" data-tub="'+i+'">'+img+dragon8(db.pet6.type,false,{skin:room9().skin12})+img+'</div>'
+ return '<div class="tub46" data-tub="'+i+'">'+img+'<div class="bather714">'+dragon8(db.pet6.type,false,{skin:room9().skin12})+'</div>'+img+'</div>'
 }
 function openBath46(i){
  const m=room9();

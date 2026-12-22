@@ -125,7 +125,7 @@ const Rig64=(()=>{
   let slot=root.querySelector('foreignObject'),under=null;
   // WebKit composites GPU canvases inside foreignObject outside the SVG transform.
   // Keep the body on an HTML plane mapped to the square portrait in the 200 x 217 viewBox.
-  const care=svg.parentElement.matches('.model8')&&svg.closest('.space9[data-activity],#view[data-page=home] .space9');
+  const care=svg.parentElement.matches('.model8,.bather714')&&svg.closest('.space9[data-activity],#view[data-page=home] .space9');
   if(r&&care){
    under=document.createElementNS(svg.namespaceURI,'svg');
    under.setAttribute('viewBox',svg.getAttribute('viewBox'));

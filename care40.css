@@ -28,8 +28,14 @@
 #view .fitting21 .space9.spa46 .model8{width:min(97cqw,88cqh)!important;height:min(97cqw,88cqh)!important;bottom:4%!important}
 .tub46{position:absolute;inset:0;pointer-events:none}
 #view .tub46>img{position:absolute;top:61%;width:100%;height:auto;left:0;max-height:none;object-fit:contain}
-#view .tub46>svg{position:absolute;inset:0 auto auto 15%;width:80%;height:94%;clip-path:inset(0 0 11% 0)}
-#view .tub46>img:last-child{clip-path:polygon(0 27%,12% 35%,28% 40%,50% 42%,72% 40%,88% 35%,100% 27%,100% 100%,0 100%)}
+/* Keep the mesh and facial SVG on the same square, behind the rim and tools. */
+#view .tub46 .bather714{position:absolute;left:10%;top:11%;width:80%;height:80%;clip-path:inset(0 0 var(--submerged,17%) 0)}
+#view .bather714>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+#view .tub46[data-tub="1"]{--submerged:18%}
+#view .tub46[data-tub="2"]{--submerged:19%}
+#view .tub46[data-tub="3"]{--submerged:18.5%}
+#view .tub46[data-tub="4"]{--submerged:19%}
+#view .tub46>img:last-child{z-index:2;clip-path:polygon(0 27%,12% 35%,28% 40%,50% 42%,72% 40%,88% 35%,100% 27%,100% 100%,0 100%)}
 #view .tub46[data-tub="4"]>img:last-child{clip-path:polygon(0 20%,14% 29%,47% 34%,52% 28%,58% 34%,86% 29%,100% 20%,100% 100%,0 100%)}
 .suds46,.rain46{position:absolute;inset:0;pointer-events:none}
 .suds46 i{position:absolute;aspect-ratio:1;border-radius:50%;border:1px solid #fff9;background:radial-gradient(circle at 30% 23%,white 8%,#ddffffb3 14%,#b1e6f4ce 65%,#fff);box-shadow:0 2px 3px #245a7445}
@@ -59,7 +65,7 @@
 #view .space9.spa46.spa46:before{background:linear-gradient(#17344c44,transparent 65%,#142b4444),url(assets/bath/spa.webp) center 55%/cover no-repeat!important}
 #view.home11[data-page=care] .space9[data-activity=play] .model8{width:min(36cqw,29cqh)!important;height:min(36cqw,29cqh)!important;bottom:40%!important;left:18%!important;pointer-events:none}
 #view.home11[data-page=care] .space9[data-activity=eat] .model8:before{content:'';position:absolute;inset:85% 13% 3% 7%;background:radial-gradient(ellipse,#431e2c99,transparent 68%);z-index:-1}
-#view .tub46>svg{top:4%}
+
 #view.home11[data-page=care] .tools40 button{touch-action:manipulation}
 #view.home11[data-page=care]:has([data-activity=eat]) .tools40 button{touch-action:none}
 #view.home11[data-page=care]:has([data-activity=play]) .tools40 button{font-size:15px}
